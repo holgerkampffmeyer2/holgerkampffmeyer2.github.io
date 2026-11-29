@@ -1134,7 +1134,7 @@
     },
     "night-service-only": {
       "name": "Night Service Only",
-      "url": ""
+      "url": "https://www.discogs.com/label/1656648"
     },
     "pm-recordings": {
       "name": "PM Recordings",
@@ -1158,7 +1158,7 @@
     },
     "guilty-records": {
       "name": "Guilty Records",
-      "url": ""
+      "url": "https://www.beatport.com/label/guilty-records-detroit/108787"
     },
     "justus-recs": {
       "name": "JustUs Recs",
@@ -1170,7 +1170,7 @@
     },
     "sword-records": {
       "name": "SWORD RECORDS",
-      "url": ""
+      "url": "https://www.beatport.com/label/sword-records/122281"
     },
     "mdlbeast-records": {
       "name": "MDLBEAST Records",
@@ -1190,15 +1190,15 @@
     },
     "dim-mak-records": {
       "name": "Dim Mak Records",
-      "url": ""
+      "url": "https://dimmak.com/"
     },
     "nervous-records": {
       "name": "Nervous Records",
-      "url": ""
+      "url": "https://nervousrecords.bandcamp.com/"
     },
     "airplane-records": {
       "name": "AIRPLANE! RECORDS",
-      "url": ""
+      "url": "https://soundcloud.com/airplane-europe"
     },
     "ionica-audio": {
       "name": "Ionica Audio",
@@ -1214,6 +1214,10 @@
     },
     "axept": {
       "name": "AXEPT",
+      "url": ""
+    },
+    "rnxy-records": {
+      "name": "RNXY Records",
       "url": ""
     }
   },
@@ -2019,6 +2023,25 @@
     "WIN WIN, Luxo - Foot Fantasy (Extended Mix)": "win-win-situation",
     "Yes Boone - Modern Life (Extended Mix)": "tmrw-music",
     "Yes Boone - Window 2 (Extended Mix)": "tmrw-music",
-    "Yulia Niko - Intention (Extended Mix)": "axept"
+    "Yulia Niko - Intention (Extended Mix)": "axept",
+    "AnAmStyle - Let's Keep Going (Original Mix)": "legent-music",
+    "Brunello - Science Fiction (Sam Blans, LOTTEN Edit)": "unreleased",
+    "Danmds - Tambora (Extended Mix)": "waldliebe-familien",
+    "Dvit Bousa, Deejay P4T - The Boss": "natural-rhythm",
+    "Fuego - Move With The Friction (Extended Edit)": "clubview-records",
+    "HORATIO , DANMDS , DJ OSIRIS - LA TORTUGA 3000 EXTENDED MIX": "ibizaholic-records",
+    "Juulz - Do This! (Extended Mix)": "all-ways-dance",
+    "Mike Parra - One By One (Original Mix)": "mk837",
+    "Niza - Coming Up (Extended Mix)": "unreleased",
+    "Mogi Wa Wa - Do What You Want (Original Mix)": "mixmania-records",
+    "PETRA - Missing Room": "club-whatever",
+    "Prospa - Dreams (Extended Mix)": "circoloco-records",
+    "Samuele Sartini, Rochelle Diamante - Never Coming Down (Dub Mix)": "d-vision",
+    "Senior Massie - Esta Loca": "rnxy-records",
+    "SINO - Here It Comes (Extended)": "club-whatever",
+    "Steve DjWatts - Sunshine Amor": "cafe-de-anatolia",
+    "Van Storck - Matthew 7 (Original Mix)": "mixmania-records",
+    "Vegas 86 - Muzik (Original Mix)": "mk837",
+    "Yakka - Soulshine (Extended Mix) [Beatality]": "beatality"
   }
 }
