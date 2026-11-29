@@ -29,6 +29,14 @@ export function localizedPath(path: string, locale: Locale): string {
   return base === '/' ? '/en' : `/en${base}`;
 }
 
+const LOCALIZED_PATH_PATTERNS = [/^\/booking$/, /^\/dj\/mixes\/[^/]+$/];
+
+/** True only for routes that actually have a DE/EN counterpart. */
+export function hasLocaleCounterpart(path: string): boolean {
+  const base = stripLocale(path);
+  return LOCALIZED_PATH_PATTERNS.some((pattern) => pattern.test(base));
+}
+
 export function alternatesFor(path: string): HreflangAlternate[] {
   const dePath = localizedPath(path, 'de');
   const enPath = localizedPath(path, 'en');

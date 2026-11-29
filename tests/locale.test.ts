@@ -3,6 +3,7 @@ import {
   alternatesFor,
   intlLocaleFor,
   localeFromPath,
+  hasLocaleCounterpart,
   localizedPath,
   ogLocaleFor,
   stripLocale,
@@ -25,6 +26,17 @@ describe('locale helpers', () => {
     expect(localizedPath('/booking', 'de')).toBe('/booking');
     expect(localizedPath('/booking', 'en')).toBe('/en/booking');
     expect(localizedPath('dj/mixes/mix-205', 'en')).toBe('/en/dj/mixes/mix-205');
+  });
+
+  it('detects routes with a locale counterpart', () => {
+    expect(hasLocaleCounterpart('/booking')).toBe(true);
+    expect(hasLocaleCounterpart('/en/booking')).toBe(true);
+    expect(hasLocaleCounterpart('/dj/mixes/mix-205')).toBe(true);
+    expect(hasLocaleCounterpart('/en/dj/mixes/mix-205')).toBe(true);
+    expect(hasLocaleCounterpart('/')).toBe(false);
+    expect(hasLocaleCounterpart('/dj/mixes-weekly')).toBe(false);
+    expect(hasLocaleCounterpart('/djhulk-electronic-music')).toBe(false);
+    expect(hasLocaleCounterpart('/links')).toBe(false);
   });
 
   it('builds de, en and x-default alternates', () => {

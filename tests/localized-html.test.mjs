@@ -50,6 +50,17 @@ describe.skipIf(!hasBuild)('localized build output', () => {
     expect(en).toMatch(/<a[^>]+hreflang="en"[^>]+aria-current="page"[^>]*>EN<\/a>/);
     expect(de).toContain('aria-label="Sprache wählen"');
     expect(en).toContain('aria-label="Choose language"');
+    expect(de).toContain('data-locale-switch-base="/booking"');
+    expect(en).toContain('data-locale-switch-base="/booking"');
+  });
+
+  it('omits the switcher on pages without an English counterpart', () => {
+    const html = read('dj/mixes-weekly/index.html');
+
+    expect(html).not.toContain('aria-label="Sprache wählen"');
+    expect(html).not.toContain('aria-label="Choose language"');
+    expect(html).not.toContain('data-locale-switch-base="');
+    expect(html).not.toContain('hreflang=');
   });
 
   it('renders homogeneous mix locale pairs', () => {

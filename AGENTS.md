@@ -31,6 +31,7 @@ Sekundäres Ziel: organischer SEO-Traffic über DJ-Mix-Seiten und Tracklists.
 - `pnpm run lint:fix` — ESLint mit Auto-Fix
 - `pnpm run check` — TypeScript
 - `pnpm test` / `pnpm test:run` — Unit-Tests (Vitest)
+- `pnpm run test:e2e` — Playwright-Check lokalisierter Routen (dev/preview server muss laufen, `BASE_URL` überschreibbar)
 - `pnpm test:coverage` — Coverage-Report (v8, Schwellen: 70% lines/statements, 60% functions, 50% branches)
 - `pnpm run label:research` — Label-Recherche (CUE-Tags + MusicBrainz) → label-research.json
 - `pnpm run label:apply` — Label-Vorschläge in src/data/labels.json mergen
