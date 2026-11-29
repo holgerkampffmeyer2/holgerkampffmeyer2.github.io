@@ -1,10 +1,15 @@
 import type { Locale } from '../types/i18n';
 import { intlLocaleFor } from './locale';
 
+const DEFAULT_TIME_ZONE = 'Europe/Berlin';
+
 export function formatDate(dateStr: string, locale: Locale = 'de'): string {
   if (!dateStr) return '';
-  const date = new Date(dateStr);
-  return date.toLocaleDateString(intlLocaleFor(locale), { day: '2-digit', month: '2-digit', year: 'numeric' });
+  return formatDateTime(new Date(dateStr), locale, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  });
 }
 
 export function formatDateTime(
@@ -12,7 +17,10 @@ export function formatDateTime(
   locale: Locale = 'de',
   options: Intl.DateTimeFormatOptions = {}
 ): string {
-  return date.toLocaleDateString(intlLocaleFor(locale), options);
+  return date.toLocaleDateString(intlLocaleFor(locale), {
+    timeZone: DEFAULT_TIME_ZONE,
+    ...options,
+  });
 }
 
 export function formatLongDate(date: Date, locale: Locale = 'de'): string {

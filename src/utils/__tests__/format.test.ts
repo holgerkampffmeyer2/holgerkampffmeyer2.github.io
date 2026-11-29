@@ -11,6 +11,11 @@ describe('formatDate', () => {
     expect(formatDate('2024-01-15T12:30:00Z')).toBe('15.01.2024');
   });
 
+  it('uses a fixed timezone for late UTC timestamps', () => {
+    expect(formatDate('2024-10-22T22:24:02Z')).toBe('23.10.2024');
+    expect(formatDate('2024-10-22T22:24:02Z', 'en')).toBe('10/23/2024');
+  });
+
   it('returns empty string for empty input', () => {
     expect(formatDate('')).toBe('');
     expect(formatDate(null as any)).toBe('');
