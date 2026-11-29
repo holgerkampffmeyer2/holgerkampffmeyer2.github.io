@@ -1,0 +1,183 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Hero from '../Hero.astro';
+import Footer from '../Footer.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import heroImg from '../../assets/img/_81A4218.jpg';
+import { getDjPersonSchema } from '../../utils/dj-schema.js';
+import { ui } from '../../data/i18n';
+import { videosPageText } from '../../data/i18n/pages/videos';
+import { localizedHref } from '../../utils/locale';
+import type { Locale } from '../../types/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = videosPageText[locale];
+const homeLabel = ui[locale].layout.breadcrumbHome;
+const videosLabel = ui[locale].nav.videos;
+const pagePath = '/dj/videos/';
+
+const breadcrumbSegments = [
+  { label: homeLabel, href: localizedHref('/', locale) },
+  { label: 'DJ Hulk', href: localizedHref('/djhulk-electronic-music/', locale) },
+  { label: videosLabel },
+];
+
+const videoSchema = {
+  '@context': 'https://schema.org',
+  '@graph': t.videos.map((video) => ({
+    '@type': 'VideoObject',
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: [`https://holger-kampffmeyer.de${video.thumbnail}`],
+    contentUrl: `https://www.youtube.com/watch?v=${video.id}`,
+    embedUrl: `https://www.youtube.com/embed/${video.id}`,
+    uploadDate: `${video.uploadDate}T00:00:00+00:00`,
+    publisher: {
+      '@type': 'Organization',
+      name: 'DJ Hulk',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://holger-kampffmeyer.de/img/_81A4218.webp',
+      },
+    },
+  })),
+};
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: homeLabel, item: `https://holger-kampffmeyer.de${localizedHref('/', locale)}` },
+      { '@type': 'ListItem', position: 2, name: 'DJ Hulk', item: `https://holger-kampffmeyer.de${localizedHref('/djhulk-electronic-music/', locale)}` },
+      { '@type': 'ListItem', position: 3, name: videosLabel, item: `https://holger-kampffmeyer.de${localizedHref(pagePath, locale)}` },
+    ],
+  },
+  getDjPersonSchema(),
+];
+---
+
+<Layout
+  noSiteJsonLd
+  lang={locale}
+  localized
+  title={t.seo.title}
+  description={t.seo.description}
+  image="/img/_81A4218.webp"
+  jsonLd={jsonLd}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(videoSchema)} />
+  <Navbar currentPage={pagePath} />
+
+  <!-- Breadcrumb -->
+  <Breadcrumb segments={breadcrumbSegments} />
+
+  <Hero image={heroImg}>
+    <div class="max-w-3xl pt-32 text-center">
+      <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase animate-fadeInUp">{videosLabel}</span>
+      <h1 class="font-play text-5xl md:text-7xl font-bold mb-6 gradient-text animate-fadeInUp stagger-2">DJ Hulk {videosLabel}</h1>
+      <p class="text-[var(--color-text-muted)] text-xl mb-8 max-w-2xl animate-fadeInUp stagger-3">
+        {t.heroSubtitle}
+      </p>
+    </div>
+  </Hero>
+
+  <!-- YouTube Channel Info -->
+  <section class="section-padding bg-[var(--color-bg)]">
+    <div class="max-w-4xl mx-auto text-center mb-12">
+      <h2 class="font-play text-2xl font-bold mb-4">{t.youtube.heading}</h2>
+      <p class="text-[var(--color-text-muted)] text-lg">
+        {t.youtube.text}
+      </p>
+      <a
+        href="https://www.youtube.com/@djhulk_de"
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        class="btn-primary inline-flex items-center gap-2 mt-4"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        {t.youtube.button}
+      </a>
+    </div>
+  </section>
+
+  <!-- Video Grid -->
+  <section class="section-padding bg-[var(--color-surface)]">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">{t.galleryEyebrow}</span>
+        <h2 class="font-play text-4xl md:text-5xl font-bold mt-4">{videosLabel}</h2>
+      </div>
+
+      <div class="video-grid">
+        {t.videos.map((video, index) => (
+          <div class={`video-item group relative animate-on-scroll stagger-${index + 1}`}>
+            <a
+              href={`https://www.youtube.com/watch?v=${video.id}`}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="block w-full h-full"
+            >
+              <img
+                src={video.thumbnail}
+                alt={video.title}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <div class="play-button">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-8 w-8 text-white ml-1"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M8 5v14l11-7z"></path>
+                  </svg>
+                </div>
+              </div>
+              <div
+                class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent"
+              >
+                <h3 class="font-bold text-sm">{video.title}</h3>
+              </div>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- More Videos Link -->
+  <section class="section-padding bg-[var(--color-bg)]">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-play text-3xl font-bold mb-6">{t.more.heading}</h2>
+      <p class="text-[var(--color-text-muted)] mb-8">
+        {t.more.text}
+      </p>
+      <a
+        href="https://www.youtube.com/@djhulk_de"
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        class="btn-primary inline-flex items-center gap-2"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        {t.more.button}
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,10 @@
+---
+import LabelDetailPage from '../../../../components/pages/LabelDetailPage.astro';
+import { getLabelStaticPaths, type LabelStaticPathProps } from '../../../../utils/label-static-paths';
+
+export const getStaticPaths = getLabelStaticPaths;
+
+const { entry, slug } = Astro.props as LabelStaticPathProps;
+---
+
+<LabelDetailPage entry={entry} slug={slug} locale="en" />

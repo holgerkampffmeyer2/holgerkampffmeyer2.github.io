@@ -4,7 +4,7 @@ import logoImg from '../assets/img/djhulk_logo.webp';
 import Icon from "./Icon.astro";
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { ui } from '../data/i18n';
-import { localeFromPath, stripLocale } from '../utils/locale';
+import { localeFromPath, localizedHref, stripLocale } from '../utils/locale';
 
 interface Props {
   currentPage?: string;
@@ -16,32 +16,32 @@ const t = ui[locale].nav;
 
 const navItems = [
   {
-    href: '/',
+    href: localizedHref('/', locale),
     label: t.home,
     hasDropdown: true,
     items: [
-      { href: '/#djing', label: t.djHulk },
-      { href: '/#mixes', label: t.weeklyMixes },
-      { href: '/#opensource', label: t.openSource }
+      { href: localizedHref('/#djing', locale), label: t.djHulk },
+      { href: localizedHref('/#mixes', locale), label: t.weeklyMixes },
+      { href: localizedHref('/#opensource', locale), label: t.openSource }
     ]
   },
   {
-    href: '/djhulk-electronic-music',
+    href: localizedHref('/djhulk-electronic-music', locale),
     label: t.djing,
     hasDropdown: true,
     items: [
-      { href: '/dj/mixes-weekly', label: t.weeklyDjMixes },
-      { href: '/dj/mixes-blog-archive', label: t.allMixes },
-      { href: '/dj/labels', label: t.recordLabels },
-      { href: '/dj/videos', label: t.videos },
-      { href: '/dj/em3f', label: t.photos }
+      { href: localizedHref('/dj/mixes-weekly', locale), label: t.weeklyDjMixes },
+      { href: localizedHref('/dj/mixes-blog-archive', locale), label: t.allMixes },
+      { href: localizedHref('/dj/labels', locale), label: t.recordLabels },
+      { href: localizedHref('/dj/videos', locale), label: t.videos },
+      { href: localizedHref('/dj/em3f', locale), label: t.photos }
     ]
   },
   { href: 'https://soundundlicht-stuttgart.de/vermietung', label: t.rental, rel: 'noopener' },
-  { href: '/work', label: t.work },
-  { href: '/booking', label: t.booking },
+  { href: localizedHref('/work', locale), label: t.work },
+  { href: localizedHref('/booking', locale), label: t.booking },
   { href: '/links', label: t.links },
-  { href: '/impressum', label: t.imprint, rel: 'nofollow' },
+  { href: localizedHref('/impressum', locale), label: t.imprint, rel: 'nofollow' },
 ];
 
 const normalize = (path: string) => stripLocale(path).replace(/\/+$/, '') || '/';
@@ -57,7 +57,7 @@ const isItemActive = (href: string) => {
   <div class="max-w-7xl mx-auto px-4 sm:px-6">
     <div class="flex items-center justify-between h-20">
       <!-- Logo -->
-      <a href="/" class="flex items-center space-x-3">
+      <a href={localizedHref('/', locale)} class="flex items-center space-x-3">
         <Picture src={logoImg} formats={['avif', 'webp']} alt={t.logoAlt} loading="eager" class="h-12 w-12" />
         <span class="font-play text-xl font-bold hidden sm:block">DJ Hulk (Holger Kampffmeyer)</span>
       </a>

@@ -6,6 +6,7 @@ import blogData from '../src/data/blog-posts.json';
 
 const ROOT_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const SITE = 'https://holger-kampffmeyer.de';
 
 function read(relative) {
   return fs.readFileSync(path.join(DIST_DIR, relative), 'utf8');
@@ -25,42 +26,54 @@ const mixI18n = JSON.parse(
   fs.readFileSync(path.join(ROOT_DIR, 'src/data/mix-i18n.generated.json'), 'utf8')
 );
 
+const LOCALIZED_PAGE_PAIRS = [
+  ['index.html', 'en/index.html', '/', '/en'],
+  ['djhulk-electronic-music/index.html', 'en/djhulk-electronic-music/index.html', '/djhulk-electronic-music', '/en/djhulk-electronic-music'],
+  ['dj/mixes-weekly/index.html', 'en/dj/mixes-weekly/index.html', '/dj/mixes-weekly', '/en/dj/mixes-weekly'],
+  ['dj/mixes-blog-archive/index.html', 'en/dj/mixes-blog-archive/index.html', '/dj/mixes-blog-archive', '/en/dj/mixes-blog-archive'],
+  ['dj/labels/index.html', 'en/dj/labels/index.html', '/dj/labels', '/en/dj/labels'],
+  ['dj/videos/index.html', 'en/dj/videos/index.html', '/dj/videos', '/en/dj/videos'],
+  ['dj/em3f/index.html', 'en/dj/em3f/index.html', '/dj/em3f', '/en/dj/em3f'],
+  ['work/index.html', 'en/work/index.html', '/work', '/en/work'],
+  ['booking/index.html', 'en/booking/index.html', '/booking', '/en/booking'],
+  ['impressum/index.html', 'en/impressum/index.html', '/impressum', '/en/impressum'],
+];
+
 describe.skipIf(!hasBuild)('localized build output', () => {
-  it('renders the booking locale pair with matching metadata and active navigation', () => {
+  it.each(LOCALIZED_PAGE_PAIRS)('renders %s with its English counterpart', (deFile, enFile, dePath, enPath) => {
+    const de = read(deFile);
+    const en = read(enFile);
+
+    expect(de).toContain('<html lang="de"');
+    expect(en).toContain('<html lang="en"');
+    expect(de).toContain('property="og:locale" content="de_DE"');
+    expect(en).toContain('property="og:locale" content="en_US"');
+    expect(de).toContain(`rel="canonical" href="${SITE}${dePath}"`);
+    expect(en).toContain(`rel="canonical" href="${SITE}${enPath}"`);
+
+    for (const html of [de, en]) {
+      expect(html).toContain(`hreflang="de" href="${SITE}${dePath}"`);
+      expect(html).toContain(`hreflang="en" href="${SITE}${enPath}"`);
+      expect(html).toContain(`hreflang="x-default" href="${SITE}${dePath}"`);
+      expect(html).toMatch(/<a[^>]+hreflang="de"[^>]*>DE<\/a>/);
+      expect(html).toMatch(/<a[^>]+hreflang="en"[^>]*>EN<\/a>/);
+    }
+    expect(de).toContain('aria-label="Sprache wählen"');
+    expect(en).toContain('aria-label="Choose language"');
+    expect(de).toMatch(/<a[^>]+hreflang="de"[^>]+aria-current="page"[^>]*>DE<\/a>/);
+    expect(en).toMatch(/<a[^>]+hreflang="en"[^>]+aria-current="page"[^>]*>EN<\/a>/);
+  });
+
+  it('localizes booking chrome and navigation', () => {
     const de = read('booking/index.html');
     const en = read('en/booking/index.html');
 
-    expect(de).toContain('<html lang="de"');
-    expect(de).toContain('property="og:locale" content="de_DE"');
-    expect(de).toContain('rel="canonical" href="https://holger-kampffmeyer.de/booking"');
-    expect(en).toContain('<html lang="en"');
-    expect(en).toContain('property="og:locale" content="en_US"');
-    expect(en).toContain('rel="canonical" href="https://holger-kampffmeyer.de/en/booking"');
-
-    for (const html of [de, en]) {
-      expect(html).toContain('hreflang="de" href="https://holger-kampffmeyer.de/booking"');
-      expect(html).toContain('hreflang="en" href="https://holger-kampffmeyer.de/en/booking"');
-      expect(html).toContain('hreflang="x-default" href="https://holger-kampffmeyer.de/booking"');
-      expect(html).toContain('class="nav-link active"');
-    }
-
     expect(de).toContain('Zum Inhalt springen');
     expect(en).toContain('Skip to content');
-    expect(de).toMatch(/<a[^>]+hreflang="de"[^>]+aria-current="page"[^>]*>DE<\/a>/);
-    expect(en).toMatch(/<a[^>]+hreflang="en"[^>]+aria-current="page"[^>]*>EN<\/a>/);
-    expect(de).toContain('aria-label="Sprache wählen"');
-    expect(en).toContain('aria-label="Choose language"');
     expect(de).toContain('data-locale-switch-base="/booking"');
     expect(en).toContain('data-locale-switch-base="/booking"');
-  });
-
-  it('omits the switcher on pages without an English counterpart', () => {
-    const html = read('dj/mixes-weekly/index.html');
-
-    expect(html).not.toContain('aria-label="Sprache wählen"');
-    expect(html).not.toContain('aria-label="Choose language"');
-    expect(html).not.toContain('data-locale-switch-base="');
-    expect(html).not.toContain('hreflang=');
+    expect(de).toContain('class="nav-link active"');
+    expect(en).toContain('class="nav-link active"');
   });
 
   it('renders homogeneous mix locale pairs', () => {
@@ -70,8 +83,8 @@ describe.skipIf(!hasBuild)('localized build output', () => {
 
     expect(de).toContain('<html lang="de"');
     expect(en).toContain('<html lang="en"');
-    expect(de).toContain(`rel="canonical" href="https://holger-kampffmeyer.de/dj/mixes/${mixSlug}"`);
-    expect(en).toContain(`rel="canonical" href="https://holger-kampffmeyer.de/en/dj/mixes/${mixSlug}"`);
+    expect(de).toContain(`rel="canonical" href="${SITE}/dj/mixes/${mixSlug}"`);
+    expect(en).toContain(`rel="canonical" href="${SITE}/en/dj/mixes/${mixSlug}"`);
     expect(de).toContain('hreflang="en" href="https://holger-kampffmeyer.de/en/dj/mixes/');
     expect(en).toContain('hreflang="de" href="https://holger-kampffmeyer.de/dj/mixes/');
 

@@ -42,14 +42,14 @@ describe('Heading-Struktur', () => {
   });
 
   it('Label-Seite hat genau ein h1', () => {
-    const source = fs.readFileSync(path.join(SRC_DIR, 'pages/dj/labels/[label].astro'), 'utf8');
+    const source = fs.readFileSync(path.join(SRC_DIR, 'components/pages/LabelDetailPage.astro'), 'utf8');
     const matches = source.match(/<h1\b/g) || [];
 
     expect(matches).toHaveLength(1);
   });
 
   it('Label-Übersicht hat genau ein h1', () => {
-    const source = fs.readFileSync(path.join(SRC_DIR, 'pages/dj/labels/index.astro'), 'utf8');
+    const source = fs.readFileSync(path.join(SRC_DIR, 'components/pages/LabelsPage.astro'), 'utf8');
     const matches = source.match(/<h1\b/g) || [];
 
     expect(matches).toHaveLength(1);

@@ -41,7 +41,7 @@ function labelsFor(post: Post): LabelInfo[] {
 
 function buildEntries(): Record<string, Record<Locale, { title: string; description: string; tags: string[] }>> {
   const entries: Record<string, Record<Locale, { title: string; description: string; tags: string[] }>> = {};
-  const posts = blogData.posts.filter((entry) => entry.hasTracklist) as unknown as Post[];
+  const posts = blogData.posts as unknown as Post[];
   for (const post of posts) {
     const labels = labelsFor(post);
     entries[post.slug] = {
@@ -61,7 +61,7 @@ function buildEntries(): Record<string, Record<Locale, { title: string; descript
 }
 
 describe('generated mix translations', () => {
-  it('is in sync with every published mix', () => {
+  it('is in sync with every mix post', () => {
     const entries = buildEntries();
     if (process.env.GENERATE_MIX_I18N === '1') {
       fs.writeFileSync(OUTPUT, `${JSON.stringify(entries, null, 2)}\n`, 'utf8');

@@ -103,6 +103,14 @@
       "pages": [
         "booking-en"
       ]
+    },
+    {
+      "id": "index-en-rental",
+      "question": "Questions about equipment rental?",
+      "answer": "My rental site has moved. All information about prices, packages, available equipment and the booking process is at <a href=\"https://soundundlicht-stuttgart.de/vermietung\" target=\"_blank\" rel=\"noopener\">soundundlicht-stuttgart.de/vermietung/</a>.",
+      "pages": [
+        "index-en"
+      ]
     }
   ]
 }

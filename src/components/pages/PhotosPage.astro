@@ -1,0 +1,125 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Hero from '../Hero.astro';
+import Footer from '../Footer.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import Lightbox from '../Lightbox.astro';
+import heroImg from '../../assets/img/tomatefestival.jpg';
+import { getDjPersonSchema } from '../../utils/dj-schema.js';
+import { ui } from '../../data/i18n';
+import { photosPageText } from '../../data/i18n/pages/photos';
+import { localizedHref } from '../../utils/locale';
+import type { Locale } from '../../types/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = photosPageText[locale];
+const homeLabel = ui[locale].layout.breadcrumbHome;
+const photosLabel = ui[locale].nav.photos;
+const pagePath = '/dj/em3f/';
+
+const breadcrumbSegments = [
+  { label: homeLabel, href: localizedHref('/', locale) },
+  { label: 'DJ Hulk', href: localizedHref('/djhulk-electronic-music/', locale) },
+  { label: photosLabel },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: homeLabel, item: `https://holger-kampffmeyer.de${localizedHref('/', locale)}` },
+    { '@type': 'ListItem', position: 2, name: 'DJ Hulk', item: `https://holger-kampffmeyer.de${localizedHref('/djhulk-electronic-music/', locale)}` },
+    { '@type': 'ListItem', position: 3, name: 'EM3F Festival', item: `https://holger-kampffmeyer.de${localizedHref(pagePath, locale)}` },
+  ],
+};
+---
+
+<Layout
+  noSiteJsonLd
+  lang={locale}
+  localized
+  title={t.seo.title}
+  description={t.seo.description}
+  image="/img/tomatefestival.webp"
+  jsonLd={[breadcrumbSchema, getDjPersonSchema()]}
+>
+  <Navbar currentPage={pagePath} />
+
+  <!-- Breadcrumb -->
+  <Breadcrumb segments={breadcrumbSegments} />
+
+  <Hero image={heroImg}>
+    <div class="max-w-3xl pt-32 text-center">
+      <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase animate-fadeInUp">{t.about.heading}</span>
+      <h1 class="font-play text-5xl md:text-7xl font-bold mb-6 gradient-text animate-fadeInUp stagger-2">{t.heroTitle}</h1>
+      <p class="text-[var(--color-text-muted)] text-xl mb-8 max-w-2xl animate-fadeInUp stagger-3">
+        {t.heroSubtitle}
+      </p>
+    </div>
+  </Hero>
+
+  <!-- About EM3F -->
+  <section class="section-padding bg-[var(--color-bg)]">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-play text-3xl font-bold mb-6">{t.about.heading}</h2>
+      <p class="text-[var(--color-text-muted)] mb-4">
+        {t.about.introBefore}<strong class="text-[var(--color-secondary)]">{t.about.collective}</strong>{t.about.introAfter}
+      </p>
+      <p class="text-[var(--color-text-muted)]">
+        {t.about.festivalBefore}<strong class="text-[var(--color-secondary)]">{t.about.festival}</strong>{t.about.festivalAfter}
+      </p>
+    </div>
+  </section>
+
+  <!-- Photo Gallery -->
+  <section class="section-padding bg-[var(--color-surface)]">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">{t.gallery.eyebrow}</span>
+        <h2 class="font-play text-4xl font-bold mt-4">{t.gallery.heading}</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="gallery-grid">
+        {t.photos.map((photo, index) => (
+          <div class="aspect-square overflow-hidden rounded-xl animate-on-scroll" style={`animation-delay: ${index * 0.05}s`}>
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover hover:scale-110 transition-transform duration-500 cursor-pointer"
+              data-gallery-index={index}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- More Events Link -->
+  <section class="section-padding bg-[var(--color-bg)]">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-play text-3xl font-bold mb-6">{t.more.heading}</h2>
+      <p class="text-[var(--color-text-muted)] mb-8">
+        {t.more.text}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://www.youtube.com/@djhulk_de" target="_blank" rel="noopener noreferrer nofollow" class="btn-primary">
+          YouTube
+        </a>
+        <a href={localizedHref('/djhulk-electronic-music/#galerie', locale)} class="btn-secondary">
+          {t.more.galleryButton}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+
+  <Lightbox images={t.photos} />
+</Layout>

@@ -22,6 +22,18 @@ The system SHALL serve German content at the existing unprefixed paths and Engli
 - **WHEN** a user switches language on `/booking?theme=electric-night`
 - **THEN** the alternate page is loaded at `/en/booking?theme=electric-night`
 
+### Requirement: Every menu destination has a locale counterpart
+
+The system SHALL serve English counterparts under `/en` for the homepage and all menu destinations: DJ info, mixes overview, mix archive, mix details, labels overview, label details, videos, photos, work, booking and imprint. `/links` is the only English-only exception. Navigation links SHALL point to the active locale.
+
+#### Scenario: English homepage exists
+- **WHEN** a user requests `/en`
+- **THEN** the English homepage is served there and `/` remains the German homepage
+
+#### Scenario: Menu stays in the active locale
+- **WHEN** a user views any localized English page
+- **THEN** its menu links target `/en` routes and the active item matches the German counterpart's active item
+
 ### Requirement: Shared UI strings exist for both locales
 
 The system SHALL provide a complete set of shared UI strings for German and English, covering navigation, footer, skip link, breadcrumb home label, FAQ heading, ARIA labels and pagination text.
@@ -52,7 +64,7 @@ The system SHALL derive `html lang`, canonical URL, `hreflang` alternates and `o
 
 ### Requirement: Language switcher is available in the menu
 
-The system SHALL render a compact `DE | EN` switcher in both the desktop and mobile menus, showing the current locale as active and linking to the corresponding alternate locale page.
+The system SHALL render a compact `DE | EN` switcher in both the desktop and mobile menus on every localized page, showing the current locale as active and linking to the corresponding alternate locale page. The English-only `/links` page SHALL remain the sole exception without a switcher.
 
 #### Scenario: Switcher on a German page
 - **WHEN** a German localized page is rendered

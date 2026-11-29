@@ -1,0 +1,409 @@
+---
+import type { Locale } from '../../types/i18n';
+import { ui } from '../../data/i18n';
+import { homePageText } from '../../data/i18n/pages/home';
+import { localizedHref } from '../../utils/locale';
+import { getFaqsForPage, getFaqSchema } from '../../data/faqs';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import HeroSlider from '../HeroSlider.astro';
+import Icon from '../Icon.astro';
+import FAQSection from '../FAQSection.astro';
+import { Picture } from 'astro:assets';
+import sliderImg1 from '../../assets/img/header.jpg';
+import sliderImg2 from '../../assets/img/Mixcloud Post Mix169.jpg';
+import sliderImg3 from '../../assets/img/header-work-dark.jpg';
+import sliderImg4 from '../../assets/img/vermietung.jpg';
+import djImg1 from '../../assets/img/DSC_2311.jpg';
+import djImg2 from '../../assets/img/_81A4010-sm.jpg';
+import mixPic1 from '../../assets/img/Mix183.jpg';
+import mixPic2 from '../../assets/img/Mixcloud Post Mix174.jpg';
+import toolsImg from '../../assets/img/organize_mp3s.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = homePageText[locale];
+const faqs = getFaqsForPage('index', locale);
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: ui[locale].layout.breadcrumbHome,
+        item: new URL(localizedHref('/', locale), Astro.site).href,
+      }
+    ]
+  },
+  getFaqSchema('index', locale)
+];
+
+const slides = [
+  {
+    title: t.hero.dj.title,
+    titleTag: 'h1' as const,
+    category: t.hero.dj.category,
+    description: t.hero.dj.description,
+    backgroundImage: sliderImg1,
+    buttons: [
+      { text: t.hero.dj.primaryButton, href: localizedHref('/djhulk-electronic-music', locale) },
+      { text: t.hero.dj.secondaryButton, href: localizedHref('/booking', locale) }
+    ]
+  },
+  {
+    title: t.hero.mixes.title,
+    titleTag: 'h2' as const,
+    category: t.hero.mixes.category,
+    description: t.hero.mixes.description,
+    backgroundImage: sliderImg2,
+    buttons: [{ text: t.hero.mixes.button, href: localizedHref('/dj/mixes-weekly', locale) }]
+  },
+  {
+    title: t.hero.work.title,
+    titleTag: 'h2' as const,
+    category: t.hero.work.category,
+    description: t.hero.work.description,
+    backgroundImage: sliderImg3,
+    overlayVariant: 'secondary' as const,
+    buttons: [{ text: t.hero.work.button, href: localizedHref('/work', locale) }]
+  },
+  {
+    title: t.hero.rental.title,
+    titleTag: 'h2' as const,
+    category: t.hero.rental.category,
+    description: t.hero.rental.description,
+    backgroundImage: sliderImg4,
+    overlayVariant: 'secondary' as const,
+    buttons: [{ text: t.hero.rental.button, href: 'https://soundundlicht-stuttgart.de/vermietung' }]
+  }
+];
+---
+
+<Layout
+   title={t.seo.title}
+   description={t.seo.description}
+   image="/img/header.webp"
+   preloadImage="/img/header.webp"
+   localized={true}
+   lang={locale}
+   jsonLd={jsonLd}>
+  <Navbar currentPage="/" />
+
+  <!-- Hero Slider Section -->
+  <HeroSlider
+    interval={7000}
+    slides={slides}
+  />
+
+
+
+  <!-- DJing Section -->
+  <section id="djing" class="section-padding bg-[var(--color-bg)]">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="animate-on-scroll">
+          <span
+            class="text-[var(--color-secondary)] text-lg tracking-widest uppercase"
+            >{t.djing.label}</span
+          >
+          <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+            {t.djing.title}
+          </h2>
+          <p class="text-[var(--color-text-muted)] mb-4" set:html={t.djing.paragraph1} />
+          <p class="text-[var(--color-text-muted)] mb-6" set:html={t.djing.paragraph2} />
+          <div class="flex flex-wrap gap-4">
+            <a href={localizedHref('/djhulk-electronic-music', locale)} class="btn-primary">{t.djing.button}</a>
+
+          </div>
+        </div>
+
+<div class="grid grid-cols-2 gap-4">
+            <Picture
+              src={djImg1}
+              formats={['avif', 'webp']}
+              alt={t.djing.imageAlt}
+              loading="lazy"
+              class="rounded-xl w-full aspect-square object-cover hover:ring-2 hover:ring-[var(--color-secondary)] hover:scale-[1.02] transition-all duration-300 animate-on-scroll stagger-1"
+              widths={[400, 800]}
+              sizes="(min-width: 1024px) 25vw, 100vw"
+            />
+            <Picture
+              src={djImg2}
+              formats={['avif', 'webp']}
+              alt={t.djing.imageAlt}
+              loading="lazy"
+              class="rounded-xl w-full aspect-square object-cover hover:ring-2 hover:ring-[var(--color-secondary)] hover:scale-[1.02] transition-all duration-300 animate-on-scroll stagger-2"
+              widths={[400, 800]}
+              sizes="(min-width: 1024px) 25vw, 100vw"
+            />
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly DJ Mixes Section -->
+  <section id="mixes" class="section-padding">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="animate-on-scroll">
+          <span
+            class="text-[var(--color-secondary)] text-lg tracking-widest uppercase"
+            >{t.mixes.label}</span
+          >
+          <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+            {t.mixes.title}
+          </h2>
+          <p class="text-[var(--color-text-muted)] mb-4">
+            {t.mixes.paragraph}
+          </p>
+          <ul class="text-[var(--color-text-muted)] mb-6 space-y-2">
+            {t.mixes.items.map((item) => (
+              <li class="flex items-center gap-2">
+                <span class="text-[var(--color-primary)]">▸</span> {item}
+              </li>
+            ))}
+          </ul>
+          <p class="text-[var(--color-text-muted)] mb-6" set:html={t.mixes.collaboration} />
+          <div class="flex flex-wrap gap-4">
+            <a href={localizedHref('/dj/mixes-weekly', locale)} class="btn-primary">{t.mixes.primaryButton}</a>
+            <a href={localizedHref('/djhulk-electronic-music', locale)} class="btn-secondary">{t.mixes.secondaryButton}</a>
+          </div>
+        </div>
+
+<div class="grid grid-cols-2 gap-4">
+            <Picture
+              src={mixPic1}
+              formats={['avif', 'webp']}
+              alt={t.mixes.imageAlt}
+              loading="lazy"
+              class="rounded-xl w-full aspect-square object-cover hover:ring-2 hover:ring-[var(--color-secondary)] hover:scale-[1.02] transition-all duration-300 animate-on-scroll stagger-1"
+              widths={[400, 800]}
+              sizes="(min-width: 1024px) 25vw, 100vw"
+            />
+            <Picture
+              src={mixPic2}
+              formats={['avif', 'webp']}
+              alt={t.mixes.imageAlt}
+              loading="lazy"
+              class="rounded-xl w-full aspect-square object-cover hover:ring-2 hover:ring-[var(--color-secondary)] hover:scale-[1.02] transition-all duration-300 animate-on-scroll stagger-2"
+              widths={[400, 800]}
+              sizes="(min-width: 1024px) 25vw, 100vw"
+            />
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Source DJ Tools Section -->
+  <section id="opensource" class="section-padding bg-[var(--color-surface)]">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="animate-on-scroll">
+          <span
+            class="text-[var(--color-secondary)] text-lg tracking-widest uppercase"
+            >{t.openSource.label}</span
+          >
+          <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+            {t.openSource.title}
+          </h2>
+          <p class="text-[var(--color-text-muted)] mb-4" set:html={t.openSource.paragraph} />
+
+          <ul class="space-y-3 text-[var(--color-text-muted)] mb-6">
+            {t.openSource.tools.map((tool) => (
+              <li class="flex items-center gap-2">
+                <span class="text-[var(--color-secondary)]">•</span>
+                <strong>{tool.name}:</strong> {tool.description}
+              </li>
+            ))}
+          </ul>
+
+          <a href={localizedHref('/work#opensource', locale)} class="btn-primary">{t.openSource.button}</a>
+        </div>
+
+<div class="grid grid-cols-1 gap-4">
+            <Picture
+              src={toolsImg}
+              formats={['avif', 'webp']}
+              alt={t.openSource.imageAlt}
+              loading="lazy"
+              class="rounded-xl w-full aspect-video object-cover hover:ring-2 hover:ring-[var(--color-secondary)] hover:scale-[1.02] transition-all duration-300 animate-on-scroll"
+              widths={[640, 1280]}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking" class="section-padding">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] items-center">
+        <div class="animate-on-scroll">
+          <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">{t.booking.label}</span>
+          <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+            {t.booking.title}
+          </h2>
+          <p class="text-[var(--color-text-muted)] text-lg mb-6">
+            {t.booking.intro}
+          </p>
+          <ul class="grid gap-3 sm:grid-cols-2 mb-8">
+            {t.booking.bullets.map((bullet) => (
+              <li class="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
+                <Icon name="check" class="h-4 w-4 text-[var(--color-primary)]" />
+                {bullet}
+              </li>
+            ))}
+          </ul>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href={localizedHref('/booking', locale)} class="btn-primary flex items-center justify-center gap-2">
+              <Icon name="calendar" class="h-5 w-5" />
+              {t.booking.viewButton}
+            </a>
+            <a href={t.booking.pdfHref} download class="btn-secondary flex items-center justify-center gap-2">
+              <Icon name="download" class="h-4 w-4" />
+              {t.booking.pdfButton}
+            </a>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 animate-on-scroll">
+          <h3 class="font-play text-2xl font-bold mb-4">{t.booking.factsTitle}</h3>
+          <dl class="space-y-4">
+            {t.booking.facts.map((fact, index) => (
+              <div class:list={["flex justify-between gap-4", index < t.booking.facts.length - 1 && "border-b border-[var(--color-border)] pb-3"]}>
+                <dt class="text-sm text-[var(--color-text-muted)]">{fact.label}</dt>
+                <dd class="text-sm font-medium text-right">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt Section -->
+  <section id="kontakt" class="section-padding bg-[var(--color-surface)]">
+    <div class="max-w-4xl mx-auto text-center animate-on-scroll">
+      <span
+        class="text-[var(--color-secondary)] text-lg tracking-widest uppercase"
+        >{t.contact.label}</span
+      >
+      <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+        {t.contact.title}
+      </h2>
+      <p class="text-[var(--color-text-muted)] text-lg mb-10">
+        {t.contact.paragraph}
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-6 justify-center mb-12">
+        <a
+          href={`mailto:${t.contact.email}`}
+          class="btn-primary flex items-center justify-center gap-2"
+        >
+          <Icon name="email" class="h-5 w-5" />
+          {t.contact.email}
+        </a>
+        <a
+          href={localizedHref('/booking', locale)}
+          class="btn-secondary flex items-center justify-center gap-2"
+        >
+          {t.contact.bookButton}
+        </a>
+        <a
+          href="https://soundundlicht-stuttgart.de/vermietung"
+          class="btn-secondary flex items-center justify-center gap-2"
+          target="_blank" rel="noopener"
+        >
+          {t.contact.rentButton}
+        </a>
+      </div>
+
+        <!-- Google Maps -->
+      <div class="mt-12 w-full h-64 md:h-80 rounded-lg overflow-hidden">
+        <iframe class="iframe-googlemaps"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2633.5828618899773!2d9.15913277708782!3d48.69433947131032!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4799c318ddfada49%3A0x8c761bb0db8ae55e!2sHolger%20Kampffmeyer%20DJ%20Dienstleistungen!5e0!3m2!1sde!2sde!4v1773674458531!5m2!1sde!2sde"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title={t.contact.mapTitle}>
+        </iframe>
+      </div>
+
+      <!-- Social Links -->
+      <div class="mt-12 flex justify-center gap-6">
+        <a
+          href="https://www.facebook.com/holger.kampffmeyer"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="social-link"
+        >
+          <Icon name="facebook" class="h-7 w-7" />
+        </a>
+        <a
+          href="https://www.instagram.com/djhulk_de"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="social-link"
+        >
+          <Icon name="instagram" class="h-7 w-7" />
+        </a>
+        <a
+          href="https://www.mixcloud.com/holger-kampffmeyer/"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="social-link"
+        >
+          <Icon name="mixcloud" class="h-7 w-7" />
+        </a>
+        <a
+          href="https://open.spotify.com/user/11131869179?si=712b7425643f4f3e"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="social-link"
+        >
+          <Icon name="spotify" class="h-7 w-7" />
+        </a>
+        <a
+          href="https://www.youtube.com/@djhulk_de"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="social-link"
+        >
+          <Icon name="youtube" class="h-7 w-7" />
+        </a>
+        <a
+          href="https://www.linkedin.com/in/holger-kampffmeyer-390b6789/"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="social-link"
+        >
+          <Icon name="linkedin" class="h-7 w-7" />
+        </a>
+        <a
+          href="https://github.com/holgerkampffmeyer2/"
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="social-link"
+        >
+          <Icon name="github" class="h-7 w-7" />
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section-padding bg-[var(--color-bg)]">
+    <div class="max-w-4xl mx-auto">
+      <FAQSection faqs={faqs} locale={locale} />
+    </div>
+  </section>
+
+<Footer />
+</Layout>

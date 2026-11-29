@@ -1,10 +1,14 @@
 ---
+import { ui } from '../data/i18n';
+import { localeFromPath } from '../utils/locale';
+
 interface Props {
   images: { src: string; alt: string }[];
   initialIndex?: number;
 }
 
 const { images, initialIndex = 0 } = Astro.props;
+const t = ui[localeFromPath(Astro.url.pathname)].common;
 ---
 
 <dialog
@@ -17,7 +21,7 @@ const { images, initialIndex = 0 } = Astro.props;
 
   <button
     class="lightbox-close fixed top-6 right-6 z-10 p-2 text-white/80 hover:text-white transition-colors rounded-full bg-white/10 backdrop-blur-sm"
-    aria-label="Lightbox schließen"
+    aria-label={t.lightboxClose}
     data-lightbox-close
   >
     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -27,7 +31,7 @@ const { images, initialIndex = 0 } = Astro.props;
 
   <button
     class="lightbox-nav lightbox-prev fixed left-6 top-1/2 -translate-y-1/2 z-10 p-3 text-white/80 hover:text-white transition-colors rounded-full bg-white/10 backdrop-blur-sm hidden sm:flex"
-    aria-label="Vorheriges Bild"
+    aria-label={t.lightboxPrevious}
     data-lightbox-prev
   >
     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -37,7 +41,7 @@ const { images, initialIndex = 0 } = Astro.props;
 
   <button
     class="lightbox-nav lightbox-next fixed right-6 top-1/2 -translate-y-1/2 z-10 p-3 text-white/80 hover:text-white transition-colors rounded-full bg-white/10 backdrop-blur-sm hidden sm:flex"
-    aria-label="Nächstes Bild"
+    aria-label={t.lightboxNext}
     data-lightbox-next
   >
     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -61,12 +65,12 @@ const { images, initialIndex = 0 } = Astro.props;
     <span id="lightbox-current">1</span> / <span id="lightbox-total">{images.length}</span>
   </div>
 
-  <div class="lightbox-thumbs fixed bottom-6 left-1/2 -translate-x-1/2 flex gap-2 p-2 max-w-[90vw] overflow-x-auto hidden lg:flex" role="group" aria-label="Miniaturansichten">
+  <div class="lightbox-thumbs fixed bottom-6 left-1/2 -translate-x-1/2 flex gap-2 p-2 max-w-[90vw] overflow-x-auto hidden lg:flex" role="group" aria-label={t.lightboxThumbnails}>
     {images.map((img, i) => (
       <button
         class="lightbox-thumb flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all duration-200 {i === initialIndex ? 'border-[var(--color-secondary)] scale-110' : 'border-transparent opacity-60 hover:opacity-100'}"
         aria-pressed={i === initialIndex}
-        aria-label={`Bild ${i + 1} anzeigen`}
+        aria-label={`${t.lightboxShowImage} ${i + 1}`}
         data-lightbox-thumb={i}
       >
         <img src={img.src} alt="" class="w-full h-full object-cover" loading="lazy" />

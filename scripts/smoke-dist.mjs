@@ -13,20 +13,28 @@ const BLOG_DATA = JSON.parse(
 );
 const SAMPLE_MIX = BLOG_DATA.posts.find((post) => post.hasTracklist)?.slug;
 
-const FILES = [
+const LOCALIZED_PAGES = [
   'index.html',
-  'rss.xml',
-  'urllist.txt',
-  'robots.txt',
-  'sitemap-index.xml',
   'djhulk-electronic-music/index.html',
   'dj/mixes-weekly/index.html',
   'dj/mixes-blog-archive/index.html',
   'dj/labels/index.html',
+  'dj/videos/index.html',
+  'dj/em3f/index.html',
+  'work/index.html',
+  'booking/index.html',
+  'impressum/index.html',
+];
+
+const FILES = [
+  ...LOCALIZED_PAGES,
+  ...LOCALIZED_PAGES.map((page) => `en/${page}`),
+  'rss.xml',
+  'urllist.txt',
+  'robots.txt',
+  'sitemap-index.xml',
   'links/index.html',
   'vermietung/index.html',
-  'booking/index.html',
-  'en/booking/index.html',
   ...(SAMPLE_MIX
     ? [
         `dj/mixes/${SAMPLE_MIX}/index.html`,
@@ -43,21 +51,37 @@ const REDIRECT_STUBS = {
 
 const NAV_EXCLUDED_PAGES = new Set([...Object.keys(REDIRECT_STUBS), 'links/index.html']);
 
+const SITE_URL = 'https://holger-kampffmeyer.de';
+
+function basePathFor(relative) {
+  if (relative === 'index.html') return '/';
+  return `/${relative.replace(/\/index\.html$/, '')}`;
+}
+
+function canonicalFor(relative, lang) {
+  const base = basePathFor(relative);
+  const localized = lang === 'en'
+    ? (base === '/' ? '/en' : `/en${base}`)
+    : base;
+  const pathname = localized === '/' ? '/' : localized.replace(/\/+$/, '');
+  return new URL(pathname, SITE_URL).href;
+}
+
+function expectation(relative, lang) {
+  return {
+    lang,
+    ogLocale: lang === 'en' ? 'en_US' : 'de_DE',
+    canonical: canonicalFor(relative, lang),
+    alternates: true,
+    switcher: true,
+  };
+}
+
 const LOCALE_EXPECTATIONS = {
-  'booking/index.html': {
-    lang: 'de',
-    ogLocale: 'de_DE',
-    canonical: 'https://holger-kampffmeyer.de/booking',
-    alternates: true,
-    switcher: true,
-  },
-  'en/booking/index.html': {
-    lang: 'en',
-    ogLocale: 'en_US',
-    canonical: 'https://holger-kampffmeyer.de/en/booking',
-    alternates: true,
-    switcher: true,
-  },
+  ...Object.fromEntries(LOCALIZED_PAGES.flatMap((page) => [
+    [page, expectation(page, 'de')],
+    [`en/${page}`, expectation(page, 'en')],
+  ])),
   'links/index.html': {
     lang: 'en',
     ogLocale: 'en_US',
@@ -67,29 +91,26 @@ const LOCALE_EXPECTATIONS = {
   },
   ...(SAMPLE_MIX
     ? {
-        [`dj/mixes/${SAMPLE_MIX}/index.html`]: {
-          lang: 'de',
-          ogLocale: 'de_DE',
-          canonical: `https://holger-kampffmeyer.de/dj/mixes/${SAMPLE_MIX}`,
-          alternates: true,
-          switcher: true,
-        },
-        [`en/dj/mixes/${SAMPLE_MIX}/index.html`]: {
-          lang: 'en',
-          ogLocale: 'en_US',
-          canonical: `https://holger-kampffmeyer.de/en/dj/mixes/${SAMPLE_MIX}`,
-          alternates: true,
-          switcher: true,
-        },
+        [`dj/mixes/${SAMPLE_MIX}/index.html`]: expectation(`dj/mixes/${SAMPLE_MIX}/index.html`, 'de'),
+        [`en/dj/mixes/${SAMPLE_MIX}/index.html`]: expectation(`dj/mixes/${SAMPLE_MIX}/index.html`, 'en'),
       }
     : {}),
 };
 
 const LABEL_OVERVIEW_ARIA_LABEL = 'aria-label="Seitennavigation"';
 
-const NOINDEX_LABEL_PAGES = ['dj/labels/nothing-hurt/index.html'];
+const NOINDEX_LABEL_PAGES = [
+  'dj/labels/nothing-hurt/index.html',
+  'impressum/index.html',
+  'en/impressum/index.html',
+];
 const INDEXED_LABEL_PAGES = ['dj/labels/ministry-of-sound/index.html'];
-const THIN_LABEL_LINK_SOURCES = ['dj/mixes-weekly/index.html', 'dj/labels/index.html'];
+const THIN_LABEL_LINK_SOURCES = [
+  'dj/mixes-weekly/index.html',
+  'dj/labels/index.html',
+  'en/dj/mixes-weekly/index.html',
+  'en/dj/labels/index.html',
+];
 const LABEL_OVERVIEW_PAGE = 'dj/labels/index.html';
 
 function checkFile(relative) {
@@ -172,7 +193,7 @@ function checkNoThinLabelLink(relative) {
   return { ok: true };
 }
 
-function checkLabelOverview(relative) {
+function checkLabelOverview(relative, ariaLabel = LABEL_OVERVIEW_ARIA_LABEL) {
   const full = path.join(DIST_DIR, relative);
   if (!fs.existsSync(full)) return { ok: false, reason: 'fehlt' };
   const html = fs.readFileSync(full, 'utf-8');
@@ -183,7 +204,7 @@ function checkLabelOverview(relative) {
     'data-label-toggle',
     'data-label-details-row',
     'id="label-overview-data"',
-    LABEL_OVERVIEW_ARIA_LABEL,
+    ariaLabel,
   ];
   const missing = required.filter((token) => !html.includes(token));
   if (missing.length) return { ok: false, reason: `fehlt: ${missing.join(', ')}` };
@@ -199,7 +220,9 @@ function checkNavLink(relative) {
   const full = path.join(DIST_DIR, relative);
   if (!fs.existsSync(full)) return { ok: false, reason: 'fehlt' };
   const html = fs.readFileSync(full, 'utf-8');
-  if (!html.includes('href="/dj/labels"')) return { ok: false, reason: 'kein Labels-Link im Menü' };
+  if (!html.includes('href="/dj/labels"') && !html.includes('href="/en/dj/labels"')) {
+    return { ok: false, reason: 'kein Labels-Link im Menü' };
+  }
   return { ok: true };
 }
 
@@ -245,6 +268,13 @@ const overviewResult = checkLabelOverview(LABEL_OVERVIEW_PAGE);
 if (!overviewResult.ok) {
   console.log(`  ✗ ${LABEL_OVERVIEW_PAGE} — ${overviewResult.reason}`);
   failures.push(`${LABEL_OVERVIEW_PAGE} (${overviewResult.reason})`);
+}
+
+const enOverviewPage = `en/${LABEL_OVERVIEW_PAGE}`;
+const enOverviewResult = checkLabelOverview(enOverviewPage, 'aria-label="Pagination"');
+if (!enOverviewResult.ok) {
+  console.log(`  ✗ ${enOverviewPage} — ${enOverviewResult.reason}`);
+  failures.push(`${enOverviewPage} (${enOverviewResult.reason})`);
 }
 
 for (const relative of FILES.filter((file) => file.endsWith('/index.html') && !NAV_EXCLUDED_PAGES.has(file))) {

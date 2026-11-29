@@ -1,0 +1,674 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import { Picture } from 'astro:assets';
+import Hero from '../Hero.astro';
+import heroImg from '../../assets/img/_81A4010.jpg';
+import djImg1 from '../../assets/img/DSC_2311.jpg';
+import djImg2 from '../../assets/img/_P8A4017.jpg';
+import certImg from '../../assets/img/463B18D9-C20F-486C-8787-7543C1D9931F.jpg';
+import Footer from '../Footer.astro';
+import Icon from '../Icon.astro';
+import MixcloudWidget from '../MixcloudWidget.astro';
+import { getDjPersonSchema } from '../../utils/dj-schema.js';
+import { events } from '../../data/events';
+import SectionNav from '../SectionNav.astro';
+import { loadBlogPosts, createSearchablePosts } from '../../utils/blog-data';
+import { ui } from '../../data/i18n';
+import { djPageText } from '../../data/i18n/pages/dj';
+import { localizedHref } from '../../utils/locale';
+import type { Locale } from '../../types/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = djPageText[locale];
+
+const allPosts = await loadBlogPosts();
+const searchablePosts = createSearchablePosts(allPosts);
+
+// neueste Veranstaltung zuerst (Datum im Format DD.MM.YYYY)
+function eventTimestamp(date: string): number {
+  const [day, month, year] = date.split(".").map(Number);
+  return year * 10000 + month * 100 + day;
+}
+
+const sortedEvents = [...events].sort((a, b) => eventTimestamp(b.date) - eventTimestamp(a.date));
+
+interface MixcloudMix {
+  title: string;
+  key: string;
+  url: string;
+  created_time: string;
+  src: string;
+  description?: string | null;
+  [key: string]: any;
+}
+
+interface MixcloudData {
+  mixes: MixcloudMix[];
+  lastUpdated?: string;
+}
+
+let mixcloudData: MixcloudData = { mixes: [] };
+
+try {
+  const imported = await import('../../data/mixcloud-data.json');
+  if (imported && imported.default && Array.isArray(imported.default.mixes)) {
+    mixcloudData = imported.default;
+  } else {
+    throw new Error('mixcloud-data.json has invalid structure: missing default.mixes array');
+  }
+} catch (e) {
+  const msg = e instanceof Error ? e.message : String(e);
+  console.error(`Failed to load mixcloud-data.json: ${msg}`);
+  // mixcloudData remains { mixes: [] }
+}
+
+const latestMix = mixcloudData.mixes && mixcloudData.mixes.length > 0 ? mixcloudData.mixes[0] : null;
+
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).href;
+const siteUrl = (path: string) => new URL(path, Astro.site).href;
+const homeUrl = siteUrl(localizedHref('/', locale));
+const djPerson = { ...getDjPersonSchema(locale), url: canonical };
+---
+
+<Layout
+  noSiteJsonLd
+  localized
+  lang={locale}
+  title={t.seo.title}
+  description={t.seo.description}
+  image="/img/_81A4010.webp"
+  preloadImage="/img/_81A4010.webp"
+  jsonLd={[
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": ui[locale].layout.breadcrumbHome, "item": homeUrl},
+        {"@type": "ListItem", "position": 2, "name": "DJ Hulk", "item": canonical}
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": t.seo.webPageName,
+      "description": t.seo.description,
+      "url": canonical,
+      "inLanguage": locale,
+      "mainEntity": {
+        "@type": "Person",
+        "name": "DJ Hulk",
+        "alternateName": "Holger Kampffmeyer"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": t.seo.localBusinessName,
+      "description": t.seo.localBusinessDescription,
+      "url": homeUrl,
+      "image": siteUrl('/img/_81A4010.webp'),
+      "priceRange": "€€",
+      "telephone": "+49-171-1467491",
+      "email": "holger.kampffmeyer+dj@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Magellanstraße 4",
+        "addressLocality": "Leinfelden-Echterdingen",
+        "postalCode": "70771",
+        "addressRegion": "Baden-Württemberg",
+        "addressCountry": "DE"
+      },
+      "areaServed": {
+        "@type": "State",
+        "name": "Baden-Württemberg"
+      },
+      "sameAs": [
+        "https://www.facebook.com/holger.kampffmeyer",
+        "https://www.instagram.com/djhulk_de",
+        "https://www.youtube.com/@djhulk_de",
+        "https://www.mixcloud.com/holger-kampffmeyer/",
+        "https://soundcloud.com/djhulk",
+        "https://open.spotify.com/user/11131869179",
+        "https://de.ra.co/dj/djhulk"
+      ]
+    },
+    djPerson
+  ]}
+>
+  <Navbar currentPage="/djhulk-electronic-music/" />
+
+  <Hero
+    image={heroImg}
+  >
+    <div class="max-w-3xl">
+      <span
+        class="text-[var(--color-secondary)] text-lg tracking-widest uppercase animate-fadeInUp"
+        >{t.hero.eyebrow}</span
+      >
+      <h1
+        class="font-play text-5xl md:text-7xl lg:text-8xl font-bold mb-6 gradient-text animate-fadeInUp stagger-2"
+      >
+        {t.hero.title}
+      </h1>
+      <p
+        class="text-[var(--color-text-muted)] text-xl md:text-2xl mb-8 max-w-2xl animate-fadeInUp stagger-3"
+      >
+        {t.hero.subtitle}
+      </p>
+      <div
+        class="flex flex-col sm:flex-row gap-4 animate-fadeInUp stagger-4"
+      >
+        <a href="#djing" class="btn-primary"
+          >{t.hero.ctaInfo}</a
+        >
+        <a href="#mixes" class="btn-secondary"
+          >{t.hero.ctaMixes}</a
+        >
+        <a href={localizedHref('/booking', locale)} class="btn-secondary"
+          >{t.hero.ctaBooking}</a
+        >
+      </div>
+    </div>
+  </Hero>
+
+  <SectionNav sections={t.sectionNav} />
+
+  <!-- short summary for SEO and LLMs -->
+  <section class="section-padding bg-[var(--color-surface)]" aria-labelledby="seo-summary-heading">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 id="seo-summary-heading" class="sr-only">{t.seoSummary.heading}</h2>
+      <p class="text-[var(--color-text-muted)]">
+        {t.seoSummary.text}
+      </p>
+    </div>
+  </section>
+
+  <!-- DJing Section -->
+  <section id="djing" class="section-padding bg-[var(--color-bg)]">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="animate-on-scroll">
+          <span
+            class="text-[var(--color-secondary)] text-lg tracking-widest uppercase"
+            >{t.djing.eyebrow}</span
+          >
+          <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+            {t.djing.heading}
+          </h2>
+          <p class="text-[var(--color-text-muted)] mb-4">
+            {t.djing.intro}
+          </p>
+          <p class="text-[var(--color-text-muted)] mb-4">
+            {t.djing.repertoire}
+          </p>
+          <p class="text-[var(--color-text-muted)] mb-6">
+            {t.djing.collectiveBefore}<strong
+              class="text-[var(--color-primary)]"
+              >ToMaTe Stuttgart n.e.V.</strong
+            >{t.djing.collectiveAfter}<strong
+              class="text-[var(--color-primary)]"
+              >Electronic Music Family and Friends Festival</strong
+            >{t.djing.collectiveEnd}
+          </p>
+          <p class="text-[var(--color-text-muted)] mb-6">
+            {t.djing.venuesLead}<strong class="text-[var(--color-primary)]">Stuttgart</strong>{t.djing.venuesAfterStuttgart}<strong class="text-[var(--color-primary)]">Romy S.</strong>{t.djing.venuesAfterRomy}<strong class="text-[var(--color-primary)]">EX-Club Zollamt</strong>{t.djing.venuesAfterEx}<strong class="text-[var(--color-primary)]">Mrs. Jones</strong>{t.djing.venuesAfterJones}
+            {t.djing.venuesFinal}
+          </p>
+<div class="flex flex-wrap gap-4">
+            <a href={localizedHref('/dj/mixes-weekly', locale)} class="btn-primary">{t.djing.ctaWeekly}</a>
+            <a href={localizedHref('/dj/mixes-blog-archive', locale)} class="btn-secondary">{t.djing.ctaAll}</a>
+            <a href={localizedHref('/dj/em3f', locale)} class="btn-secondary">{t.djing.ctaFestival}</a>
+          </div>
+        </div>
+
+<div class="grid grid-cols-2 gap-4">
+           <Picture
+              src={djImg1}
+              formats={['avif', 'webp']}
+              alt={t.djing.imageAlt}
+              loading="lazy"
+              class="rounded-img object-cover aspect-square animate-on-scroll stagger-1"
+              widths={[400, 800]}
+              sizes="(min-width: 1024px) 25vw, 100vw"
+            />
+            <Picture
+              src={djImg2}
+              formats={['avif', 'webp']}
+              alt={t.djing.imageAlt}
+              loading="lazy"
+              class="rounded-img object-cover aspect-square animate-on-scroll stagger-2"
+              widths={[400, 800]}
+              sizes="(min-width: 1024px) 25vw, 100vw"
+            />
+         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos Section -->
+  <section id="galerie" class="section-padding bg-[var(--color-surface)]">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span
+          class="text-[var(--color-secondary)] text-lg tracking-widest uppercase"
+          >{t.videos.eyebrow}</span
+        >
+        <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+          {t.videos.heading}
+        </h2>
+        <p class="text-[var(--color-text-muted)] max-w-2xl mx-auto mb-8">
+          {t.videos.text}
+        </p>
+        <a href={localizedHref('/dj/videos', locale)} class="btn-primary"> {t.videos.cta} </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mixes Section -->
+  <section id="mixes" class="section-padding bg-[var(--color-bg)]">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span
+          class="text-[var(--color-secondary)] text-lg tracking-widest uppercase"
+          >{t.mixes.eyebrow}</span
+        >
+        <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+          {t.mixes.heading}
+        </h2>
+        <p class="text-[var(--color-text-muted)] max-w-2xl mx-auto">
+          {t.mixes.text}
+        </p>
+      </div>
+
+      <script is:inline id="mixSearchData" type="application/json" set:html={JSON.stringify(searchablePosts)}></script>
+
+      {latestMix && (
+        <MixcloudWidget 
+          src={latestMix.src} 
+          title={latestMix.title} 
+          url={latestMix.url}
+          createdTime={latestMix.created_time}
+          variant="featured"
+        />
+      )}
+
+      <div class="mix-search-wrapper max-w-xl mx-auto mt-10 mb-4">
+        <svg class="mix-search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input type="search" data-mix-search placeholder={t.mixes.searchPlaceholder} aria-label={t.mixes.searchAriaLabel} />
+      </div>
+
+      <div class="text-center animate-on-scroll">
+        <a href={localizedHref('/dj/mixes-weekly', locale)} class="btn-primary">{t.mixes.cta}</a>
+      </div>
+    </div>
+  </section>
+
+      <!-- Veranstaltungsarchiv Section -->
+      <section id="veranstaltungsarchiv" class="section-padding bg-[var(--color-surface)]">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-12 animate-on-scroll">
+            <span class="text-[var(--color-secondary)] text-lg tracking-widest uppercase">{t.events.eyebrow}</span>
+            <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">{t.events.heading}</h2>
+            <p class="text-[var(--color-text-muted)] max-w-2xl mx-auto">{t.events.text}</p>
+          </div>
+
+          <div class="relative animate-on-scroll" data-events-carousel data-events-count={sortedEvents.length}>
+            <div class="flex gap-5 overflow-x-auto snap-x pb-4 px-1 -mx-1 scrollbar-hide" data-events-track>
+              {[...sortedEvents, ...sortedEvents].map((event) => {
+                const copy = t.events.items[event.id] ?? event;
+                return (
+                <article class="snap-center shrink-0 w-64 md:w-80 bg-[var(--color-bg)] rounded-xl border border-[var(--color-border)] overflow-hidden hover:border-[var(--color-primary)] transition-colors">
+                  <a href={event.image} target="_blank" rel="noopener" class="block flex flex-col h-full">
+                    <div class="bg-black aspect-[3/4] overflow-hidden flex items-center justify-center p-2">
+                      <img
+                        src={event.image}
+                        alt={`${t.events.flyerAltPrefix} ${copy.title}, ${event.date}, ${copy.location}`}
+                        class="w-full h-full object-contain"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col">
+                      <h3 class="font-play font-semibold text-sm text-[var(--color-text)] leading-snug">{copy.title}</h3>
+                      <div class="text-[var(--color-secondary)] text-xs font-medium mt-2">{event.date}</div>
+                      <div class="text-[var(--color-text-muted)] text-xs mt-0.5">{copy.location}</div>
+                      <p class="text-[var(--color-text-muted)] text-xs leading-relaxed mt-3">{copy.description}</p>
+                    </div>
+                  </a>
+                </article>
+                );
+              })}
+            </div>
+
+            <button
+              class="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -ml-4 z-10 w-10 h-10 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] items-center justify-center hover:border-[var(--color-primary)] transition-colors"
+              data-events-prev
+            >
+              <svg class="w-5 h-5 text-[var(--color-text)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              class="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 -mr-4 z-10 w-10 h-10 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] items-center justify-center hover:border-[var(--color-primary)] transition-colors"
+              data-events-next
+            >
+              <svg class="w-5 h-5 text-[var(--color-text)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    <!-- Radio Stations Section -->
+   <section id="radio" class="section-padding bg-[var(--color-surface)]">
+     <div class="max-w-7xl mx-auto">
+       <div class="text-center mb-16 animate-on-scroll">
+         <span
+           class="text-[var(--color-secondary)] text-lg tracking-widest uppercase"
+           >{t.radio.eyebrow}</span
+         >
+         <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+           {t.radio.heading}
+         </h2>
+         <p class="text-[var(--color-text-muted)] max-w-2xl mx-auto">
+           {t.radio.text}
+         </p>
+       </div>
+
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- 365 FM Radio -->
+          <a 
+            href="https://www.365fmradio.de/" 
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="bg-[var(--color-bg)] rounded-xl p-6 hover:scale-[1.02] transition-transform group"
+          >
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 bg-[var(--color-primary)] rounded-lg flex items-center justify-center">
+                <Icon name="radio" class="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h3 class="font-play text-xl font-bold group-hover:text-[var(--color-secondary)] transition-colors">
+                  365 FM Radio
+                </h3>
+                <span class="text-[var(--color-text-muted)] text-sm">{t.radio.radio365.tagline}</span>
+              </div>
+            </div>
+            <p class="text-[var(--color-text-muted)] text-sm">
+              {t.radio.radio365.text}
+            </p>
+          </a>
+
+         <!-- CouchRadio -->
+         <a 
+           href="https://www.couchradio.ch/" 
+           target="_blank"
+           rel="noopener noreferrer nofollow"
+           class="bg-[var(--color-bg)] rounded-xl p-6 hover:scale-[1.02] transition-transform group"
+         >
+           <div class="flex items-center gap-4 mb-4">
+             <div class="w-12 h-12 bg-[var(--color-primary)] rounded-lg flex items-center justify-center">
+               <Icon name="radio" class="h-6 w-6 text-white" />
+             </div>
+             <div>
+               <h3 class="font-play text-xl font-bold group-hover:text-[var(--color-secondary)] transition-colors">
+                 CouchRadio
+               </h3>
+               <span class="text-[var(--color-text-muted)] text-sm">{t.radio.couchRadio.tagline}</span>
+             </div>
+           </div>
+           <p class="text-[var(--color-text-muted)] text-sm">
+             {t.radio.couchRadio.text}
+           </p>
+         </a>
+       </div>
+       
+          <!-- Ehrenurkunde 365 FM Radio -->
+        <div class="mt-8">
+          <a href="https://www.365fmradio.de/" target="_blank" rel="noopener noreferrer nofollow" class="block">
+            <div class="bg-[var(--color-bg)] rounded-xl p-6 hover:scale-[1.02] transition-transform group">
+              <div class="space-y-4">
+                <p class="text-[var(--color-text-muted)] font-medium text-center">{t.radio.certificateText}</p>
+                  <Picture src={certImg} formats={['avif', 'webp']} alt={t.radio.certificateAlt} loading="lazy" class="rounded-lg hover:scale-[1.02] transition-transform max-w-xs sm:max-w-md mx-auto" widths={[400]} sizes="(min-width: 640px) 448px, 320px" />
+              </div>
+            </div>
+          </a>
+        </div>
+     </div>
+   </section>
+
+    <!-- Resident Advisor Section -->
+    <section id="resident-advisor" class="section-padding bg-[var(--color-bg)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center animate-on-scroll">
+          <div class="flex justify-center mb-4">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center">
+              <Icon name="resident-advisor" class="w-10 h-10" />
+            </div>
+          </div>
+          <span
+            class="text-[var(--color-secondary)] text-lg tracking-widest uppercase"
+            >{t.residentAdvisor.eyebrow}</span
+          >
+          <h3 class="font-play text-2xl font-bold mt-4 mb-6">
+            {t.residentAdvisor.heading}
+          </h3>
+          <p class="text-[var(--color-text-muted)] mb-6">
+            {t.residentAdvisor.textBefore}
+            <a
+              href="https://de.ra.co/dj/djhulk"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="text-[var(--color-primary)] underline"
+              >{t.residentAdvisor.linkLabel}</a
+            >
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spotify Section -->
+    <section id="spotify" class="section-padding bg-[var(--color-surface)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center animate-on-scroll">
+          <span
+            class="text-[var(--color-secondary)] text-lg tracking-widest uppercase"
+            >{t.spotify.eyebrow}</span
+          >
+          <h3 class="font-play text-2xl font-bold mt-4 mb-6">
+            {t.spotify.heading}
+          </h3>
+          <p class="text-[var(--color-text-muted)] mb-6">
+            {t.spotify.text}
+          </p>
+          <div class="max-w-3xl mx-auto">
+            <iframe
+              class="iframe-spotify"
+              src="https://open.spotify.com/embed/playlist/2IiSXnINIWdFMewY55iJWA?utm_source=generator"
+              allowfullscreen
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontakt Section -->
+    <section id="kontakt" class="section-padding bg-[var(--color-bg)]">
+      <div class="max-w-4xl mx-auto text-center animate-on-scroll">
+        <span
+          class="text-[var(--color-secondary)] text-lg tracking-widest uppercase"
+          >{t.contact.eyebrow}</span
+        >
+        <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
+          {t.contact.heading}
+        </h2>
+        <p class="text-[var(--color-text-muted)] text-lg mb-10">
+          {t.contact.text}
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-6 justify-center mb-12">
+          <a
+            href={localizedHref('/booking', locale)}
+            class="btn-primary flex items-center justify-center gap-2"
+          >
+            <Icon name="calendar" class="h-5 w-5" />
+            {t.contact.ctaBooking}
+          </a>
+          <a
+            href="mailto:holger.kampffmeyer+dj@gmail.com"
+            class="btn-secondary flex items-center justify-center gap-2"
+          >
+            <Icon name="email" class="h-5 w-5" />
+            {t.contact.email}
+          </a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex justify-center gap-6">
+          <a
+            href="https://www.facebook.com/holger.kampffmeyer"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="social-link"
+          >
+            <Icon name="facebook" class="h-7 w-7" />
+          </a>
+          <a
+            href="https://www.instagram.com/djhulk_de"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="social-link"
+          >
+            <Icon name="instagram" class="h-7 w-7" />
+          </a>
+          <a
+            href="https://www.mixcloud.com/holger-kampffmeyer/"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="social-link"
+          >
+            <Icon name="mixcloud" class="h-7 w-7" />
+          </a>
+          <a
+            href="https://open.spotify.com/user/11131869179?si=712b7425643f4f3e"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="social-link"
+          >
+            <Icon name="spotify" class="h-7 w-7" />
+          </a>
+          <a
+            href="https://www.youtube.com/@djhulk_de"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="social-link"
+          >
+            <Icon name="youtube" class="h-7 w-7" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+    <script is:inline src="/assets/mix-search.js" defer></script>
+    <script>
+      import {
+        computeItemStep,
+        computeSetWidth,
+        computeMaxScrollLeft,
+        computeInitScrollLeft,
+        resolveScrollJump,
+        wrapScrollTarget,
+      } from '../../utils/carousel-scroll.js';
+
+      (function () {
+        var track = document.querySelector("[data-events-track]") as HTMLElement | null;
+        var carousel = document.querySelector("[data-events-carousel]");
+        if (!track || !carousel) return;
+
+        var total = parseInt(carousel.getAttribute("data-events-count") ?? "0") || 0;
+        // muss zum Tailwind-gap auf der Spur passen (gap-5 = 20px)
+        var gap = 20;
+        var setWidth = 0;
+        var itemStep = 0;
+        var isJumping = false;
+
+        function updateSetWidth() {
+          if (!track || track.children.length === 0) return;
+          var first = track.children[0] as HTMLElement;
+          itemStep = computeItemStep(first.offsetWidth, gap);
+          setWidth = computeSetWidth(itemStep, total);
+        }
+
+        function maxScrollLeft() {
+          return computeMaxScrollLeft(track?.scrollWidth ?? 0, track?.clientWidth ?? 0);
+        }
+
+        // setzt scrollLeft ohne CSS-Snap, damit die Position exakt erhalten bleibt
+        function setScrollLeft(target: number) {
+          if (!track) return;
+          isJumping = true;
+          track.style.scrollSnapType = "none";
+          track.scrollLeft = target;
+          requestAnimationFrame(function () {
+            if (!track) return;
+            track.style.scrollSnapType = "";
+            isJumping = false;
+          });
+        }
+
+        // springt um eine volle Carousel-Breite, damit das Layout unveraendert bleibt
+        function jumpBy(delta: number) {
+          if (!track || setWidth <= 0) return;
+          var target = wrapScrollTarget({
+            current: track.scrollLeft,
+            delta: delta,
+            setWidth: setWidth,
+            maxScrollLeft: maxScrollLeft(),
+          });
+          if (target === null) return;
+          setScrollLeft(target);
+        }
+
+        function initPosition() {
+          if (!track) return;
+          updateSetWidth();
+          setScrollLeft(computeInitScrollLeft(setWidth, maxScrollLeft()));
+        }
+
+        track.addEventListener("scroll", function () {
+          if (!track || isJumping) return;
+          updateSetWidth();
+          if (setWidth <= 0) return;
+          var jump = resolveScrollJump(track.scrollLeft, maxScrollLeft());
+          if (jump === "back") jumpBy(-setWidth);
+          else if (jump === "forward") jumpBy(setWidth);
+        });
+
+        document.querySelector("[data-events-next]")?.addEventListener("click", function () {
+          if (!track) return;
+          updateSetWidth();
+          track.scrollBy({ left: itemStep, behavior: "smooth" });
+        });
+
+        document.querySelector("[data-events-prev]")?.addEventListener("click", function () {
+          if (!track) return;
+          updateSetWidth();
+          track.scrollBy({ left: -itemStep, behavior: "smooth" });
+        });
+
+        window.addEventListener("resize", initPosition);
+        document.addEventListener("astro:page-load", initPosition);
+        initPosition();
+      })();
+    </script>
+  </Layout>

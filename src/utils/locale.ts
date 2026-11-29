@@ -29,12 +29,34 @@ export function localizedPath(path: string, locale: Locale): string {
   return base === '/' ? '/en' : `/en${base}`;
 }
 
-const LOCALIZED_PATH_PATTERNS = [/^\/booking$/, /^\/dj\/mixes\/[^/]+$/];
+const LOCALIZED_BASE_PATHS = new Set([
+  '/',
+  '/booking',
+  '/dj/em3f',
+  '/dj/labels',
+  '/dj/mixes-blog-archive',
+  '/dj/mixes-weekly',
+  '/dj/videos',
+  '/djhulk-electronic-music',
+  '/impressum',
+  '/work',
+]);
+const LOCALIZED_DYNAMIC_PATTERNS = [/^\/dj\/labels\/[^/]+$/, /^\/dj\/mixes\/[^/]+$/];
 
-/** True only for routes that actually have a DE/EN counterpart. */
+/** True for every route that has a DE/EN counterpart (`/links` is English-only). */
 export function hasLocaleCounterpart(path: string): boolean {
   const base = stripLocale(path);
-  return LOCALIZED_PATH_PATTERNS.some((pattern) => pattern.test(base));
+  return LOCALIZED_BASE_PATHS.has(base) || LOCALIZED_DYNAMIC_PATTERNS.some((pattern) => pattern.test(base));
+}
+
+/** Localizes a path while preserving a trailing hash such as `/#djing`. */
+export function localizedHref(path: string, locale: Locale): string {
+  const hashIndex = path.indexOf('#');
+  if (hashIndex < 0) return localizedPath(path, locale);
+  const pathname = path.slice(0, hashIndex);
+  const hash = path.slice(hashIndex + 1);
+  const base = localizedPath(pathname || '/', locale);
+  return hash ? `${base}#${hash}` : base;
 }
 
 export function alternatesFor(path: string): HreflangAlternate[] {

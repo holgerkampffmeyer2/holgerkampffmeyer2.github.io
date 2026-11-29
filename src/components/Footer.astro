@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import { ui } from '../data/i18n';
-import { localeFromPath } from '../utils/locale';
+import { localeFromPath, localizedHref } from '../utils/locale';
 
 const currentYear = new Date().getFullYear();
 const locale = localeFromPath(Astro.url.pathname);
@@ -50,25 +50,25 @@ const t = ui[locale];
           </li>
           <li>
             <a
-              href="/djhulk-electronic-music"
+              href={localizedHref('/djhulk-electronic-music', locale)}
               class="text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
               >{t.nav.djing}</a>
           </li>
           <li>
             <a
-              href="/booking"
+              href={localizedHref('/booking', locale)}
               class="text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
               >{t.nav.booking}</a>
           </li>
           <li>
             <a
-              href="/work"
+              href={localizedHref('/work', locale)}
               class="text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
               >{t.nav.work}</a>
           </li>
           <li>
             <a
-              href="/impressum"
+              href={localizedHref('/impressum', locale)}
               rel="nofollow"
               class="text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
               >{t.nav.imprint}</a>

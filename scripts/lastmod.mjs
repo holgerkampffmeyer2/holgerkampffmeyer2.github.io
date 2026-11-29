@@ -7,7 +7,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.join(__dirname, '..');
 const CACHE_PATH = path.join(ROOT_DIR, '.lastmod-cache.json');
 const BLOG_DATA_PATH = path.join(ROOT_DIR, 'src/data/blog-posts.json');
-const CONCURRENCY = 32;
 
 let cache = null;
 
@@ -25,19 +24,32 @@ function collectSourceFiles() {
   return [...files];
 }
 
-function gitDateForFile(file) {
-  return new Promise(resolve => {
+function gitDatesForFiles(files) {
+  return new Promise((resolve) => {
+    if (files.length === 0) {
+      resolve(new Map());
+      return;
+    }
+
     execFile(
       'git',
-      ['log', '-1', '--format=%cI', '--', file],
-      { cwd: ROOT_DIR, maxBuffer: 1024 * 1024 },
+      ['log', '--format=%x1e%cI', '--name-only', '--', ...files],
+      { cwd: ROOT_DIR, maxBuffer: 16 * 1024 * 1024 },
       (err, stdout) => {
-        if (!err && stdout.trim()) {
-          resolve(stdout.trim());
-          return;
+        const dates = new Map();
+        if (!err) {
+          let commitDate = null;
+          for (const line of stdout.split('\n')) {
+            const value = line.trim();
+            if (!value) continue;
+            if (value.startsWith('\x1e')) {
+              commitDate = value.slice(1);
+              continue;
+            }
+            if (commitDate && !dates.has(value)) dates.set(value, commitDate);
+          }
         }
-        const stat = fs.statSync(path.join(ROOT_DIR, file), { throwIfNoEntry: false });
-        resolve(stat ? stat.mtime.toISOString() : null);
+        resolve(dates);
       }
     );
   });
@@ -45,14 +57,17 @@ function gitDateForFile(file) {
 
 async function buildCache() {
   const files = collectSourceFiles();
+  const gitDates = await gitDatesForFiles(files);
   const result = {};
-  for (let i = 0; i < files.length; i += CONCURRENCY) {
-    const chunk = files.slice(i, i + CONCURRENCY);
-    const dates = await Promise.all(chunk.map(gitDateForFile));
-    chunk.forEach((file, j) => {
-      if (dates[j]) result[file] = dates[j].slice(0, 10);
-    });
+
+  for (const file of files) {
+    const date = gitDates.get(file) || (() => {
+      const stat = fs.statSync(path.join(ROOT_DIR, file), { throwIfNoEntry: false });
+      return stat ? stat.mtime.toISOString() : null;
+    })();
+    if (date) result[file] = date.slice(0, 10);
   }
+
   return result;
 }
 

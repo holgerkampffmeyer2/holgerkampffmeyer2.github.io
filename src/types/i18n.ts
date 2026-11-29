@@ -39,6 +39,14 @@ export interface UiDictionary {
   };
   common: {
     faqHeading: string;
+    sliderPrev: string;
+    sliderNext: string;
+    sliderSlide: string;
+    lightboxClose: string;
+    lightboxPrevious: string;
+    lightboxNext: string;
+    lightboxThumbnails: string;
+    lightboxShowImage: string;
     pagination: string;
     previous: string;
     next: string;

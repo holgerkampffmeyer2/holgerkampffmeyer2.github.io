@@ -4,6 +4,7 @@ import {
   intlLocaleFor,
   localeFromPath,
   hasLocaleCounterpart,
+  localizedHref,
   localizedPath,
   ogLocaleFor,
   stripLocale,
@@ -29,14 +30,22 @@ describe('locale helpers', () => {
   });
 
   it('detects routes with a locale counterpart', () => {
+    expect(hasLocaleCounterpart('/')).toBe(true);
     expect(hasLocaleCounterpart('/booking')).toBe(true);
     expect(hasLocaleCounterpart('/en/booking')).toBe(true);
     expect(hasLocaleCounterpart('/dj/mixes/mix-205')).toBe(true);
     expect(hasLocaleCounterpart('/en/dj/mixes/mix-205')).toBe(true);
-    expect(hasLocaleCounterpart('/')).toBe(false);
-    expect(hasLocaleCounterpart('/dj/mixes-weekly')).toBe(false);
-    expect(hasLocaleCounterpart('/djhulk-electronic-music')).toBe(false);
+    expect(hasLocaleCounterpart('/dj/labels/planet-rave')).toBe(true);
+    expect(hasLocaleCounterpart('/dj/mixes-weekly')).toBe(true);
+    expect(hasLocaleCounterpart('/djhulk-electronic-music')).toBe(true);
+    expect(hasLocaleCounterpart('/impressum')).toBe(true);
     expect(hasLocaleCounterpart('/links')).toBe(false);
+  });
+
+  it('localizes paths with hashes', () => {
+    expect(localizedHref('/#djing', 'en')).toBe('/en#djing');
+    expect(localizedHref('/#mixes', 'de')).toBe('/#mixes');
+    expect(localizedHref('/en/dj/mixes-weekly', 'de')).toBe('/dj/mixes-weekly');
   });
 
   it('builds de, en and x-default alternates', () => {

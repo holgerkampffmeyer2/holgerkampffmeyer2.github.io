@@ -11,36 +11,75 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { chromium } from 'playwright';
+import { labelSlug } from '../src/utils/label-slug.js';
 
 const BASE_URL = process.env.BASE_URL || 'http://localhost:4321';
 const ROOT_DIR = process.cwd();
 const blogData = JSON.parse(
   fs.readFileSync(path.join(ROOT_DIR, 'src/data/blog-posts.json'), 'utf8')
 );
+const labelData = JSON.parse(
+  fs.readFileSync(path.join(ROOT_DIR, 'src/data/labels.json'), 'utf8')
+);
 const MIX_SLUG = blogData.posts.find((post) => post.hasTracklist)?.slug;
+const LABEL_PATH = labelSlug(Object.values(labelData.labels || {})[0]?.name || '');
 
-const PAGES = [
+const STATIC_ROUTES = [
   '/',
+  '/en',
   '/djhulk-electronic-music',
+  '/en/djhulk-electronic-music',
   '/dj/mixes-weekly',
+  '/en/dj/mixes-weekly',
   '/dj/mixes-blog-archive',
+  '/en/dj/mixes-blog-archive',
   '/dj/labels',
+  '/en/dj/labels',
   '/dj/videos',
+  '/en/dj/videos',
+  '/dj/em3f',
+  '/en/dj/em3f',
   '/work',
-  '/links',
+  '/en/work',
   '/booking',
   '/en/booking',
+  '/impressum',
+  '/en/impressum',
+  '/links',
   '/booking?theme=electric-night',
-  ...(MIX_SLUG ? [`/dj/mixes/${MIX_SLUG}`, `/en/dj/mixes/${MIX_SLUG}`] : []),
 ];
+
+const PAGES = [
+  ...STATIC_ROUTES,
+  ...(MIX_SLUG ? [`/dj/mixes/${MIX_SLUG}`, `/en/dj/mixes/${MIX_SLUG}`] : []),
+  ...(LABEL_PATH ? [`/dj/labels/${LABEL_PATH}`, `/en/dj/labels/${LABEL_PATH}`] : []),
+];
+
+const LOCALIZED_BASE_PATHS = new Set([
+  '/',
+  '/booking',
+  '/dj/em3f',
+  '/dj/labels',
+  '/dj/mixes-blog-archive',
+  '/dj/mixes-weekly',
+  '/dj/videos',
+  '/djhulk-electronic-music',
+  '/impressum',
+  '/work',
+]);
+const LOCALIZED_DYNAMIC = [/^\/dj\/labels\/[^/]+$/, /^\/dj\/mixes\/[^/]+$/];
 
 function normalizePath(pathname) {
   return pathname.replace(/\/+$/, '') || '/';
 }
 
+function localeBase(pathname) {
+  return normalizePath(pathname.replace(/^\/en(?=\/|$)/, '') || '/');
+}
+
 function isLocalizedRoute(pathname) {
-  const base = normalizePath(pathname.replace(/^\/en(?=\/|$)/, '') || '/');
-  return base === '/booking' || /^\/dj\/mixes\/[^/]+$/.test(base);
+  const base = localeBase(pathname);
+  return LOCALIZED_BASE_PATHS.has(base) || LOCALIZED_DYNAMIC.some((pattern) => pattern.test(base));
 }
 
 const failures = [];
@@ -70,7 +109,7 @@ try {
     }
 
     const lang = await page.locator('html').getAttribute('lang');
-    const expectedLang = route.startsWith('/en') ? 'en' : route === '/links' ? 'en' : 'de';
+    const expectedLang = route.startsWith('/en') || route === '/links' ? 'en' : 'de';
     if (lang !== expectedLang) {
       failures.push(`${route}: html lang="${lang}", expected "${expectedLang}"`);
     }
@@ -90,6 +129,12 @@ try {
       failures.push(`${route}: switcher links to unsupported locale route`);
     }
 
+    const base = localeBase(new URL(url).pathname);
+    const expectedHref = {
+      de: base === '/' ? '/' : base,
+      en: base === '/' ? '/en' : `/en${base}`,
+    };
+
     for (const link of switcherLinks) {
       if (!link.href) {
         failures.push(`${route}: switcher ${link.hreflang} has no href`);
@@ -102,6 +147,10 @@ try {
       }
       if (!isLocalizedRoute(target.pathname)) {
         failures.push(`${route}: switcher ${link.hreflang} targets ${target.pathname} without counterpart`);
+      }
+      const expected = expectedHref[link.hreflang];
+      if (expected && normalizePath(target.pathname) !== normalizePath(expected)) {
+        failures.push(`${route}: switcher ${link.hreflang} -> ${target.pathname}, expected ${expected}`);
       }
       const targetResponse = await context.request.get(target.toString());
       if (targetResponse.status() >= 400) {

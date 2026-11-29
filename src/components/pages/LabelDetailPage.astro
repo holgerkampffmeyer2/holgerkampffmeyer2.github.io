@@ -1,0 +1,190 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import Icon from '../Icon.astro';
+import { isIndexableLabel } from '../../utils/label-indexability.mjs';
+import { buildBreadcrumbSchema } from '../../utils/schema-builders.js';
+import type { LabelStaticPathProps } from '../../utils/label-static-paths';
+import { formatDate } from '../../utils/format';
+import { localizedHref } from '../../utils/locale';
+import { requireMixLocaleText } from '../../data/mix-i18n';
+import { labelsPageText } from '../../data/i18n/pages/labels';
+import type { Locale } from '../../types/i18n';
+
+interface Props extends LabelStaticPathProps {
+  locale: Locale;
+}
+
+const { entry, locale } = Astro.props;
+const t = labelsPageText[locale];
+const mixCount = entry.mixes.length;
+const mixLabel = mixCount === 1 ? t.meta.mixSingular : t.meta.mixPlural;
+const trackLabel = entry.trackCount === 1 ? t.meta.trackSingular : t.meta.trackPlural;
+
+function fill(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
+}
+
+const titleValues = {
+  name: entry.name,
+  mixCount,
+  mixLabel,
+};
+const longTitle = fill(t.meta.detailTitleLong, titleValues);
+const pageTitle =
+  longTitle.length <= 68 ? longTitle : fill(t.meta.detailTitleShort, titleValues);
+
+const localizedMixes = entry.mixes.map((mix) => ({
+  ...mix,
+  displayLabel: requireMixLocaleText(mix.slug, locale).title,
+}));
+const trackExamples = localizedMixes
+  .flatMap((mix) => mix.tracks.map((track) => `${track.artist} - ${track.title}`.trim()))
+  .filter((value, index, all) => value.length > 3 && all.indexOf(value) === index)
+  .slice(0, 2);
+const descriptionBase = fill(t.meta.detailDescriptionBase, {
+  name: entry.name,
+  mixCount,
+  mixLabel,
+  trackCount: entry.trackCount,
+  trackLabel,
+});
+const exampleText = (examples: string[]) =>
+  `${t.meta.detailExamplesPrefix}${fill(t.meta.detailExamples, {
+    examples: examples.join(t.meta.detailExampleJoin),
+  })}`;
+const descriptionCandidates = [
+  trackExamples.length > 1
+    ? `${descriptionBase}${exampleText(trackExamples)}${t.meta.detailDescriptionSuffix}`
+    : '',
+  trackExamples.length > 0
+    ? `${descriptionBase}${exampleText([trackExamples[0]])}${t.meta.detailDescriptionSuffix}`
+    : '',
+  `${descriptionBase}${t.meta.detailDescriptionSuffix}`,
+].filter((candidate) => candidate.length > 0);
+const pageDescription =
+  descriptionCandidates.find((candidate) => candidate.length <= 160) ??
+  descriptionCandidates[descriptionCandidates.length - 1];
+
+const siteUrl = Astro.site ?? Astro.url;
+const absoluteUrl = (path: string) => new URL(localizedHref(path, locale), siteUrl).href;
+const pageUrl = absoluteUrl(`/dj/labels/${entry.slug}`);
+const breadcrumbSegments = [
+  { label: t.breadcrumb.home, href: localizedHref('/', locale) },
+  { label: t.breadcrumb.djHulk, href: localizedHref('/djhulk-electronic-music', locale) },
+  { label: t.breadcrumb.labels, href: localizedHref('/dj/labels', locale) },
+  { label: fill(t.breadcrumb.labelPrefix, { name: entry.name }) },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#webpage`,
+    mainEntityOfPage: pageUrl,
+    name: fill(t.meta.detailSchemaName, { name: entry.name }),
+    description: pageDescription,
+    inLanguage: locale,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${pageUrl}#organization`,
+    name: entry.name,
+    url: entry.url || undefined,
+    description: fill(t.meta.detailOrganizationDescription, { name: entry.name }),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${pageUrl}#list`,
+    numberOfItems: mixCount,
+    itemListElement: localizedMixes.map((mix, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: mix.displayLabel,
+      url: absoluteUrl(`/dj/mixes/${mix.slug}`),
+    })),
+  },
+  buildBreadcrumbSchema(breadcrumbSegments, { baseUrl: siteUrl.href }),
+];
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  jsonLd={jsonLd}
+  noIndex={!isIndexableLabel(entry.name)}
+  localized={true}
+  lang={locale}
+>
+  <Navbar currentPage="/dj/labels" />
+
+  <Breadcrumb segments={breadcrumbSegments} />
+
+  <section class="pt-8 pb-16 hero-gradient" aria-labelledby="label-heading">
+    <div class="max-w-4xl mx-auto px-4">
+      <h1 id="label-heading" class="font-play text-3xl md:text-4xl lg:text-5xl font-bold gradient-text mb-4">
+        {entry.name}
+      </h1>
+
+      <p class="text-[var(--color-text-muted)] text-lg mb-6 max-w-2xl">
+        {fill(t.detail.intro, { name: entry.name, trackCount: entry.trackCount, trackLabel, mixCount, mixLabel })}
+      </p>
+
+      {entry.url && (
+        <a
+          href={entry.url}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-[var(--color-surface)] rounded-lg border border-[var(--color-border)] hover:border-[var(--color-secondary)] transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] mb-8"
+        >
+          <Icon name="link" class="w-4 h-4" />
+          <span>{fill(t.detail.officialWebsite, { name: entry.name })}</span>
+        </a>
+      )}
+
+      <h2 class="font-play text-lg font-bold mb-4">{fill(t.detail.mixesHeading, { name: entry.name })}</h2>
+
+      <div class="space-y-4">
+        {localizedMixes.map((mix) => (
+          <article class="p-4 bg-[var(--color-surface)] rounded-lg border border-[var(--color-border)]">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <a
+                href={localizedHref(`/dj/mixes/${mix.slug}`, locale)}
+                class="font-medium text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors"
+              >
+                {mix.displayLabel}
+              </a>
+              <time
+                datetime={mix.created_time}
+                class="text-xs text-[var(--color-text-muted)]"
+              >
+                {formatDate(mix.created_time, locale)}
+              </time>
+            </div>
+            <ul class="text-sm text-[var(--color-text-muted)] space-y-1">
+              {mix.tracks.map((track) => (
+                <li>
+                  <span class="text-[var(--color-text)]">{track.artist}</span>
+                  {' – '}
+                  {track.title}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <a href={localizedHref('/dj/labels', locale)} class="btn-secondary">{t.detail.allLabels}</a>
+        <a href={localizedHref('/dj/mixes-weekly', locale)} class="btn-secondary">{t.detail.allMixes}</a>
+        <a href={localizedHref('/dj/mixes-blog-archive', locale)} class="btn-secondary">{t.detail.mixArchive}</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

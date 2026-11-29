@@ -125,7 +125,7 @@ describe('mix SEO', () => {
   });
 
   it('uses distinct JSON-LD ids for label pages and matches mix references', () => {
-    const source = fs.readFileSync(path.join(ROOT_DIR, 'src/pages/dj/labels/[label].astro'), 'utf8');
+    const source = fs.readFileSync(path.join(ROOT_DIR, 'src/components/pages/LabelDetailPage.astro'), 'utf8');
     expect(source).toContain("'@type': 'CollectionPage'");
     expect(source).toContain("'@type': 'Organization'");
     expect(source).toContain('#webpage');
