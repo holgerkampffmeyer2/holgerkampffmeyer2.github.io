@@ -37,7 +37,7 @@ Sekundäres Ziel: organischer SEO-Traffic über DJ-Mix-Seiten und Tracklists.
 - `pnpm run label:apply` — Label-Vorschläge in src/data/labels.json mergen
 - `pnpm run label:urls` — Label-URLs recherchieren (MusicBrainz url-rels) → label-urls.json
 - `pnpm run label:urls:apply` — Label-URLs aus label-urls.json in labels.json mergen (nur `url`-Felder)
-- `pnpm run stats:fetch` — Social Stats (Instagram, Facebook, Mixcloud) zur Buildzeit abrufen → src/data/social-stats.json
+- `pnpm run stats:fetch` — Social Stats (Instagram, Facebook, Mixcloud) abrufen → src/data/social-stats.json (läuft auch in `build` und `build:full`)
 - `pnpm run epk:og` — OG-Images für Booking-Seite generieren (1200×630)
 - `pnpm run epk:pdf` — EPK-PDFs für DE/EN via Playwright generieren (dist muss gebaut sein)
 - `pnpm run epk:zip` — Press-Kit-ZIP aus generierten Assets bauen
@@ -122,7 +122,7 @@ Auf Zuruf "neuen Mix-Post" / "neuen Blog-Eintrag":
 ### Booking / EPK-Seite pflegen
 1. Inhalte in `src/data/booking.de.ts` / `src/data/booking.en.ts` anpassen (Typen in `booking.types.ts`, Barrel `booking.ts`).
 2. Falls neue Pressefotos: `node scripts/import-booking-images.mjs` ausführen, dann `pnpm run epk:og` für OG-Images.
-3. `pnpm run stats:fetch` für aktuelle Follower-Zahlen (optional, Cache 24h).
+3. `pnpm run stats:fetch` für aktuelle Follower-Zahlen (läuft bereits in `build`/`build:full`; manuell nur bei Bedarf).
 4. `pnpm run build && pnpm run epk:pdf` — EPK-PDFs neu generieren (committen).
 5. `pnpm run epk:zip` — Press-Kit-ZIP neu bauen (committen).
 6. `pnpm run build:seo` für Sitemap/RSS/urllist.

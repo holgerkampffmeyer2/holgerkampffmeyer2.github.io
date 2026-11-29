@@ -4,14 +4,21 @@ Commands in [AGENTS.md](../AGENTS.md). Details siehe unten.
 
 ## Build-Prozess
 
+### build (Standard)
+1. `node scripts/fetch-social-stats.mjs` → Follower-Zahlen aktualisieren → `src/data/social-stats.json`; bei erfolgreichem Abruf wird auch `updatedAt` auf das Build-Datum gesetzt
+2. `node scripts/generate-mix-og.mjs` → OG-Bilder (1200×630 JPEG) für Mix-Seiten
+3. `astro build` → statische Seite in `dist/` (inkl. Sitemap via @astrojs/sitemap)
+
 ### build:full (für neue Mix-Posts)
 1. `node scripts/fetch-mixcloud.mjs` → Mixcloud-Daten abrufen (parallelisiert) → `src/data/`
-2. `node scripts/optimize-images.mjs` → Bilder optimieren
-3. `node scripts/lastmod.mjs` → letzte Git-Änderungsdaten sammeln → `.lastmod-cache.json` (Sitemap-`lastmod`)
-4. `astro build` → statische Seite in `dist/` (inkl. Sitemap via @astrojs/sitemap)
-5. `node scripts/generate-rss.mjs` → RSS-Feed → `public/rss.xml` + `dist/rss.xml`
-6. `node scripts/generate-urllist.mjs` → `public/urllist.txt` + `dist/urllist.txt`
-7. **Automatisch:** OG-Bilder (1200×630 JPEG) werden aus Mixcloud-Covers generiert → `public/og/mix-{slug}.jpg` (`src/utils/og-image.js`)
+2. `pnpm run mix:i18n` → DE/EN-Overlay für alle Mix-Posts
+3. `node scripts/fetch-social-stats.mjs` → Follower-Zahlen aktualisieren
+4. `node scripts/optimize-images.mjs` → Bilder optimieren
+5. `node scripts/generate-mix-og.mjs` → OG-Bilder
+6. `node scripts/lastmod.mjs` → letzte Git-Änderungsdaten sammeln → `.lastmod-cache.json` (Sitemap-`lastmod`)
+7. `astro build` → statische Seite in `dist/` (inkl. Sitemap via @astrojs/sitemap)
+8. `node scripts/generate-rss.mjs` → RSS-Feed → `public/rss.xml` + `dist/rss.xml`
+9. `node scripts/generate-urllist.mjs` → `public/urllist.txt` + `dist/urllist.txt`
 
 ### build:seo (nach Code-Änderungen)
 1. `node scripts/lastmod.mjs` → `.lastmod-cache.json` aktualisieren
@@ -30,8 +37,9 @@ Commands in [AGENTS.md](../AGENTS.md). Details siehe unten.
 ## Caching
 - Mixcloud-Script: 24h Cache (`node_modules/.mixcloud-fetch`), Details-Requests parallelisiert
 - **Wichtig:** Für neue Mixes auf Mixcloud muss `--force` verwendet werden: `node scripts/fetch-mixcloud.mjs --force`
-- `pnpm run build` ist schnell (~15-20s)
-- Für frische Daten + SEO: `pnpm run build:full`
+- Social-Stats haben keinen lokalen Cache: Bei Fehlschlägen bleiben die letzten Werte und das letzte Datum erhalten; der Build bricht deshalb nicht ab
+- `pnpm run build` aktualisiert Social Stats, Mix-OG-Bilder und die Seite; `build:seo` ergänzt RSS/urllist
+- Für frische Mix-Daten + SEO: `pnpm run build:full`
 
 ## CI (GitHub Actions)
 

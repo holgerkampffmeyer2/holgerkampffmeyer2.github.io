@@ -90,7 +90,7 @@ async function main() {
   const current = readCurrent();
   const platforms = { ...current.platforms };
   const failures = [];
-  let changed = false;
+  let fetchedCount = 0;
 
   for (const [key, source] of Object.entries(SOURCES)) {
     try {
@@ -101,16 +101,12 @@ async function main() {
         throw new Error('could not parse follower count');
       }
 
-      const previous = platforms[key]?.count;
-      if (previous !== count) {
-        changed = true;
-      }
-
       platforms[key] = {
         count,
         url: source.profileUrl,
         handle: source.handle,
       };
+      fetchedCount += 1;
       console.log(`✓ ${key}: ${count}`);
     } catch (error) {
       failures.push(`${key}: ${error.message}`);
@@ -122,15 +118,17 @@ async function main() {
     }
   }
 
-  if (changed || !current.updatedAt) {
+  if (fetchedCount > 0) {
     const output = {
       updatedAt: new Date().toISOString().slice(0, 10),
       platforms,
     };
     fs.writeFileSync(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`);
-    console.log(`Wrote ${path.relative(ROOT_DIR, OUTPUT_PATH)}`);
+    console.log(
+      `Wrote ${path.relative(ROOT_DIR, OUTPUT_PATH)} (${fetchedCount}/${Object.keys(SOURCES).length} sources refreshed)`,
+    );
   } else {
-    console.log('No changes, social stats left untouched');
+    console.log('No successful fetch, social stats left untouched');
   }
 
   if (failures.length && strict) {

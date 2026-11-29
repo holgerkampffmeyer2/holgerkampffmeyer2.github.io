@@ -15,7 +15,7 @@ export interface FaqItem {
 
 function pageIds(pageId: string, locale: Locale): string[] {
   if (locale === 'de') return [pageId];
-  return [pageId.endsWith('-en') ? pageId : `${pageId}-en`, pageId];
+  return [pageId.endsWith('-en') ? pageId : `${pageId}-en`];
 }
 
 export function getFaqsForPage(pageId: string, locale: Locale = 'de'): FaqItem[] {

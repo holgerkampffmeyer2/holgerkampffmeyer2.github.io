@@ -5,7 +5,7 @@
   "packageManager": "pnpm@12.4.2",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/generate-mix-og.mjs && astro build",
+    "build": "node scripts/fetch-social-stats.mjs && node scripts/generate-mix-og.mjs && astro build",
     "build:images": "node scripts/optimize-images.mjs",
     "build:seo": "node scripts/lastmod.mjs && node scripts/generate-rss.mjs && node scripts/generate-urllist.mjs",
     "build:full": "node scripts/fetch-mixcloud.mjs && pnpm run mix:i18n && node scripts/fetch-social-stats.mjs && node scripts/optimize-images.mjs && node scripts/generate-mix-og.mjs && node scripts/lastmod.mjs && astro build && node scripts/generate-rss.mjs && node scripts/generate-urllist.mjs",
