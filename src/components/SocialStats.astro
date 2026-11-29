@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import socialStats from '../data/social-stats.json';
+import { formatDateTime } from '../utils/format';
+import { intlLocaleFor } from '../utils/locale';
 
 interface Props {
   lang?: 'de' | 'en';
@@ -37,9 +39,9 @@ const platforms = [
   },
 ];
 
-const formatter = new Intl.NumberFormat(lang === 'de' ? 'de-DE' : 'en-US');
+const formatter = new Intl.NumberFormat(intlLocaleFor(lang));
 const updatedAt = new Date(`${socialStats.updatedAt}T00:00:00Z`);
-const updatedLabelText = updatedAt.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', {
+const updatedLabelText = formatDateTime(updatedAt, lang, {
   day: '2-digit',
   month: 'long',
   year: 'numeric',

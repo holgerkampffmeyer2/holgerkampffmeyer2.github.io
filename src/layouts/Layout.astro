@@ -1,21 +1,26 @@
 ---
 import '../styles/global.css';
 import '../styles/fonts.css';
+import type { Locale } from '../types/i18n';
+import { ui } from '../data/i18n';
 import { localBusinessJsonLd, siteNavigationJsonLd } from '../data/jsonLd';
+import { alternatesFor, localeFromPath, ogLocaleFor, withSearch } from '../utils/locale';
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
-  /** document language (default: de) */
-  lang?: 'de' | 'en';
-  /** page-specific keywords (falls back to site defaults) */
+  /** document language (default: derived from the current path) */
+  lang?: Locale;
+  /** page-specific keywords (falls back to locale defaults) */
   keywords?: string;
-  /** Open Graph locale (default: de_DE) */
+  /** Open Graph locale (default: derived from the active locale) */
   ogLocale?: string;
-  /** hreflang alternates for multilingual pages */
+  /** explicit hreflang alternates; overrides the generated ones */
   alternates?: { hreflang: string; href: string }[];
-  /** skip link label (default: Zum Inhalt springen) */
+  /** emit generated de/en/x-default alternates for localized routes */
+  localized?: boolean;
+  /** skip link label (default: locale-specific) */
   skipLinkLabel?: string;
   /** prevent indexing (e.g. legal pages) */
   noIndex?: boolean;
@@ -41,15 +46,16 @@ interface Props {
   twitterPlayerHeight?: number;
 }
 
-const { 
-  title, 
-  description = "DJ Hulk aus Stuttgart. Electronic Music DJ für Events, Feiern und Hochzeiten. Wöchentliche DJ Mixes auf Mixcloud.",
+const {
+  title,
+  description,
   image = "/img/djhulk_logo.webp",
-  lang = 'de',
+  lang,
   keywords,
-  ogLocale = 'de_DE',
+  ogLocale,
   alternates,
-  skipLinkLabel = 'Zum Inhalt springen',
+  localized = false,
+  skipLinkLabel,
   noIndex = false,
   jsonLd,
   preloadImage,
@@ -73,19 +79,31 @@ if (canonicalPath === '/') {
   canonicalPath = canonicalPath.slice(0, -1);
 }
 const canonicalURL = new URL(canonicalPath, Astro.site);
+
+const activeLocale: Locale = lang ?? localeFromPath(Astro.url.pathname);
+const resolvedDescription = description ?? ui[activeLocale].layout.description;
+const resolvedKeywords = keywords ?? ui[activeLocale].layout.keywords;
+const resolvedOgLocale = ogLocale ?? ogLocaleFor(activeLocale);
+const resolvedSkipLinkLabel = skipLinkLabel ?? ui[activeLocale].layout.skipLink;
+const resolvedAlternates = alternates ?? (localized
+  ? alternatesFor(Astro.url.pathname).map(({ hreflang, href }) => ({
+      hreflang,
+      href: withSearch(href, Astro.url.search),
+    }))
+  : undefined);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={activeLocale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
+    <meta name="description" content={resolvedDescription} />
     <meta name="author" content="Holger Kampffmeyer" />
-    <meta name="keywords" content={keywords || "Holger Kampffmeyer, DJ Hulk, Stuttgart, Mixcloud, DJ, House, Tech House, Drum n Bass"} />
+    <meta name="keywords" content={resolvedKeywords} />
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
     <link rel="canonical" href={canonicalURL} />
-    {alternates?.map((alt) => (
+    {resolvedAlternates?.map((alt) => (
       <link rel="alternate" hreflang={alt.hreflang} href={new URL(alt.href, Astro.site).href} />
     ))}
     <meta name="generator" content={Astro.generator} />
@@ -100,18 +118,19 @@ const canonicalURL = new URL(canonicalPath, Astro.site);
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": title,
-      "description": description,
+      "description": resolvedDescription,
       "url": canonicalURL.href,
+      "inLanguage": activeLocale,
       "mainEntity": {
         "@id": "https://holger-kampffmeyer.de/#dj"
       }
     })} />
 
     <!-- Schema.org LocalBusiness -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd(activeLocale))} />
 
     <!-- JSON-LD SiteNavigationElement as ItemList -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(siteNavigationJsonLd)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(siteNavigationJsonLd(activeLocale))} />
     </>)}
     {jsonLd && (
       Array.isArray(jsonLd) ? jsonLd : [jsonLd]
@@ -187,14 +206,14 @@ const canonicalURL = new URL(canonicalPath, Astro.site);
     
     <!-- Open Graph -->
     <meta property="og:title" content={ogTitle || title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={resolvedDescription} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={new URL(image, Astro.site).href} />
     <meta property="og:image:width" content={ogImageWidth.toString()} />
     <meta property="og:image:height" content={ogImageHeight.toString()} />
     <meta property="og:image:alt" content={ogTitle || "DJ Hulk - Holger Kampffmeyer"} />
-    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale" content={resolvedOgLocale} />
     <meta property="og:site_name" content="DJ Hulk - Holger Kampffmeyer" />
     {ogType === "music.playlist" && <meta property="music:musician" content="https://www.mixcloud.com/holger-kampffmeyer/" />}
     
@@ -203,7 +222,7 @@ const canonicalURL = new URL(canonicalPath, Astro.site);
     <meta name="twitter:site" content="@djhulk_de" />
     <meta name="twitter:creator" content="@djhulk_de" />
     <meta name="twitter:title" content={ogTitle || title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:image" content={new URL(image, Astro.site).href} />
     {twitterPlayerUrl && <>
       <meta name="twitter:player" content={twitterPlayerUrl} />
@@ -214,7 +233,7 @@ const canonicalURL = new URL(canonicalPath, Astro.site);
   </head>
   <body class="min-h-screen">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:bg-[var(--color-primary)] focus:text-white focus:rounded-lg">
-      {skipLinkLabel}
+      {resolvedSkipLinkLabel}
     </a>
     <main id="main-content" tabindex="-1" class="outline-none">
       <slot />

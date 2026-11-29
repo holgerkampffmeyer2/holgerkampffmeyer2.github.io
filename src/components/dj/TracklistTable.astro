@@ -1,5 +1,7 @@
 ---
 import labels from '../../data/labels.json';
+import { ui } from '../../data/i18n';
+import type { Locale } from '../../types/i18n';
 import { buildTrackLabels } from '../../utils/track-labels.js';
 import { renderMobileTracklist } from '../../utils/tracklist-renderer.ts';
 import { splitTrack } from '../../utils/mix-track-data.ts';
@@ -7,9 +9,11 @@ import { splitTrack } from '../../utils/mix-track-data.ts';
 interface Props {
   tracks: string[];
   displayMode?: 'table' | 'inline' | 'responsive';
+  locale?: Locale;
 }
 
-const { tracks = [], displayMode = 'table' } = Astro.props;
+const { tracks = [], displayMode = 'table', locale = 'de' } = Astro.props;
+const t = ui[locale].mix;
 const trackLabels = buildTrackLabels(labels);
 const showLabel = trackLabels.hasAny(tracks);
 
@@ -25,10 +29,10 @@ const showMobile = isResponsive || isInline;
     <table class="w-full">
       <thead class="sticky top-0 bg-[var(--color-surface)]">
         <tr class="border-b border-[var(--color-border)]">
-          <th class="text-left text-xs text-[var(--color-text-muted)] uppercase tracking-wider py-2">Artist</th>
-          <th class="text-left text-xs text-[var(--color-text-muted)] uppercase tracking-wider py-2">Title</th>
+          <th class="text-left text-xs text-[var(--color-text-muted)] uppercase tracking-wider py-2">{t.artist}</th>
+          <th class="text-left text-xs text-[var(--color-text-muted)] uppercase tracking-wider py-2">{t.title}</th>
           {showLabel && (
-            <th class="text-left text-xs text-[var(--color-text-muted)] uppercase tracking-wider py-2">Label</th>
+            <th class="text-left text-xs text-[var(--color-text-muted)] uppercase tracking-wider py-2">{t.label}</th>
           )}
         </tr>
       </thead>

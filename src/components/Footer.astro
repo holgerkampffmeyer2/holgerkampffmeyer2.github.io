@@ -1,6 +1,11 @@
 ---
 import Icon from "./Icon.astro";
+import { ui } from '../data/i18n';
+import { localeFromPath } from '../utils/locale';
+
 const currentYear = new Date().getFullYear();
+const locale = localeFromPath(Astro.url.pathname);
+const t = ui[locale];
 ---
 
 <footer
@@ -11,29 +16,29 @@ const currentYear = new Date().getFullYear();
       <div>
         <h2 class="font-play text-xl font-bold mb-4">Holger Kampffmeyer</h2>
         <p class="text-[var(--color-text-muted)]">(DJ Hulk)</p>
-<p class="text-[var(--color-text-muted)] mt-2">
-           Meine Website für DJ-Dienstleistungen & Verleih: <a
-             href="https://soundundlicht-stuttgart.de/"
-             target="_blank"
-             rel="noopener"
-             class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium border border-[var(--color-primary)] rounded bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary)]/90 hover:text-white transition-colors"
-           >
-             Technik mieten
-           </a>
-         </p>
+        <p class="text-[var(--color-text-muted)] mt-2">
+          {t.footer.tagline} <a
+            href="https://soundundlicht-stuttgart.de/"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium border border-[var(--color-primary)] rounded bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary)]/90 hover:text-white transition-colors"
+          >
+            {t.footer.rentEquipment}
+          </a>
+        </p>
         <p class="text-[var(--color-text-muted)] mt-2">
           <a
             href="/rss.xml"
             class="inline-flex items-center gap-2 text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
           >
             <Icon name="rss" class="h-5 w-5" />
-            RSS Feed abonnieren
+            {t.footer.rss}
           </a>
         </p>
       </div>
 
       <div>
-        <h3 class="font-bold mb-4">Links</h3>
+        <h3 class="font-bold mb-4">{t.nav.links}</h3>
         <ul class="space-y-2">
           <li>
             <a
@@ -41,44 +46,44 @@ const currentYear = new Date().getFullYear();
               target="_blank"
               rel="noopener"
               class="text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
-              >Vermietung</a>
+              >{t.nav.rental}</a>
           </li>
           <li>
             <a
               href="/djhulk-electronic-music"
               class="text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
-              >DJing</a>
+              >{t.nav.djing}</a>
           </li>
           <li>
             <a
               href="/booking"
               class="text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
-              >Booking & EPK</a>
+              >{t.nav.booking}</a>
           </li>
           <li>
             <a
               href="/work"
               class="text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
-              >Work</a>
+              >{t.nav.work}</a>
           </li>
           <li>
             <a
               href="/impressum"
               rel="nofollow"
               class="text-[var(--color-text-muted)] hover:text-[var(--color-secondary)] transition-colors"
-              >Impressum</a>
+              >{t.nav.imprint}</a>
           </li>
         </ul>
       </div>
 
       <div>
-        <h3 class="font-bold mb-4">Kontakt</h3>
+        <h3 class="font-bold mb-4">{t.footer.contact}</h3>
         <div class="flex flex-col gap-2">
           <a
             href="mailto:holger.kampffmeyer+dj@gmail.com"
             class="inline-flex items-center justify-center px-3 py-1.5 text-sm font-medium border border-[var(--color-border)] rounded hover:bg-[var(--color-surface-hover)] transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]"
           >
-            E-Mail senden
+            {t.footer.email}
           </a>
         </div>
       </div>
@@ -87,7 +92,7 @@ const currentYear = new Date().getFullYear();
     <div
       class="border-t border-[var(--color-border)] pt-8 text-center text-[var(--color-text-muted)]"
     >
-      <p>&copy; {currentYear} Holger Kampffmeyer. Alle Rechte vorbehalten.</p>
+      <p>&copy; {currentYear} Holger Kampffmeyer. {t.footer.rights}</p>
     </div>
   </div>
 </footer>

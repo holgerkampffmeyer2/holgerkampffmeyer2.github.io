@@ -1,12 +1,16 @@
 ---
 import Icon from '../Icon.astro';
+import { ui } from '../../data/i18n';
+import type { Locale } from '../../types/i18n';
 
 interface Props {
   variant?: 'sidebar' | 'footer' | 'inline';
   class?: string;
+  locale?: Locale;
 }
 
-const { variant = 'sidebar', class: className = '' } = Astro.props;
+const { variant = 'sidebar', class: className = '', locale = 'de' } = Astro.props;
+const t = ui[locale].bookingCta;
 
 const baseStyles = 'bg-[var(--color-primary)]/5 border border-[var(--color-primary)]/10 rounded-xl';
 const variantStyles = {
@@ -37,15 +41,15 @@ const buttonSizes = {
 };
 ---
 
-<aside class={`${baseStyles} ${variantStyles[variant]} ${className}`} aria-label="Booking CTA">
+<aside class={`${baseStyles} ${variantStyles[variant]} ${className}`} aria-label={t.ariaLabel}>
   <h3 class={`${titleStyles} ${titleSizes[variant]} mb-2`}>
-    Gefällt dir der Sound?
+    {t.heading}
   </h3>
   <p class={`${textStyles} ${textSizes[variant]} mb-3`}>
-    DJ Hulk für dein Event, Club oder Festival buchen.
+    {t.text}
   </p>
-  <a href="/booking" class={`${buttonStyles} ${buttonSizes[variant]}`}>
+  <a href={locale === 'en' ? '/en/booking' : '/booking'} class={`${buttonStyles} ${buttonSizes[variant]}`}>
     <Icon name="calendar" class="w-4 h-4" />
-    Booking & EPK ansehen
+    {t.button}
   </a>
 </aside>

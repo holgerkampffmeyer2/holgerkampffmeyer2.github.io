@@ -18,6 +18,9 @@ import BookingProcess from './BookingProcess.astro';
 import BookingFAQ from './BookingFAQ.astro';
 import BookingContact from './BookingContact.astro';
 import BookingShare from './BookingShare.astro';
+import LanguageSwitcher from '../LanguageSwitcher.astro';
+import { ui } from '../../data/i18n';
+import { formatLongDate } from '../../utils/format';
 import { bookingContent, bookingMailto, type BookingLocale } from '../../data/booking';
 import { getFaqSchema } from '../../data/faqs';
 import heroImg from '../../assets/img/booking/dj-hulk-neon.webp';
@@ -45,8 +48,8 @@ const sections = [
   { id: 'share', label: content.labels.share },
 ];
 
-const breadcrumbName = lang === 'de' ? 'Booking' : 'Booking';
-const homeName = lang === 'de' ? 'Startseite' : 'Home';
+const breadcrumbName = ui[lang].nav.booking;
+const homeName = ui[lang].layout.breadcrumbHome;
 
 const jsonLd = [
   {
@@ -86,14 +89,8 @@ const jsonLd = [
   description={content.seo.description}
   keywords={content.seo.keywords}
   image={content.seo.ogImage}
-  ogLocale={content.seo.ogLocale}
-  alternates={[
-    { hreflang: 'de', href: '/booking' },
-    { hreflang: 'en', href: '/en/booking' },
-    { hreflang: 'x-default', href: '/booking' },
-  ]}
+  localized
   jsonLd={jsonLd}
-  skipLinkLabel={lang === 'de' ? 'Zum Inhalt springen' : 'Skip to content'}
 >
   <Navbar currentPage={content.seo.path} />
 
@@ -120,15 +117,7 @@ const jsonLd = [
               <Icon name="volume-up" class="h-4 w-4" />
               {content.hero.eyebrow}
             </p>
-            <a
-              href={content.hero.languageHref}
-              hreflang={content.seo.alternateHrefLang}
-              lang={content.seo.alternateHrefLang}
-              class="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-secondary)]"
-            >
-              <Icon name="link" class="h-3.5 w-3.5" />
-              {content.hero.languageLabel}
-            </a>
+            <LanguageSwitcher locale={lang} variant="hero" />
           </div>
 
           <h1 class="font-play text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
@@ -208,7 +197,7 @@ const jsonLd = [
           </div>
           <div class="text-right">
             <p class="text-sm text-gray-500">{content.labels.press}</p>
-            <p class="text-xs text-gray-400">{new Date().toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <p class="text-xs text-gray-400">{formatLongDate(new Date(), lang)}</p>
           </div>
         </div>
       </div>

@@ -18,116 +18,119 @@ try {
   console.error(`Failed to load mixcloud-data.json for latest mix: ${msg}`);
 }
 
+// /links intentionally stays at its existing URL and is English-only.
 const links = [
   {
     name: "Booking & EPK",
-    url: "/booking",
+    url: "/en/booking",
     icon: "calendar",
-    description: "DJ-Booking, technischer Rider, Referenzen & Pressefotos"
+    description: "DJ booking, technical rider, references and press photos"
   },
   {
-    name: "EPK als PDF",
-    url: "/files/dj-hulk-epk-de.pdf",
+    name: "EPK as PDF",
+    url: "/files/dj-hulk-epk-en.pdf",
     icon: "download",
-    description: "Press Kit & technischer Rider zum Download"
+    description: "Download the press kit and technical rider"
   },
   {
     name: "Sound & Licht Stuttgart",
     url: "https://soundundlicht-stuttgart.de/",
     icon: "volume-up",
-    description: "Vermietung von PA-Anlagen, Partyboxen, Lichttechnik und DJ-Equipment in Stuttgart"
+    description: "PA systems, party speakers, lighting and DJ equipment rental in Stuttgart"
   },
   {
-    name: "DJ Hulks Website",
+    name: "DJ Hulk's website",
     url: "https://holger-kampffmeyer.de/",
     icon: "dj-hulk",
-    description: "DJ Hulk - Electronic Music DJ aus Stuttgart"
+    description: "DJ Hulk - electronic music DJ from Stuttgart"
   },
   {
     name: "Mixcloud",
     url: "https://www.mixcloud.com/holger-kampffmeyer/",
     icon: "mixcloud",
-    description: "Weekly DJ Mixes - House, Tech House & mehr"
+    description: "Weekly DJ mixes - house, tech house and more"
   },
   {
     name: "Instagram",
     url: "https://www.instagram.com/djhulk_de/",
     icon: "instagram",
-    description: "Neueste Updates & Stories"
+    description: "Latest updates and stories"
   },
   {
     name: "Facebook",
     url: "https://www.facebook.com/holger.kampffmeyer/",
     icon: "facebook",
-    description: "Holger auf Facebook"
+    description: "Holger on Facebook"
   },
   {
     name: "YouTube",
     url: "https://www.youtube.com/@djhulk_de",
     icon: "youtube",
-    description: "Video-Mitschnitte & Aftermovies"
+    description: "Video recordings and aftermovies"
   },
   {
     name: "Spotify",
     url: "https://open.spotify.com/playlist/2IiSXnINIWdFMewY55iJWA",
     icon: "spotify",
-    description: "DJ Hulks Best Of Weekly House Playlist"
+    description: "DJ Hulk's best of weekly house playlist"
   },
   {
     name: "SoundCloud",
     url: "https://soundcloud.com/holger-kampffmeyer2",
     icon: "soundcloud",
-    description: "Audiostreams & Uploads"
+    description: "Audio streams and uploads"
   },
   {
     name: "LinkedIn",
     url: "https://www.linkedin.com/in/holger-kampffmeyer-390b6789/",
     icon: "linkedin",
-    description: "Berufliches Netzwerk"
+    description: "Professional network"
   },
   {
     name: "Xing",
     url: "https://www.xing.com/profile/Holger_Kampffmeyer/",
     icon: "xing",
-    description: "Business-Profil"
+    description: "Business profile"
   },
   {
     name: "GitHub",
     url: "https://github.com/holgerkampffmeyer2",
     icon: "github",
-    description: "Open Source - DJ Tools & DevOps"
+    description: "Open source - DJ tools and DevOps"
   },
   {
     name: "Resident Advisor",
     url: "https://ra.co/dj/djhulk",
     icon: "resident-advisor",
-    description: "DJ Profil & Events"
+    description: "DJ profile and events"
   },
   {
     name: "Radio 365 FM",
     url: "https://www.365fmradio.de/",
     icon: "radio",
-    description: "DJ Hulk bei 365 FM Radio"
+    description: "DJ Hulk on 365 FM Radio"
   },
   {
-    name: "Medium Artikel: Partytechnik mieten in Stuttgart",
+    name: "Medium article: Renting party equipment in Stuttgart",
     url: "https://medium.com/@holger.kampffmeyer/partytechnik-mieten-in-stuttgart-die-5-h%C3%A4ufigsten-fehler-und-warum-ich-meinen-eigenen-verleih-45c4189edbc6",
     icon: "medium",
-    description: "Partytechnik mieten in Stuttgart: Die 5 häufigsten Fehler"
+    description: "Renting party equipment in Stuttgart: the 5 most common mistakes"
   },
   {
-    name: "E-Mail",
+    name: "Email",
     url: "mailto:holger.kampffmeyer@gmail.com",
     icon: "email",
-    description: "Kontakt - Buchungen & Anfragen"
+    description: "Contact - bookings and enquiries"
   }
 ];
 ---
 
 <Layout
-  title="DJ Hulk | Alle wichtigen Social-Media-Links & Kontakt"
-  description="Alle wichtigen Links zu DJ Hulk: Instagram, Mixcloud, Spotify, YouTube, SoundCloud, Facebook und mehr. Folge DJ Hulk auf allen Plattformen."
-  ogTitle="DJ Hulk — alle Social-Media-Links, Mixcloud & Kontakt"
+  lang="en"
+  ogLocale="en_US"
+  title="DJ Hulk | All social media links and contact"
+  description="All important links for DJ Hulk: Instagram, Mixcloud, Spotify, YouTube, SoundCloud, Facebook and more. Follow DJ Hulk on all platforms."
+  ogTitle="DJ Hulk - all social media links, Mixcloud and contact"
   noSiteJsonLd
   jsonLd={[
     {
@@ -135,10 +138,10 @@ const links = [
       "@type": "BreadcrumbList",
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://holger-kampffmeyer.de/"},
-        {"@type": "ListItem", "position": 2, "name": "Links", "item": "https://holger-kampffmeyer.de/links/"}
+        {"@type": "ListItem", "position": 2, "name": "Links", "item": "https://holger-kampffmeyer.de/links"}
       ]
     },
-    getDjPersonSchema()
+    getDjPersonSchema('en')
   ]}
 >
   <section class="min-h-screen bg-[var(--color-bg)] py-12 md:py-16">
@@ -158,7 +161,7 @@ const links = [
           DJ Hulk
         </h1>
         <p class="text-[var(--color-text-muted)] text-sm">
-          Electronic Music DJ aus Stuttgart
+          Electronic music DJ from Stuttgart
         </p>
       </div>
 

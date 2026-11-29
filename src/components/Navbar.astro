@@ -2,72 +2,77 @@
 import { Picture } from 'astro:assets';
 import logoImg from '../assets/img/djhulk_logo.webp';
 import Icon from "./Icon.astro";
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { ui } from '../data/i18n';
+import { localeFromPath, stripLocale } from '../utils/locale';
 
 interface Props {
   currentPage?: string;
 }
 
-const { currentPage = 'home' } = Astro.props;
+const { currentPage = '/' } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const t = ui[locale].nav;
 
-  const navItems = [
-    { 
-      href: '/', 
-      label: 'Home' ,
-      hasDropdown: true,
-      items: [
-        { href: '/#djing', label: 'DJ Hulk' },
-        { href: '/#mixes', label: 'Weekly Mixes' },
-        { href: '/#opensource', label: 'Open Source Projects' }
-      ]
-    },
-    { 
-      href: '/djhulk-electronic-music', 
-      label: 'DJing',
-      hasDropdown: true,
-      items: [
-        { href: '/dj/mixes-weekly', label: 'Weekly DJ Mixes' },
-        { href: '/dj/mixes-blog-archive', label: 'All Mixes' },
-        { href: '/dj/labels', label: 'Record Labels' },
-        { href: '/dj/videos', label: 'Videos' },
-        { href: '/dj/em3f', label: 'Fotos' }
-      ]
-    },
-    { href: 'https://soundundlicht-stuttgart.de/vermietung', label: 'Vermietung', rel: 'noopener' },
-    { href: '/work', label: 'Work' },
-    { href: '/booking', label: 'Booking' },
-    { href: '/links', label: 'Links' },
-    { href: '/impressum', label: 'Impressum', rel: 'nofollow' },
-  ];
+const navItems = [
+  {
+    href: '/',
+    label: t.home,
+    hasDropdown: true,
+    items: [
+      { href: '/#djing', label: t.djHulk },
+      { href: '/#mixes', label: t.weeklyMixes },
+      { href: '/#opensource', label: t.openSource }
+    ]
+  },
+  {
+    href: '/djhulk-electronic-music',
+    label: t.djing,
+    hasDropdown: true,
+    items: [
+      { href: '/dj/mixes-weekly', label: t.weeklyDjMixes },
+      { href: '/dj/mixes-blog-archive', label: t.allMixes },
+      { href: '/dj/labels', label: t.recordLabels },
+      { href: '/dj/videos', label: t.videos },
+      { href: '/dj/em3f', label: t.photos }
+    ]
+  },
+  { href: 'https://soundundlicht-stuttgart.de/vermietung', label: t.rental, rel: 'noopener' },
+  { href: '/work', label: t.work },
+  { href: '/booking', label: t.booking },
+  { href: '/links', label: t.links },
+  { href: '/impressum', label: t.imprint, rel: 'nofollow' },
+];
+
+const normalize = (path: string) => stripLocale(path).replace(/\/+$/, '') || '/';
+const current = normalize(currentPage);
+const isItemActive = (href: string) => {
+  const target = normalize(href);
+  return current === target ||
+    (current.startsWith('/dj') && target === '/djhulk-electronic-music');
+};
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg)]/90 backdrop-blur-md border-b border-[var(--color-border)]" aria-label="Main navigation">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg)]/90 backdrop-blur-md border-b border-[var(--color-border)]" aria-label={t.ariaLabel}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6">
     <div class="flex items-center justify-between h-20">
       <!-- Logo -->
       <a href="/" class="flex items-center space-x-3">
-        <Picture src={logoImg} formats={['avif', 'webp']} alt="DJ Hulk Logo" loading="eager" class="h-12 w-12" />
+        <Picture src={logoImg} formats={['avif', 'webp']} alt={t.logoAlt} loading="eager" class="h-12 w-12" />
         <span class="font-play text-xl font-bold hidden sm:block">DJ Hulk (Holger Kampffmeyer)</span>
       </a>
-      
+
       <!-- Desktop Menu -->
       <div class="desktop-menu hidden md:flex items-center space-x-6">
-        {navItems.map(item => {
-            const normalize = (path: string) => {
-                return path.replace(/\/+$/, '');
-            };
-            const isActive = normalize(currentPage) === normalize(item.href) ||
-                             normalize(currentPage).startsWith('/dj') && normalize(item.href) === '/djhulk-electronic-music' ||
-                             (normalize(currentPage).startsWith('/booking') || normalize(currentPage).startsWith('/en/booking')) && normalize(item.href) === '/booking' ||
-                             normalize(currentPage) === '' && normalize(item.href) === '';
-          
-          return item.hasDropdown ? (
+        {navItems.map(item => (
+          item.hasDropdown ? (
             <div class="relative group">
-              <a 
-                href={item.href} 
+              <a
+                href={item.href}
                 rel={item.rel}
                 class:list={[
                   "nav-link flex items-center gap-1",
-                  { "active": isActive }
+                  { "active": isItemActive(item.href) }
                 ]}
               >
                 {item.label}
@@ -82,33 +87,37 @@ const { currentPage = 'home' } = Astro.props;
               </div>
             </div>
           ) : (
-            <a 
-              href={item.href} 
+            <a
+              href={item.href}
               rel={item.rel}
               class:list={[
                 "nav-link",
-                { "active": isActive }
+                { "active": isItemActive(item.href) }
               ]}
             >
               {item.label}
             </a>
-          );
-        })}
+          )
+        ))}
+        <LanguageSwitcher locale={locale} />
       </div>
-      
-<!-- Mobile Menu Button -->
-  <button id="mobile-menu-btn" class="md:hidden text-[var(--color-text)] p-2" aria-label="Toggle mobile menu">
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-[var(--color-text)] p-2" aria-label={t.toggleMobileMenu}>
         <Icon name="menu" class="h-8 w-8" />
       </button>
     </div>
   </div>
-  
+
   <!-- Mobile Menu -->
   <div id="mobile-menu" class="hidden md:hidden bg-[var(--color-surface)] border-t border-[var(--color-border)]">
     <div class="px-4 py-4 space-y-3">
+      <div class="pb-2 border-b border-[var(--color-border)]">
+        <LanguageSwitcher locale={locale} />
+      </div>
       {navItems.map(item => (
         <>
-          <a href={item.href} rel={item.rel} class="block nav-link py-2">{item.label}</a>
+          <a href={item.href} rel={item.rel} class:list={["block nav-link py-2", { "active": isItemActive(item.href) }]}>{item.label}</a>
           {item.hasDropdown && item.items && (
             <div class="ml-4 mt-1 space-y-1 border-l-2 border-[var(--color-primary)] pl-3">
               {item.items.map(subItem => (
@@ -127,11 +136,11 @@ const { currentPage = 'home' } = Astro.props;
 <script type="module" is:inline>
   const menuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
-  
+
   menuBtn?.addEventListener('click', () => {
     mobileMenu?.classList.toggle('hidden');
   });
-  
+
   mobileMenu?.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       mobileMenu.classList.add('hidden');

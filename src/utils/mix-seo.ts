@@ -1,5 +1,8 @@
 import type { BlogPostData } from '../types/blog';
+import type { Locale } from '../types/i18n';
+import { localizeMixTags } from '../data/mix-i18n';
 import { formatDate } from './format.js';
+import { localizedPath } from './locale';
 import { getMixDisplay } from './mix-display.js';
 
 export interface MixLabelInfo {
@@ -24,11 +27,43 @@ const TITLE_MAX_LENGTH = 68;
 const DESCRIPTION_MIN_LENGTH = 140;
 const DESCRIPTION_MAX_LENGTH = 160;
 
-const USE_CASE_TEXT: Record<string, string> = {
-  gym: 'Gym-Sessions',
-  drive: 'Autofahrten',
-  work: 'Fokus-Phasen bei der Arbeit',
-  party: 'Vorpartys',
+const USE_CASE_TEXT: Record<Locale, Record<string, string>> = {
+  de: {
+    gym: 'Gym-Sessions',
+    drive: 'Autofahrten',
+    work: 'Fokus-Phasen bei der Arbeit',
+    party: 'Vorpartys',
+  },
+  en: {
+    gym: 'gym sessions',
+    drive: 'road trips',
+    work: 'focus at work',
+    party: 'pre-parties',
+  },
+};
+
+const DESCRIPTION_FILLERS: Record<Locale, string[]> = {
+  de: [
+    'Komplette Tracklist mit Künstlern und Labels auf der Seite.',
+    'Vollständige Tracklist mit Künstlern und Labels.',
+    'Alle Tracks mit Künstlern und Labels.',
+    'Tracklist mit Künstlern und Labels ansehen.',
+    'Stream auf Mixcloud.',
+    'DJ Hulk aus Stuttgart.',
+  ],
+  en: [
+    'Full tracklist with artists and labels on the page.',
+    'Complete tracklist with artists and labels.',
+    'All tracks with artists and labels.',
+    'See the tracklist with artists and labels.',
+    'Stream on Mixcloud.',
+    'DJ Hulk from Stuttgart.',
+  ],
+};
+
+const RELATED_REASONS: Record<Locale, { latest: string; label: string; genres: string }> = {
+  de: { latest: 'Neueste Mixes', label: 'Gleiches Label', genres: 'Ähnliche Genres' },
+  en: { latest: 'Latest mixes', label: 'Same label', genres: 'Similar genres' },
 };
 
 function cleanTag(tag: string): string {
@@ -49,8 +84,8 @@ function normalizeWords(text: string): string[] {
     .filter(Boolean);
 }
 
-function selectedGenres(post: BlogPostData, name: string): string[] {
-  const tags = (post.tags || [])
+function selectedGenres(post: BlogPostData, name: string, locale: Locale): string[] {
+  const tags = localizeMixTags(post.tags, locale)
     .map(cleanTag)
     .filter((tag, index, all) => all.indexOf(tag) === index)
     .filter((tag) => tag.length > 2);
@@ -67,8 +102,8 @@ function selectedGenres(post: BlogPostData, name: string): string[] {
   return pool.filter((tag) => !alreadyInName(tag)).slice(0, 2);
 }
 
-function genrePart(post: BlogPostData, name: string): string {
-  const selected = selectedGenres(post, name);
+function genrePart(post: BlogPostData, name: string, locale: Locale): string {
+  const selected = selectedGenres(post, name, locale);
   if (selected.length === 0) return '';
 
   const separator = selected.some((tag) => tag.includes('&')) ? ', ' : ' & ';
@@ -94,18 +129,28 @@ function trimWords(text: string, maxLength: number): string {
   return (lastSpace > 10 ? cut.slice(0, lastSpace) : cut).trim();
 }
 
-function germanDate(dateStr: string): string {
+function localizedDate(dateStr: string, locale: Locale): string {
   if (!dateStr) return '';
-  return formatDate(dateStr);
+  return formatDate(dateStr, locale);
 }
 
-function durationText(seconds: number): string {
+function durationText(seconds: number, locale: Locale): string {
   if (!seconds || seconds < 60) return '';
-  return `${Math.round(seconds / 60)} Minuten`;
+  const minutes = Math.round(seconds / 60);
+  return locale === 'en' ? `${minutes} minutes` : `${minutes} Minuten`;
 }
 
-function useCaseTexts(post: BlogPostData): string[] {
-  return (post.useCases || []).map((key) => USE_CASE_TEXT[key]).filter(Boolean);
+function useCaseTexts(post: BlogPostData, locale: Locale): string[] {
+  return (post.useCases || []).map((key) => USE_CASE_TEXT[locale][key]).filter(Boolean);
+}
+
+const USE_CASE_BADGES: Record<Locale, Record<string, string>> = {
+  de: { gym: 'Gym-Sessions', drive: 'Autofahrten', work: 'Fokus & Arbeit', party: 'Vorpartys' },
+  en: { gym: 'Gym sessions', drive: 'Road trips', work: 'Focus & work', party: 'Pre-parties' },
+};
+
+export function useCaseBadgeLabel(key: string, locale: Locale): string {
+  return USE_CASE_BADGES[locale][key] || key;
 }
 
 export function buildMixBreadcrumbLabel(post: BlogPostData): string {
@@ -120,18 +165,18 @@ export function buildMixBreadcrumbLabel(post: BlogPostData): string {
   return trimWords(cleaned, 34);
 }
 
-export function buildMixCardTitle(post: BlogPostData): string {
+export function buildMixCardTitle(post: BlogPostData, locale: Locale = 'de'): string {
   const name = mixName(post);
-  const genre = genrePart(post, name);
+  const genre = genrePart(post, name, locale);
   if (!genre) return name;
   return trimWords(`${name} – ${genre}`, 48);
 }
 
-export function buildMixTitle(post: BlogPostData, labels: MixLabelInfo[]): string {
+export function buildMixTitle(post: BlogPostData, labels: MixLabelInfo[], locale: Locale = 'de'): string {
   const brand = ' | DJ Hulk';
   const name = mixName(post);
-  const genre = genrePart(post, name);
-  const genreShort = selectedGenres(post, name)[0] || '';
+  const genre = genrePart(post, name, locale);
+  const genreShort = selectedGenres(post, name, locale)[0] || '';
   const label = labels.find((entry) => !/unreleased|unknown/i.test(entry.name))?.name;
 
   const withBrand = (base: string) =>
@@ -150,16 +195,7 @@ export function buildMixTitle(post: BlogPostData, labels: MixLabelInfo[]): strin
   return `${shortened}${brand}`;
 }
 
-const DESCRIPTION_FILLERS = [
-  'Komplette Tracklist mit Künstlern und Labels auf der Seite.',
-  'Vollständige Tracklist mit Künstlern und Labels.',
-  'Alle Tracks mit Künstlern und Labels.',
-  'Tracklist mit Künstlern und Labels ansehen.',
-  'Stream auf Mixcloud.',
-  'DJ Hulk aus Stuttgart.',
-];
-
-function fitDescription(parts: string[]): string {
+function fitDescription(parts: string[], locale: Locale): string {
   let text = parts.join(' ').replace(/\s+/g, ' ').trim();
 
   if (text.length > DESCRIPTION_MAX_LENGTH) {
@@ -173,7 +209,7 @@ function fitDescription(parts: string[]): string {
   }
 
   if (text.length < DESCRIPTION_MIN_LENGTH) {
-    for (const filler of DESCRIPTION_FILLERS) {
+    for (const filler of DESCRIPTION_FILLERS[locale]) {
       if (text.length >= DESCRIPTION_MIN_LENGTH) break;
       const next = `${text} ${filler}`;
       if (next.length > DESCRIPTION_MAX_LENGTH) continue;
@@ -188,24 +224,24 @@ function fitDescription(parts: string[]): string {
   return text.replace(/[,\s]+$/, '.');
 }
 
-export function buildMixDescription(post: BlogPostData, labels: MixLabelInfo[]): string {
+export function buildMixDescription(post: BlogPostData, labels: MixLabelInfo[], locale: Locale = 'de'): string {
   const name = mixName(post);
-  const date = germanDate(post.created_time);
+  const date = localizedDate(post.created_time, locale);
   const trackCount = post.tracklist?.length || 0;
-  const genre = genrePart(post, name);
+  const genre = genrePart(post, name, locale);
   const labelNames = labels.slice(0, 3).map((label) => label.name);
-  const useCase = useCaseTexts(post)[0];
+  const useCase = useCaseTexts(post, locale)[0];
 
   const lead = [
     name,
-    date ? `vom ${date}` : '',
+    date ? `${locale === 'en' ? 'from' : 'vom'} ${date}` : '',
   ]
     .filter(Boolean)
     .join(' ');
 
   const body = [
-    trackCount ? `${trackCount} Tracks` : '',
-    genre ? `${trackCount ? 'zwischen' : 'mit'} ${genre}` : '',
+    trackCount ? `${trackCount} ${locale === 'en' ? 'tracks' : 'Tracks'}` : '',
+    genre ? `${trackCount ? (locale === 'en' ? 'with' : 'zwischen') : (locale === 'en' ? 'featuring' : 'mit')} ${genre}` : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -217,59 +253,70 @@ export function buildMixDescription(post: BlogPostData, labels: MixLabelInfo[]):
   }
 
   if (useCase) {
-    parts.push(`Ideal für ${useCase}.`);
+    parts.push(`${locale === 'en' ? 'Ideal for' : 'Ideal für'} ${useCase}.`);
   }
 
-  return fitDescription(parts);
+  return fitDescription(parts, locale);
 }
 
-export function buildMixIntro(post: BlogPostData, labels: MixLabelInfo[]): string[] {
+export function buildMixIntro(post: BlogPostData, labels: MixLabelInfo[], locale: Locale = 'de'): string[] {
   const name = mixName(post);
-  const date = germanDate(post.created_time);
+  const date = localizedDate(post.created_time, locale);
   const trackCount = post.tracklist?.length || 0;
-  const genre = genrePart(post, name);
-  const duration = durationText(post.audio_length);
+  const genre = genrePart(post, name, locale);
+  const duration = durationText(post.audio_length, locale);
   const labelNames = labels.slice(0, 3).map((label) => label.name);
-  const useCases = useCaseTexts(post);
+  const useCases = useCaseTexts(post, locale);
 
   const sentences: string[] = [];
 
-  const lead = `${name}${date ? ` vom ${date}` : ''}`;
+  const lead = `${name}${date ? ` ${locale === 'en' ? 'from' : 'vom'} ${date}` : ''}`;
 
   sentences.push(
     `${[
       lead,
-      trackCount ? `: ${trackCount} Tracks` : '',
-      genre ? ` zwischen ${genre}` : '',
-      duration ? ` auf ${duration}` : '',
+      trackCount ? `: ${trackCount} ${locale === 'en' ? 'tracks' : 'Tracks'}` : '',
+      genre ? ` ${locale === 'en' ? 'with' : 'zwischen'} ${genre}` : '',
+      duration ? ` ${locale === 'en' ? 'lasting' : 'auf'} ${duration}` : '',
     ]
       .filter(Boolean)
       .join('')}.`
   );
 
   if (labelNames.length > 0) {
+    const joined = locale === 'en' ? ' to ' : ' bis ';
     const range = labelNames.length > 2
-      ? `${labelNames.slice(0, -1).join(' über ')} bis ${labelNames[labelNames.length - 1]}`
-      : labelNames.join(' bis ');
+      ? `${labelNames.slice(0, -1).join(locale === 'en' ? ', ' : ' über ')}${joined}${labelNames[labelNames.length - 1]}`
+      : labelNames.join(joined);
     sentences.push(
-      `Die Auswahl reicht von ${range} und zeigt, wie breit das Repertoire auf den Dancefloor geht.`
+      locale === 'en'
+        ? `The selection ranges from ${range} and shows how broad the repertoire gets on the dancefloor.`
+        : `Die Auswahl reicht von ${range} und zeigt, wie breit das Repertoire auf den Dancefloor geht.`
     );
   }
 
   const highlights = (post.tracklist || []).slice(0, 2);
   if (highlights.length > 0) {
     sentences.push(
-      `Höhepunkte sind ${highlights.map((track) => `„${track}“`).join(' und ')}.`
+      locale === 'en'
+        ? `Highlights include ${highlights.map((track) => `“${track}”`).join(' and ')}.`
+        : `Höhepunkte sind ${highlights.map((track) => `„${track}“`).join(' und ')}.`
     );
   }
 
   if (useCases.length > 0) {
     sentences.push(
-      `Der Mix funktioniert besonders gut für ${useCases.join(', ')} und hält das Tempo über die volle Länge konstant.`
+      locale === 'en'
+        ? `This mix works especially well for ${useCases.join(', ')} and keeps the pace steady throughout.`
+        : `Der Mix funktioniert besonders gut für ${useCases.join(', ')} und hält das Tempo über die volle Länge konstant.`
     );
   }
 
-  sentences.push('Die komplette Tracklist mit Künstlern und Labels findest du unter dem Mixcloud-Player.');
+  sentences.push(
+    locale === 'en'
+      ? 'You can find the complete tracklist with artists and labels below the Mixcloud player.'
+      : 'Die komplette Tracklist mit Künstlern und Labels findest du unter dem Mixcloud-Player.'
+  );
 
   return sentences;
 }
@@ -277,7 +324,8 @@ export function buildMixIntro(post: BlogPostData, labels: MixLabelInfo[]): strin
 export function buildRelatedMixes(
   post: BlogPostData,
   candidates: MixCandidate[],
-  limit = 3
+  limit = 3,
+  locale: Locale = 'de'
 ): RelatedMix[] {
   const ownLabels = new Set(
     candidates.find((entry) => entry.post.slug === post.slug)?.labels.map((label) => label.name) || []
@@ -296,22 +344,25 @@ export function buildRelatedMixes(
     .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score);
 
+  const reason = RELATED_REASONS[locale];
+  const hrefFor = (slug: string) => localizedPath(`/dj/mixes/${slug}`, locale);
+
   if (scored.length === 0) {
     return candidates
       .filter((entry) => entry.post.slug !== post.slug && entry.post.hasTracklist)
       .slice(0, limit)
       .map((entry) => ({
         slug: entry.post.slug,
-        title: buildMixCardTitle(entry.post),
-        href: `/dj/mixes/${entry.post.slug}`,
-        reason: 'Neueste Mixes',
+        title: buildMixCardTitle(entry.post, locale),
+        href: hrefFor(entry.post.slug),
+        reason: reason.latest,
       }));
   }
 
   return scored.slice(0, limit).map(({ entry, sharedLabels }) => ({
     slug: entry.post.slug,
-    title: buildMixCardTitle(entry.post),
-    href: `/dj/mixes/${entry.post.slug}`,
-    reason: sharedLabels > 0 ? 'Gleiches Label' : 'Ähnliche Genres',
+    title: buildMixCardTitle(entry.post, locale),
+    href: hrefFor(entry.post.slug),
+    reason: sharedLabels > 0 ? reason.label : reason.genres,
   }));
 }

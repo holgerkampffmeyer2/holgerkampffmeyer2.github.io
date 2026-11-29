@@ -145,12 +145,12 @@ mit 320px Höhe (`lg:h-80`). 1200px liefert ausreichend Auflösung für Retina-D
 
 **Achtung:** WebP-Dateinamen dürfen KEINE Leerzeichen enthalten — das Script ersetzt Leerzeichen automatisch durch Bindestriche.
 
-### Schritt 4: JSON + Build
+### Schritt 4: JSON + Locale-Overlay + Build
 
 `build:full` hat einen **24h-Cache** — für einen frischen Mix auf Mixcloud muss `--force` die API-Abfrage erzwingen:
 
 ```bash
-node scripts/fetch-mixcloud.mjs --force && astro build && node scripts/generate-rss.mjs && node scripts/generate-urllist.mjs
+node scripts/fetch-mixcloud.mjs --force && pnpm run mix:i18n && astro build && node scripts/generate-rss.mjs && node scripts/generate-urllist.mjs
 ```
 
 **Oder einfach:**
@@ -163,9 +163,10 @@ pnpm run build:full  # ACHTUNG: Nutzt Cache! Für neue Mixes: --force nötig
 2. Tracklist aus `tracklists/` wird zugeordnet (Regex auf `Mix<nummer>`)
 3. Hero-Image aus `tracklists/` wird gefunden, konvertiert und nach `public/tracklists/` kopiert
 4. `blog-posts.json` + `mixcloud-data.json` werden aktualisiert
-5. OG-Vorschaubilder (1200×630 JPEG) werden aus Mixcloud-Covers generiert → `public/og/mix-{slug}.jpg` (`src/utils/og-image.js`)
-6. Astro baut die neue Seite `/dj/mixes/<slug>.html`
-7. RSS-Feed + `urllist.txt` werden generiert
+5. `pnpm run mix:i18n` erzeugt DE/EN-Texte in `src/data/mix-i18n.generated.json` (außerhalb von `blog-posts.json`)
+6. OG-Vorschaubilder (1200×630 JPEG) werden aus Mixcloud-Covers generiert → `public/og/mix-{slug}.jpg` (`src/utils/og-image.js`)
+7. Astro baut die neue Seite `/dj/mixes/<slug>` sowie `/en/dj/mixes/<slug>`
+8. RSS-Feed + `urllist.txt` werden generiert
 
 **Automatisch auf /links:** Die Seite `/links` zeigt den neuesten Mix automatisch als Mini-Player oben
 (`MixcloudWidget variant="featured"` in `src/pages/links.astro`, liest `mixes[0]` aus `mixcloud-data.json`).

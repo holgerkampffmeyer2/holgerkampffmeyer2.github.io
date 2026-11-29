@@ -8,6 +8,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST_DIR = path.join(process.cwd(), 'dist');
+const BLOG_DATA = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), 'src/data/blog-posts.json'), 'utf8')
+);
+const SAMPLE_MIX = BLOG_DATA.posts.find((post) => post.hasTracklist)?.slug;
 
 const FILES = [
   'index.html',
@@ -21,6 +25,14 @@ const FILES = [
   'dj/labels/index.html',
   'links/index.html',
   'vermietung/index.html',
+  'booking/index.html',
+  'en/booking/index.html',
+  ...(SAMPLE_MIX
+    ? [
+        `dj/mixes/${SAMPLE_MIX}/index.html`,
+        `en/dj/mixes/${SAMPLE_MIX}/index.html`,
+      ]
+    : []),
 ];
 
 const MIN_BYTES = 50;
@@ -30,6 +42,50 @@ const REDIRECT_STUBS = {
 };
 
 const NAV_EXCLUDED_PAGES = new Set([...Object.keys(REDIRECT_STUBS), 'links/index.html']);
+
+const LOCALE_EXPECTATIONS = {
+  'booking/index.html': {
+    lang: 'de',
+    ogLocale: 'de_DE',
+    canonical: 'https://holger-kampffmeyer.de/booking',
+    alternates: true,
+    switcher: true,
+  },
+  'en/booking/index.html': {
+    lang: 'en',
+    ogLocale: 'en_US',
+    canonical: 'https://holger-kampffmeyer.de/en/booking',
+    alternates: true,
+    switcher: true,
+  },
+  'links/index.html': {
+    lang: 'en',
+    ogLocale: 'en_US',
+    canonical: 'https://holger-kampffmeyer.de/links',
+    alternates: false,
+    switcher: false,
+  },
+  ...(SAMPLE_MIX
+    ? {
+        [`dj/mixes/${SAMPLE_MIX}/index.html`]: {
+          lang: 'de',
+          ogLocale: 'de_DE',
+          canonical: `https://holger-kampffmeyer.de/dj/mixes/${SAMPLE_MIX}`,
+          alternates: true,
+          switcher: true,
+        },
+        [`en/dj/mixes/${SAMPLE_MIX}/index.html`]: {
+          lang: 'en',
+          ogLocale: 'en_US',
+          canonical: `https://holger-kampffmeyer.de/en/dj/mixes/${SAMPLE_MIX}`,
+          alternates: true,
+          switcher: true,
+        },
+      }
+    : {}),
+};
+
+const LABEL_OVERVIEW_ARIA_LABEL = 'aria-label="Seitennavigation"';
 
 const NOINDEX_LABEL_PAGES = ['dj/labels/nothing-hurt/index.html'];
 const INDEXED_LABEL_PAGES = ['dj/labels/ministry-of-sound/index.html'];
@@ -55,6 +111,36 @@ function checkHtml(relative) {
   if (!/<title>/i.test(html)) return { ok: false, reason: 'kein <title>' };
   if (!/<html[^>]+lang=/i.test(html)) return { ok: false, reason: 'kein lang-Attribut' };
   return { ok: true };
+}
+
+function checkLocalePage(relative, expected) {
+  const full = path.join(DIST_DIR, relative);
+  if (!fs.existsSync(full)) return { ok: false, reason: 'fehlt' };
+  const html = fs.readFileSync(full, 'utf-8');
+  const problems = [];
+
+  if (!html.includes(`<html lang="${expected.lang}"`)) {
+    problems.push(`falsches lang (${expected.lang} erwartet)`);
+  }
+  if (!html.includes(`content="${expected.ogLocale}"`)) {
+    problems.push(`falsches og:locale (${expected.ogLocale} erwartet)`);
+  }
+  if (!html.includes(`rel="canonical" href="${expected.canonical}"`)) {
+    problems.push('falsches canonical');
+  }
+
+  const hasAlternates = html.includes('rel="alternate" hreflang=');
+  if (hasAlternates !== expected.alternates) {
+    problems.push(expected.alternates ? 'fehlende hreflang-Alternates' : 'unerwartete hreflang-Alternates');
+  }
+
+  const hasSwitcher = html.includes('aria-label="Sprache wählen"')
+    || html.includes('aria-label="Choose language"');
+  if (hasSwitcher !== expected.switcher) {
+    problems.push(expected.switcher ? 'fehlender Sprachumschalter' : 'unerwarteter Sprachumschalter');
+  }
+
+  return problems.length ? { ok: false, reason: problems.join(', ') } : { ok: true };
 }
 
 function checkRedirectStub(relative, target) {
@@ -97,7 +183,7 @@ function checkLabelOverview(relative) {
     'data-label-toggle',
     'data-label-details-row',
     'id="label-overview-data"',
-    'aria-label="Seitennavigation"',
+    LABEL_OVERVIEW_ARIA_LABEL,
   ];
   const missing = required.filter((token) => !html.includes(token));
   if (missing.length) return { ok: false, reason: `fehlt: ${missing.join(', ')}` };
@@ -178,6 +264,17 @@ for (const relative of FILES.filter((f) => f.endsWith('.html'))) {
   if (!result.ok) {
     console.log(`  ✗ ${relative} — ${result.reason}`);
     failures.push(`${relative} (${result.reason})`);
+  }
+
+  const expectation = LOCALE_EXPECTATIONS[relative];
+  if (expectation) {
+    const localeResult = checkLocalePage(relative, expectation);
+    if (localeResult.ok) {
+      console.log(`  ✓ ${relative} — Locale ${expectation.lang}`);
+    } else {
+      console.log(`  ✗ ${relative} — ${localeResult.reason}`);
+      failures.push(`${relative} (${localeResult.reason})`);
+    }
   }
 }
 

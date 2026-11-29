@@ -20,6 +20,8 @@ src/
 │   ├── booking/          # BookingPage + 11 Section-Komponenten
 │   └── dj/               # MixDetail, TracklistTable, MixcloudWidget, BookingCTA
 ├── data/                 # Daten (faqs.json, mixcloud-data.json, blog-posts.json, labels.json, booking.*)
+│   ├── i18n/             # DE/EN-UI-Dictionaries
+│   └── mix-i18n.*        # Locale-Overlay für Mix-Texte
 ├── layouts/             # Layouts (Layout.astro)
 ├── pages/               # Routen
 │   ├── index.astro      # Startseite
@@ -28,12 +30,15 @@ src/
 │   │   ├── videos.astro
 │   │   ├── mixes-weekly.astro
 │   │   ├── mixes/
-│   │   │   └── [number].astro  # Dynamische Mix-Detailseiten
+│   │   │   └── [number].astro  # Dynamische Mix-Detailseiten (DE)
 │   │   ├── mixes-blog-archive.astro
 │   │   ├── labels/[label].astro
 │   │   └── em3f.astro
+│   ├── en/
+│   │   ├── booking.astro       # Englische Buchungsseite
+│   │   └── dj/mixes/[number].astro  # Englische Mix-Detailseiten
 │   ├── work.astro
-│   ├── links.astro
+│   ├── links.astro       # Englisch, aber unveränderte URL
 │   └── impressum.astro
 ├── styles/
 │   ├── global.css         # Komponent-Styles, Utility-Klassen
@@ -57,15 +62,27 @@ src/
 | /djhulk-electronic-music | DJ Hulk |
 | /dj/videos | Videos |
 | /dj/mixes-weekly | Mixes (Übersicht) |
-| /dj/mixes/[slug] | Single Mix mit Tracklist (dynamisch) |
+| /dj/mixes/[slug] | Single Mix mit Tracklist (dynamisch, DE) |
+| /en/dj/mixes/[slug] | Englische Mix-Detailseite (zusätzlich) |
 | /dj/mixes-blog-archive | Mixes Blog-Archiv |
 | /dj/labels | Label-Übersicht (Suche, Filter, Pagination) |
 | /dj/labels/[slug] | Label-Detailseite (dynamisch) |
 | /dj/em3f | Festival Fotos |
 | /vermietung | Redirect-Stub (noindex) → soundundlicht-stuttgart.de |
 | /work | Work/Research |
-| /links | Links |
-| /impressum | Impressum |
+| /booking | Booking & EPK (DE) |
+| /en/booking | Booking & EPK (EN, zusätzliche Route) |
+| /links | Links (englisch, unveränderte URL) |
+| /impressum | Impressum (DE-only, `noindex`) |
+
+### Locale-Modell (DE/EN)
+
+- Deutsch ist Default und bleibt unter den bestehenden, unprefixten Pfaden. Englisch wird ausschließlich zusätzlich unter `/en/…` angeboten; bestehende URLs ändern sich nicht.
+- Lokalisierte Seitenpaare sind `/booking` ↔ `/en/booking` und `/dj/mixes/[slug]` ↔ `/en/dj/mixes/[slug]`. Beide nutzen denselben `DE | EN`-Umschalter im Menü (ohne JavaScript, `aria-current`, `lang`/`hreflang`, Query-String bleibt erhalten).
+- `Layout.astro` leitet `html lang`, Canonical, `hreflang` und `og:locale` aus dem Locale ab. `x-default` zeigt immer auf die deutsche URL. `hreflang` wird nur für echte Locale-Paare emitted.
+- Mix-Detailseiten nutzen `src/data/mix-i18n.generated.json` als Locale-Overlay außerhalb des von Mixcloud neu geschriebenen `blog-posts.json`. Für neue Mixes bzw. nach einem Mix-Fetch `pnpm run mix:i18n` ausführen. Fehlt eine Locale, brechen Build/Test ab; Künstler-, Track- und Labelnamen bleiben unübersetzt.
+- `/links` bleibt physisch unter `/links`, ist aber englischsprachig und hat bewusst weder Switcher noch `hreflang`-Alternates.
+- Zwei RSS-Feeds (`rss.xml`, `rss-en.xml`) sind beschlossen, aber Teil eines späteren SEO-Changes.
 
 Die Übersicht `/dj/labels` zeigt alle Registry-Labels; dünne Labels bleiben dort reiner Text und
 werden nicht intern verlinkt. Label-Einzelseiten (`/dj/labels/<slug>`) sind erst ab 3 Tracks

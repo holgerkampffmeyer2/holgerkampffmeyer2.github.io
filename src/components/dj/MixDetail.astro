@@ -5,9 +5,12 @@ import BookingCTA from './BookingCTA.astro';
 import ShareButtons from '../ShareButtons.astro';
 import { USECASE_CONFIG } from '../../data/usecase-config';
 import type { BlogPostData } from '../../types/blog';
+import type { Locale } from '../../types/i18n';
+import { ui } from '../../data/i18n';
 import { formatDate, formatDuration } from '../../utils/format';
+import { localizedPath } from '../../utils/locale';
 import { shareConfig } from '../../utils/share-config';
-import type { MixLabelInfo, RelatedMix } from '../../utils/mix-seo.js';
+import { useCaseBadgeLabel, type MixLabelInfo, type RelatedMix } from '../../utils/mix-seo.js';
 import { labelSlug } from '../../utils/label-slug.js';
 import { isIndexableLabel } from '../../utils/label-indexability.mjs';
 
@@ -18,6 +21,7 @@ interface Props {
   introSentences?: string[];
   relatedMixes?: RelatedMix[];
   topLabels?: MixLabelInfo[];
+  locale?: Locale;
 }
 
 const {
@@ -27,8 +31,10 @@ const {
   introSentences = [],
   relatedMixes = [],
   topLabels = [],
+  locale = 'de',
 } = Astro.props;
 
+const t = ui[locale];
 const indexableTopLabels = topLabels.filter((label) => isIndexableLabel(label.name));
 ---
 
@@ -52,7 +58,7 @@ const indexableTopLabels = topLabels.filter((label) => isIndexableLabel(label.na
       </h2>
       {isLatest && (
         <span class="shrink-0 bg-[var(--color-primary)] text-white text-sm px-3 py-1 rounded font-medium self-start">
-          Latest Mix
+          {t.mix.latestMix}
         </span>
       )}
     </div>
@@ -67,14 +73,14 @@ const indexableTopLabels = topLabels.filter((label) => isIndexableLabel(label.na
     {/* Date & Duration */}
     <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mb-6">
       <div class="flex items-center gap-2">
-        <span class="text-[var(--color-text-muted)] text-sm">Date:</span>
+        <span class="text-[var(--color-text-muted)] text-sm">{t.mix.date}</span>
         <span class="text-[var(--color-primary)] font-medium bg-[var(--color-primary)]/10 px-3 py-1 rounded">
-          {post.created_time && formatDate(post.created_time)}
+          {post.created_time && formatDate(post.created_time, locale)}
         </span>
       </div>
       {post.audio_length && (
         <div class="flex items-center gap-2">
-          <span class="text-[var(--color-text-muted)] text-sm">Mixlength:</span>
+          <span class="text-[var(--color-text-muted)] text-sm">{t.mix.mixlength}</span>
           <span class="text-[var(--color-text)] font-medium bg-[var(--color-surface)] px-3 py-1 rounded border border-[var(--color-border)]">
             {formatDuration(post.audio_length)}
           </span>
@@ -95,7 +101,7 @@ const indexableTopLabels = topLabels.filter((label) => isIndexableLabel(label.na
     {/* Description */}
     {post.description && (
       <div class="mb-8 max-w-2xl">
-        <h2 class="font-play text-sm font-semibold uppercase tracking-wide text-[var(--color-text-muted)] mb-2">Beschreibung von Mixcloud</h2>
+        <h2 class="font-play text-sm font-semibold uppercase tracking-wide text-[var(--color-text-muted)] mb-2">{t.mix.descriptionHeading}</h2>
         <p class="text-[var(--color-text-muted)] whitespace-pre-wrap">{post.description}</p>
       </div>
     )}
@@ -103,7 +109,7 @@ const indexableTopLabels = topLabels.filter((label) => isIndexableLabel(label.na
     {/* Labels in this mix */}
     {indexableTopLabels.length > 0 && (
       <div class="mb-8">
-        <h2 class="font-play text-sm font-semibold uppercase tracking-wide text-[var(--color-text-muted)] mb-3">Labels in diesem Mix</h2>
+        <h2 class="font-play text-sm font-semibold uppercase tracking-wide text-[var(--color-text-muted)] mb-3">{t.mix.labelsInMix}</h2>
         <ul class="flex flex-wrap gap-2">
           {indexableTopLabels.map((label) => (
             <li>
@@ -128,7 +134,7 @@ const indexableTopLabels = topLabels.filter((label) => isIndexableLabel(label.na
           return (
             <span class="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--color-surface)] rounded-full text-sm border border-[var(--color-border)]">
               {config?.icon && <Icon name={config.icon} class={`w-4 h-4 ${config?.color || ''}`} />}
-              <span class="text-[var(--color-text)]">{config?.label || useCase}</span>
+              <span class="text-[var(--color-text)]">{useCaseBadgeLabel(useCase, locale) || config?.label || useCase}</span>
             </span>
           );
         })}
@@ -138,7 +144,7 @@ const indexableTopLabels = topLabels.filter((label) => isIndexableLabel(label.na
     {/* Mixcloud Player */}
     <div class="bg-[var(--color-surface)] rounded-xl overflow-hidden border border-[var(--color-border)] mb-8">
       <div class="p-4 border-b border-[var(--color-border)]">
-        <h2 class="font-play text-lg font-bold">Mixcloud Player: Push play directly in your browser!</h2>
+        <h2 class="font-play text-lg font-bold">{t.mix.mixcloudPlayer}</h2>
       </div>
       <iframe 
         class="iframe-mixcloud"
@@ -150,16 +156,16 @@ const indexableTopLabels = topLabels.filter((label) => isIndexableLabel(label.na
     </div>
 
     {/* Booking CTA - Sidebar variant after player */}
-    <BookingCTA variant="sidebar" class="mb-8" />
+    <BookingCTA variant="sidebar" locale={locale} class="mb-8" />
 
     {/* Tracklist */}
     {post.tracklist && post.tracklist.length > 0 && (
       <div class="bg-[var(--color-surface)] rounded-xl overflow-hidden border border-[var(--color-border)] mb-8">
         <div class="p-4 border-b border-[var(--color-border)]">
-          <h2 class="font-play text-lg font-bold">Tracklist ({post.tracklist.length} Tracks)</h2>
+          <h2 class="font-play text-lg font-bold">{t.mix.tracklist} ({post.tracklist.length} {t.mix.tracks})</h2>
         </div>
         <div class="p-4 max-h-[500px] overflow-y-auto">
-          <TracklistTable tracks={post.tracklist} displayMode="responsive" />
+          <TracklistTable tracks={post.tracklist} locale={locale} displayMode="responsive" />
         </div>
       </div>
     )}
@@ -167,7 +173,7 @@ const indexableTopLabels = topLabels.filter((label) => isIndexableLabel(label.na
     {/* Related mixes */}
     {relatedMixes.length > 0 && (
       <div class="mb-8">
-        <h2 class="font-play text-lg font-bold mb-4">Ähnliche Mixes</h2>
+        <h2 class="font-play text-lg font-bold mb-4">{t.mix.similarMixes}</h2>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {relatedMixes.map((mix) => (
             <a
@@ -187,18 +193,18 @@ const indexableTopLabels = topLabels.filter((label) => isIndexableLabel(label.na
       <div class="flex flex-wrap gap-4 mb-8">
         <a href={post.url} target="_blank" rel="noopener noreferrer nofollow" class="inline-flex items-center gap-2 px-4 py-2 bg-[var(--color-surface)] rounded-lg border border-[var(--color-border)] hover:border-[var(--color-secondary)] transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]">
           <Icon name="mixcloud" class="w-5 h-5" />
-          <span>Listen on Mixcloud</span>
+          <span>{t.mix.listenOnMixcloud}</span>
         </a>
       </div>
     )}
 
     {/* Share this mix */}
     <ShareButtons
-      url={`https://holger-kampffmeyer.de/dj/mixes/${post.slug}`}
+      url={`https://holger-kampffmeyer.de${localizedPath(`/dj/mixes/${post.slug}`, locale)}`}
       title={post.title}
-      text={post.description?.substring(0, 200) || `DJ Hulk Mix: ${post.title}`}
-      hashtags="DJHulk,TechHouse,House,ElectronicMusic"
-      config={shareConfig.mixDetail.de}
+      text={post.description?.substring(0, 200) || `${t.mix.shareTextFallback}: ${post.title}`}
+      hashtags={t.mix.shareHashtags}
+      config={shareConfig.mixDetail[locale]}
     />
   </div>
 </article>

@@ -1,0 +1,180 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import MixDetail from './MixDetail.astro';
+import { getDjPersonSchema } from '../../utils/dj-schema.js';
+import { loadBlogPosts } from '../../utils/blog-data';
+import type { BlogPostData } from '../../types/blog';
+import type { Locale } from '../../types/i18n';
+import { ui } from '../../data/i18n';
+import { requireMixLocaleText } from '../../data/mix-i18n';
+import labelsData from '../../data/labels.json';
+import { buildTrackLabels } from '../../utils/track-labels.js';
+import {
+  buildStructuredTracks,
+  countTopLabels,
+  getCandidates,
+  type TrackLabelResolver,
+} from '../../utils/mix-track-data.js';
+import { brandedOgImagePath } from '../../utils/og-image.js';
+import { localizedPath } from '../../utils/locale';
+import {
+  buildMixIntro,
+  buildMixBreadcrumbLabel,
+  buildRelatedMixes,
+  type MixCandidate,
+  type MixLabelInfo,
+} from '../../utils/mix-seo.js';
+import {
+  buildBlogPostingSchema,
+  buildAudioObjectSchema,
+  buildBreadcrumbSchema,
+  buildLabelEntities,
+  buildTracklistItemList,
+} from '../../utils/schema-builders.js';
+import { isIndexableLabel } from '../../utils/label-indexability.mjs';
+import type { MixPageProps } from '../../utils/mix-static-paths';
+
+interface Props extends MixPageProps {
+  locale: Locale;
+}
+
+const { post, prevPost, nextPost, isLatest, locale } = Astro.props;
+const t = ui[locale];
+
+const trackLabels = buildTrackLabels(labelsData) as TrackLabelResolver;
+const topLabels: MixLabelInfo[] = countTopLabels(post.tracklist || [], trackLabels, 5);
+const topLabelNames = topLabels.map((label) => label.name);
+
+const mixText = requireMixLocaleText(post.slug, locale);
+const pageTitle = mixText.title;
+const pageDescription = mixText.description;
+const introSentences = buildMixIntro(post, topLabels, locale);
+
+const localizedPost: BlogPostData = {
+  ...post,
+  title: pageTitle,
+  description: pageDescription,
+  tags: mixText.tags,
+};
+
+const candidates: MixCandidate[] = getCandidates(await loadBlogPosts(), trackLabels);
+const relatedMixes = buildRelatedMixes(post, candidates, 3, locale);
+
+const structuredTracks = buildStructuredTracks(localizedPost.tracklist || [], trackLabels);
+
+const breadcrumbSegments = [
+  { label: t.layout.breadcrumbHome, href: localizedPath('/', locale) },
+  { label: t.nav.djHulk, href: localizedPath('/djhulk-electronic-music', locale) },
+  { label: t.mix.breadcrumbMixes, href: localizedPath('/dj/mixes-weekly', locale) },
+  { label: buildMixBreadcrumbLabel(localizedPost) },
+];
+
+const schemaOptions = {
+  locale,
+  title: pageTitle,
+  description: pageDescription,
+  isLabelIndexable: isIndexableLabel,
+};
+
+const jsonLd = [
+  getDjPersonSchema(locale),
+  buildBlogPostingSchema(localizedPost, schemaOptions),
+  buildAudioObjectSchema(localizedPost, structuredTracks, schemaOptions),
+  buildBreadcrumbSchema(breadcrumbSegments),
+  buildLabelEntities(structuredTracks, schemaOptions),
+  buildTracklistItemList(localizedPost, structuredTracks, schemaOptions),
+].filter(Boolean);
+
+const keywords = [
+  t.mix.cardTitle,
+  'House',
+  'Tech House',
+  'Deep House',
+  'Electronic Music',
+  t.mix.tracklist,
+  'Mixcloud',
+  'DJ Hulk',
+  'Stuttgart',
+  ...(localizedPost.tags || []),
+  ...(localizedPost.useCases || []),
+  ...topLabelNames,
+].join(', ');
+
+const customOgImage = brandedOgImagePath(post.slug);
+const mixHref = (slug: string) => localizedPath(`/dj/mixes/${slug}`, locale);
+---
+
+<Layout
+  lang={locale}
+  localized
+  title={pageTitle}
+  description={pageDescription}
+  image={customOgImage}
+  ogTitle={pageTitle}
+  ogType="music.playlist"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  twitterPlayerUrl={post.src}
+  jsonLd={jsonLd}
+  keywords={keywords}
+>
+  <Navbar currentPage={mixHref(post.slug)} />
+
+  <Breadcrumb segments={breadcrumbSegments} />
+
+  <section class="pt-8 pb-16 hero-gradient" aria-labelledby="mix-detail-heading">
+    <div class="max-w-6xl mx-auto px-4">
+      <h1 id="mix-detail-heading" class="sr-only">{pageTitle}</h1>
+      <MixDetail
+        post={localizedPost}
+        locale={locale}
+        isLatest={isLatest}
+        introSentences={introSentences}
+        relatedMixes={relatedMixes}
+        topLabels={topLabels}
+      />
+
+      <div class="max-w-4xl mx-auto mt-12">
+        <div class="flex flex-wrap justify-between gap-4">
+          {nextPost ? (
+            <a href={mixHref(nextPost.slug)} class="flex items-center gap-3 px-5 py-3 bg-[var(--color-surface)] rounded-lg border border-[var(--color-border)] hover:border-[var(--color-primary)] transition-colors group">
+              <svg class="w-5 h-5 text-[var(--color-secondary)] group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              <div class="text-left">
+                <span class="text-xs text-[var(--color-text-muted)] block">{t.common.previous}</span>
+                <span class="font-medium text-[var(--color-text)]">{buildMixBreadcrumbLabel(nextPost)}</span>
+              </div>
+            </a>
+          ) : <div></div>}
+
+          {prevPost ? (
+            <a href={mixHref(prevPost.slug)} class="flex items-center gap-3 px-5 py-3 bg-[var(--color-surface)] rounded-lg border border-[var(--color-border)] hover:border-[var(--color-primary)] transition-colors group">
+              <div class="text-right">
+                <span class="text-xs text-[var(--color-text-muted)] block">{t.common.next}</span>
+                <span class="font-medium text-[var(--color-text)]">{buildMixBreadcrumbLabel(prevPost)}</span>
+              </div>
+              <svg class="w-5 h-5 text-[var(--color-secondary)] group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          ) : <div></div>}
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 mt-10">
+        <a href={localizedPath('/dj/mixes-weekly', locale)} class="btn-secondary">
+          {t.mix.backToMixes}
+        </a>
+        <a href={localizedPath('/dj/mixes-blog-archive', locale)} class="btn-secondary">
+          {t.mix.viewArchive}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

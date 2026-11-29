@@ -1,4 +1,6 @@
 import type { BlogPostData } from '../types/blog';
+import type { Locale } from '../types/i18n';
+import { localizedPath } from './locale';
 import { labelSlug } from './label-slug.js';
 import type { StructuredTrack } from './mix-track-data';
 import type { LabelIndexablePredicate } from '../../types/label-indexability.js';
@@ -14,6 +16,8 @@ export interface SchemaBuilderOptions {
   authorName?: string;
   authorUrl?: string;
   description?: string;
+  title?: string;
+  locale?: Locale;
   isLabelIndexable?: LabelIndexablePredicate;
 }
 
@@ -25,14 +29,15 @@ export function buildBlogPostingSchema(
   post: BlogPostData,
   options: SchemaBuilderOptions = {}
 ): object {
-  const { baseUrl = 'https://holger-kampffmeyer.de', authorName = 'DJ Hulk', authorUrl = 'https://holger-kampffmeyer.de/djhulk-electronic-music/', description } = options;
-  const postUrl = resolveUrl(`/dj/mixes/${post.slug}`, baseUrl);
+  const { baseUrl = 'https://holger-kampffmeyer.de', authorName = 'DJ Hulk', authorUrl = 'https://holger-kampffmeyer.de/djhulk-electronic-music/', description, title, locale = 'de' } = options;
+  const postUrl = resolveUrl(localizedPath(`/dj/mixes/${post.slug}`, locale), baseUrl);
 
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     '@id': postUrl,
-    headline: post.title,
+    inLanguage: locale,
+    headline: title || post.title,
     description: description || post.description?.substring(0, 500) || '',
     image: post.picture,
     datePublished: post.created_time,
@@ -60,7 +65,7 @@ export function buildAudioObjectSchema(
   structuredTracks: TrackWithLabel[],
   options: SchemaBuilderOptions = {}
 ): object {
-  const { baseUrl = 'https://holger-kampffmeyer.de', authorName = 'DJ Hulk', authorUrl = 'https://holger-kampffmeyer.de/djhulk-electronic-music/', isLabelIndexable = () => true } = options;
+  const { baseUrl = 'https://holger-kampffmeyer.de', authorName = 'DJ Hulk', authorUrl = 'https://holger-kampffmeyer.de/djhulk-electronic-music/', title, locale = 'de', isLabelIndexable = () => true } = options;
 
   const trackItems = structuredTracks.map((t) => ({
     '@type': 'MusicRecording',
@@ -101,7 +106,8 @@ export function buildAudioObjectSchema(
   return {
     '@context': 'https://schema.org',
     '@type': 'AudioObject',
-    name: post.title,
+    inLanguage: locale,
+    name: title || post.title,
     description: post.description?.substring(0, 500) || '',
     contentUrl: post.url,
     embedUrl: post.src,
@@ -117,7 +123,7 @@ export function buildAudioObjectSchema(
     encodingFormat: 'audio/mpeg',
     associatedMedia: {
       '@type': 'MusicAlbum',
-      name: post.title,
+      name: title || post.title,
       byArtist: {
         '@type': 'Person',
         name: authorName,
@@ -253,12 +259,13 @@ export function buildTracklistItemList(
   structuredTracks: TrackWithLabel[],
   options: SchemaBuilderOptions = {}
 ): object {
-  const { baseUrl = 'https://holger-kampffmeyer.de', isLabelIndexable = () => true } = options;
+  const { baseUrl = 'https://holger-kampffmeyer.de', title, locale = 'de', isLabelIndexable = () => true } = options;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: `Tracklist for ${post.title}`,
+    inLanguage: locale,
+    name: `${locale === 'en' ? 'Tracklist for' : 'Tracklist für'} ${title || post.title}`,
     numberOfItems: structuredTracks.length,
     itemListElement: structuredTracks.map((t) => ({
       '@type': 'ListItem',

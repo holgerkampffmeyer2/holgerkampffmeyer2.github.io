@@ -2,14 +2,17 @@
  * Centralized DJ Person Schema for JSON-LD structured data.
  * Usage: import { getDjPersonSchema } from '../utils/dj-schema.js';
  */
-export function getDjPersonSchema() {
+export function getDjPersonSchema(locale = 'de') {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "DJ Hulk",
     "alternateName": "Holger Kampffmeyer",
     "jobTitle": "Electronic Music DJ",
-    "description": "DJ Hulk ist ein elektronischer DJ aus Stuttgart, spezialisiert auf House, Tech House, Techno und Drum n Bass.",
+    "inLanguage": locale,
+    "description": locale === 'en'
+      ? 'DJ Hulk is an electronic music DJ from Stuttgart specializing in house, tech house, techno and drum and bass.'
+      : "DJ Hulk ist ein elektronischer DJ aus Stuttgart, spezialisiert auf House, Tech House, Techno und Drum n Bass.",
     "url": "https://holger-kampffmeyer.de/djhulk-electronic-music/",
     "image": "https://holger-kampffmeyer.de/img/_81A4010.webp",
     "sameAs": [

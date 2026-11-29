@@ -1,0 +1,50 @@
+---
+import type { Locale } from '../types/i18n';
+import { ui } from '../data/i18n';
+import { localeFromPath, localizedPath, withSearch } from '../utils/locale';
+
+interface Props {
+  locale?: Locale;
+  path?: string;
+  variant?: 'menu' | 'hero';
+}
+
+const {
+  locale = localeFromPath(Astro.url.pathname),
+  path = Astro.url.pathname,
+  variant = 'menu',
+} = Astro.props;
+
+const search = Astro.url.search;
+const deHref = withSearch(localizedPath(path, 'de'), search);
+const enHref = withSearch(localizedPath(path, 'en'), search);
+const label = ui[locale].nav.languageSwitchLabel;
+
+const activeClass = 'font-semibold text-[var(--color-primary)]';
+const inactiveClass = 'text-[var(--color-text-muted)] hover:text-[var(--color-secondary)]';
+---
+
+<div
+  role="group"
+  aria-label={label}
+  class:list={[
+    'inline-flex items-center gap-1.5 text-xs font-medium',
+    variant === 'hero' && 'rounded-full border border-[var(--color-border)] px-3 py-1.5',
+  ]}
+>
+  <a
+    href={deHref}
+    lang="de"
+    hreflang="de"
+    aria-current={locale === 'de' ? 'page' : undefined}
+    class:list={[locale === 'de' ? activeClass : inactiveClass, 'transition-colors']}
+  >DE</a>
+  <span aria-hidden="true" class="text-[var(--color-text-muted)]/60">|</span>
+  <a
+    href={enHref}
+    lang="en"
+    hreflang="en"
+    aria-current={locale === 'en' ? 'page' : undefined}
+    class:list={[locale === 'en' ? activeClass : inactiveClass, 'transition-colors']}
+  >EN</a>
+</div>

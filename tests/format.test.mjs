@@ -7,6 +7,10 @@ describe('formatDate', () => {
     expect(formatDate('2024-12-25')).toBe('25.12.2024');
   });
 
+  it('formats a valid ISO date string to the requested locale', () => {
+    expect(formatDate('2026-07-25', 'en')).toBe('07/25/2026');
+  });
+
   it('returns empty string for falsy input', () => {
     expect(formatDate('')).toBe('');
     expect(formatDate(null)).toBe('');

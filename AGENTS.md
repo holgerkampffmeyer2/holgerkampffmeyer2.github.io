@@ -23,7 +23,8 @@ Sekundäres Ziel: organischer SEO-Traffic über DJ-Mix-Seiten und Tracklists.
 ## Build- & Test-Kommandos
 - `pnpm run build` — Production Build (Details: [docs/build.md](docs/build.md))
 - `pnpm run build:seo` — RSS + urllist.txt generieren
-- `pnpm run build:full` — Fetch Mixcloud + Fetch Social Stats + Optimize Images + Build + SEO (für Mix-Posts, **ACHTUNG:** 24h Cache, für neue Mixes `--force` nötig)
+- `pnpm run build:full` — Fetch Mixcloud + Mix-i18n-Overlay + Fetch Social Stats + Optimize Images + Build + SEO (für Mix-Posts, **ACHTUNG:** 24h Cache, für neue Mixes `--force` nötig)
+- `pnpm run mix:i18n` — DE/EN-Texte für neue Mixe in `src/data/mix-i18n.generated.json` erzeugen (läuft auch in `build:full`)
 - `pnpm run dev` — Dev server
 - `pnpm run preview` — Preview build
 - `pnpm run lint` — ESLint

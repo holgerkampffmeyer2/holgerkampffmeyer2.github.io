@@ -1,0 +1,10 @@
+---
+import MixDetailPage from '../../../../components/dj/MixDetailPage.astro';
+import { getMixStaticPaths, type MixPageProps } from '../../../../utils/mix-static-paths';
+
+export const getStaticPaths = getMixStaticPaths;
+
+const props = Astro.props as MixPageProps;
+---
+
+<MixDetailPage {...props} locale="en" />

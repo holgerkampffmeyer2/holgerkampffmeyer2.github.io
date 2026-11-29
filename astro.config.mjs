@@ -24,6 +24,14 @@ export default defineConfig({
   base: '/',
   output: 'static',
   trailingSlash: 'never',
+  i18n: {
+    defaultLocale: 'de',
+    locales: ['de', 'en'],
+    routing: {
+      prefixDefaultLocale: false,
+      redirectToDefaultLocale: false,
+    },
+  },
   integrations: [sitemap({
     filter(page) {
       const path = new URL(page).pathname.replace(/\/$/, '');

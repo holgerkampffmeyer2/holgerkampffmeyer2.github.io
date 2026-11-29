@@ -1,7 +1,26 @@
-export function formatDate(dateStr: string): string {
+import type { Locale } from '../types/i18n';
+import { intlLocaleFor } from './locale';
+
+export function formatDate(dateStr: string, locale: Locale = 'de'): string {
   if (!dateStr) return '';
   const date = new Date(dateStr);
-  return date.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  return date.toLocaleDateString(intlLocaleFor(locale), { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+export function formatDateTime(
+  date: Date,
+  locale: Locale = 'de',
+  options: Intl.DateTimeFormatOptions = {}
+): string {
+  return date.toLocaleDateString(intlLocaleFor(locale), options);
+}
+
+export function formatLongDate(date: Date, locale: Locale = 'de'): string {
+  return formatDateTime(date, locale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 }
 
 export function formatDuration(seconds: number): string {

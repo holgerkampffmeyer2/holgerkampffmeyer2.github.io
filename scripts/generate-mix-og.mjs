@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { getMixDisplay } from '../src/utils/mix-display.js';
 import { brandedOgImageFile, labelsOverviewOgImageFile } from '../src/utils/og-image.js';
 import { isIndexableLabel } from '../src/utils/label-indexability.mjs';
+import { intlLocaleFor } from '../src/utils/intl-locale.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.join(__dirname, '..');
@@ -140,7 +141,7 @@ function getTopLabels(tracklist) {
 function formatDate(dateStr) {
   const date = new Date(dateStr);
   if (!dateStr || Number.isNaN(date.getTime())) return '';
-  return date.toLocaleDateString('de-DE', {
+  return date.toLocaleDateString(intlLocaleFor('de'), {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric'
