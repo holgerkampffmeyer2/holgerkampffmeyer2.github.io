@@ -1,6 +1,21 @@
 {
   "projects": [
     {
+      "name": "vermietungs-anfragen",
+      "description": "Starter Kit für Vermietungs-Workflows: Aus Gmail-Anfragen → Google Doc mit Datenblock → finales PDF + Kalender + Gmail-Entwurf. Fork & customize für eigene Vermietungs-Logik.",
+      "url": "https://github.com/holgerkampffmeyer2/vermietungs-anfragen",
+      "image": "/assets/vermietungs-anfragen.webp",
+      "imageAlt": "Vermietungs-Anfragen CLI",
+      "features": [
+        "Zweiphasig: offer (Doc-Vorbereitung) → finalize (PDF, Kalender, Draft)",
+        "Google Doc als Master-Datenquelle mit [ber]-Auto-Berechnung",
+        "Gmail/Drive/Docs/Calendar API mit Retry & Token-Auto-Refresh",
+        "Result<T,E> Error Handling, Type-safe Steps Enum",
+        "Template-Validation (Tokens, Assets) + Render-Check",
+        "MIT License — Fork & Customize für eigene Workflows"
+      ]
+    },
+    {
       "name": "ai-music-checker",
       "description": "Forensic heuristic tool to estimate AI-generation likelihood of music files (MP3/WAV/FLAC/AIFF). Combines technical signal analysis, metadata inspection, and optional online context research.",
       "url": "https://github.com/holgerkampffmeyer2/ai-music-checker",
