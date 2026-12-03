@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import profileImg from '../assets/img/_81A4010.jpg';
 import Layout from '../layouts/Layout.astro';
 import { getDjPersonSchema } from '../utils/dj-schema.js';
+import { siteOgImagePath, siteOgTitle } from '../utils/og-image.js';
 import Icon from "../components/Icon.astro";
 import MixcloudWidget from "../components/MixcloudWidget.astro";
 
@@ -130,7 +131,8 @@ const links = [
   ogLocale="en_US"
   title="DJ Hulk | All social media links and contact"
   description="All important links for DJ Hulk: Instagram, Mixcloud, Spotify, YouTube, SoundCloud, Facebook and more. Follow DJ Hulk on all platforms."
-  ogTitle="DJ Hulk - all social media links, Mixcloud and contact"
+  ogTitle={siteOgTitle('links', 'en')}
+  image={siteOgImagePath('links', 'en')}
   noSiteJsonLd
   jsonLd={[
     {

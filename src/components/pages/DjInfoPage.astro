@@ -17,6 +17,7 @@ import { loadBlogPosts, createSearchablePosts } from '../../utils/blog-data';
 import { ui } from '../../data/i18n';
 import { djPageText } from '../../data/i18n/pages/dj';
 import { localizedHref } from '../../utils/locale';
+import { siteOgImagePath, siteOgTitle } from '../../utils/og-image.js';
 import type { Locale } from '../../types/i18n';
 
 interface Props {
@@ -81,7 +82,8 @@ const djPerson = { ...getDjPersonSchema(locale), url: canonical };
   lang={locale}
   title={t.seo.title}
   description={t.seo.description}
-  image="/img/_81A4010.webp"
+  ogTitle={siteOgTitle('djInfo', locale)}
+  image={siteOgImagePath('djInfo', locale)}
   preloadImage="/img/_81A4010.webp"
   jsonLd={[
     {

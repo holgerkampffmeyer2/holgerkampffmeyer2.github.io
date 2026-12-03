@@ -103,7 +103,7 @@ const keywords = [
   ...topLabelNames,
 ].join(', ');
 
-const customOgImage = brandedOgImagePath(post.slug);
+const customOgImage = brandedOgImagePath(post.slug, locale);
 const mixHref = (slug: string) => localizedPath(`/dj/mixes/${slug}`, locale);
 ---
 

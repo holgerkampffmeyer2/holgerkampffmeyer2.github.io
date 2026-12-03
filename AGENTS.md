@@ -25,6 +25,9 @@ Sekundäres Ziel: organischer SEO-Traffic über DJ-Mix-Seiten und Tracklists.
 - `pnpm run build:seo` — RSS + urllist.txt generieren
 - `pnpm run build:full` — Fetch Mixcloud + Mix-i18n-Overlay + Fetch Social Stats + Optimize Images + Build + SEO (für Mix-Posts, **ACHTUNG:** 24h Cache, für neue Mixes `--force` nötig)
 - `pnpm run mix:i18n` — DE/EN-Texte für neue Mixe in `src/data/mix-i18n.generated.json` erzeugen (läuft auch in `build:full`)
+- `pnpm run og:site` — OG-Bilder für statische Seiten (DE/EN) generieren; vorhandene Dateien bleiben erhalten (`--force` überschreibt)
+- `pnpm run og:mix` — OG-Bilder für Mixe (DE/EN) generieren; `--force` überschreibt vorhandene Dateien
+- `pnpm run og:all` — Alle Site-/Mix-OG-Bilder mit `--force` neu erzeugen
 - `pnpm run dev` — Dev server
 - `pnpm run preview` — Preview build
 - `pnpm run lint` — ESLint
@@ -38,7 +41,7 @@ Sekundäres Ziel: organischer SEO-Traffic über DJ-Mix-Seiten und Tracklists.
 - `pnpm run label:urls` — Label-URLs recherchieren (MusicBrainz url-rels) → label-urls.json
 - `pnpm run label:urls:apply` — Label-URLs aus label-urls.json in labels.json mergen (nur `url`-Felder)
 - `pnpm run stats:fetch` — Social Stats (Instagram, Facebook, Mixcloud) abrufen → src/data/social-stats.json (läuft auch in `build` und `build:full`)
-- `pnpm run epk:og` — OG-Images für Booking-Seite generieren (1200×630)
+- `pnpm run epk:og` — OG-Images für Booking-Seite DE/EN generieren (1200×630, Logo + Titel-Overlay, immer neu)
 - `pnpm run epk:pdf` — EPK-PDFs für DE/EN via Playwright generieren (dist muss gebaut sein)
 - `pnpm run epk:zip` — Press-Kit-ZIP aus generierten Assets bauen
 - `node scripts/label-url-finder.mjs` — Optionales Pattern-Fallback (Domain-Patterns + HEAD-Check) → label-url-proposals.json

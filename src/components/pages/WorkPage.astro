@@ -9,6 +9,7 @@ import openSourceProjects from '../../data/open-source-projects.json';
 import { ui } from '../../data/i18n';
 import { workPageText } from '../../data/i18n/pages/work';
 import { localizedHref } from '../../utils/locale';
+import { siteOgImagePath, siteOgTitle } from '../../utils/og-image.js';
 import type { Locale } from '../../types/i18n';
 
 interface Props {
@@ -45,7 +46,8 @@ const personSchema = {
    lang={locale}
    title={t.seo.title}
    description={t.seo.description}
-   image="/img/header-work.webp"
+   ogTitle={siteOgTitle('work', locale)}
+   image={siteOgImagePath('work', locale)}
   jsonLd={[
     {
       "@context": "https://schema.org",

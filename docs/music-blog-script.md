@@ -352,7 +352,7 @@ Jede Mix-Seite erhält automatisch:
 **Open Graph:**
 - `og:title` - DJ Hulk - Mix-Titel
 - `og:type` - music.playlist
-- `og:image` - 1200×630 JPEG Bild aus `public/og/mix-{slug}.jpg`
+- `og:image` - 1200×630 JPEG mit Logo + lokalem Mix-Titel aus `public/og/mix-{slug}-de.jpg` bzw. `-en.jpg`
 - `twitter:player` - Mixcloud Player URL
 
 **Canonical URL:** `https://holger-kampffmeyer.de/dj/mixes/{slug}`

@@ -15,7 +15,7 @@ import {
   serializeLabelOverviewState,
 } from '../../utils/label-overview-state';
 import { buildLabelCollectionSchema } from '../../utils/schema-builders.js';
-import { labelsOverviewOgImagePath } from '../../utils/og-image.js';
+import { labelsOverviewOgImagePath, siteOgTitle } from '../../utils/og-image.js';
 import { filterMixesForSearch, highlightSegments } from '../../utils/label-search';
 import { formatDate } from '../../utils/format';
 import { localizedHref } from '../../utils/locale';
@@ -111,7 +111,8 @@ function ariaSort(key: typeof state.sort): 'ascending' | 'descending' | 'none' {
 <Layout
   title={t.meta.overviewTitle}
   description={t.meta.overviewDescription}
-  image={labelsOverviewOgImagePath()}
+  ogTitle={siteOgTitle('labelsOverview', locale)}
+  image={labelsOverviewOgImagePath(locale)}
   jsonLd={jsonLd}
   noIndex={false}
   localized={true}

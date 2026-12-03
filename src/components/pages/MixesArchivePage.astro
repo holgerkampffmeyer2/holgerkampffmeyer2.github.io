@@ -11,6 +11,7 @@ import { USECASE_CONFIG } from '../../data/usecase-config';
 import { loadBlogPosts, createSearchablePosts } from '../../utils/blog-data';
 import { formatDate } from '../../utils/format';
 import { localizedHref } from '../../utils/locale';
+import { siteOgImagePath, siteOgTitle } from '../../utils/og-image.js';
 import { requireMixLocaleText } from '../../data/mix-i18n';
 import { mixesPageText } from '../../data/i18n/pages/mixes';
 import type { BlogPostData } from '../../types/blog';
@@ -111,7 +112,8 @@ const clientText = JSON.stringify({
   noSiteJsonLd
   title={t.meta.archiveTitle}
   description={t.meta.archiveDescription}
-  image="/img/_81A4010.webp"
+  ogTitle={siteOgTitle('mixesArchive', locale)}
+  image={siteOgImagePath('mixesArchive', locale)}
   localized={true}
   lang={locale}
   jsonLd={jsonLd}

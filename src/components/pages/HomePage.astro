@@ -3,6 +3,7 @@ import type { Locale } from '../../types/i18n';
 import { ui } from '../../data/i18n';
 import { homePageText } from '../../data/i18n/pages/home';
 import { localizedHref } from '../../utils/locale';
+import { siteOgImagePath, siteOgTitle } from '../../utils/og-image.js';
 import { getFaqsForPage, getFaqSchema } from '../../data/faqs';
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../Navbar.astro';
@@ -89,7 +90,8 @@ const slides = [
 <Layout
    title={t.seo.title}
    description={t.seo.description}
-   image="/img/header.webp"
+   ogTitle={siteOgTitle('home', locale)}
+   image={siteOgImagePath('home', locale)}
    preloadImage="/img/header.webp"
    localized={true}
    lang={locale}

@@ -9,6 +9,7 @@ import { getDjPersonSchema } from '../../utils/dj-schema.js';
 import { ui } from '../../data/i18n';
 import { videosPageText } from '../../data/i18n/pages/videos';
 import { localizedHref } from '../../utils/locale';
+import { siteOgImagePath, siteOgTitle } from '../../utils/og-image.js';
 import type { Locale } from '../../types/i18n';
 
 interface Props {
@@ -68,7 +69,8 @@ const jsonLd = [
   localized
   title={t.seo.title}
   description={t.seo.description}
-  image="/img/_81A4218.webp"
+  ogTitle={siteOgTitle('videos', locale)}
+  image={siteOgImagePath('videos', locale)}
   jsonLd={jsonLd}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(videoSchema)} />

@@ -10,6 +10,7 @@ import { getDjPersonSchema } from '../../utils/dj-schema.js';
 import { ui } from '../../data/i18n';
 import { photosPageText } from '../../data/i18n/pages/photos';
 import { localizedHref } from '../../utils/locale';
+import { siteOgImagePath, siteOgTitle } from '../../utils/og-image.js';
 import type { Locale } from '../../types/i18n';
 
 interface Props {
@@ -45,7 +46,8 @@ const breadcrumbSchema = {
   localized
   title={t.seo.title}
   description={t.seo.description}
-  image="/img/tomatefestival.webp"
+  ogTitle={siteOgTitle('photos', locale)}
+  image={siteOgImagePath('photos', locale)}
   jsonLd={[breadcrumbSchema, getDjPersonSchema()]}
 >
   <Navbar currentPage={pagePath} />

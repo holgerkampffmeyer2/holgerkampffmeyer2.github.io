@@ -9,6 +9,7 @@ import { buildBreadcrumbSchema } from '../../utils/schema-builders.js';
 import type { LabelStaticPathProps } from '../../utils/label-static-paths';
 import { formatDate } from '../../utils/format';
 import { localizedHref } from '../../utils/locale';
+import { labelDetailOgImagePath } from '../../utils/og-image.js';
 import { requireMixLocaleText } from '../../data/mix-i18n';
 import { labelsPageText } from '../../data/i18n/pages/labels';
 import type { Locale } from '../../types/i18n';
@@ -115,6 +116,8 @@ const jsonLd = [
 <Layout
   title={pageTitle}
   description={pageDescription}
+  ogTitle={pageTitle}
+  image={labelDetailOgImagePath(locale)}
   jsonLd={jsonLd}
   noIndex={!isIndexableLabel(entry.name)}
   localized={true}

@@ -237,7 +237,7 @@ pnpm test:coverage    # Coverage-Report (v8)
 ## SEO
 
 - **JSON-LD:** LocalBusiness, Person, WebPage, VideoObject (Videos, ohne duration, mit publisher), BlogPosting + MusicPlaylist + AudioObject + BreadcrumbList (Mix-Seiten), CollectionPage + Blog + MusicAlbum (Mix-Archiv); Builder in `src/utils/schema-builders.ts`
-- **Open Graph Tags:** inkl. spezielle Tags für Mix-Seiten (og:title, og:type=music.playlist, og:image 1200×630)
+- **Open Graph Tags:** inkl. spezielle Tags für Mix-Seiten (og:title, og:type=music.playlist, og:image 1200×630); alle Previews sind gebrandete JPEGs mit echtem DJ-Hulk-Logo + lokalem Titel-Overlay (`src/utils/og-image.js`, `scripts/lib/og-overlay.mjs`)
 - **Sitemap:** Automatisch generiert via @astrojs/sitemap mit Prioritäten (Mix-Seiten: 0.8, Startseite: 1.0)
 - **RSS Feed:** Generiert aus blog-posts.json (neueste 10 Mixes)
 - **urllist.txt:** Für IndexNow API (Bing)

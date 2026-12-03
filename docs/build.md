@@ -6,19 +6,21 @@ Commands in [AGENTS.md](../AGENTS.md). Details siehe unten.
 
 ### build (Standard)
 1. `node scripts/fetch-social-stats.mjs` → Follower-Zahlen aktualisieren → `src/data/social-stats.json`; bei erfolgreichem Abruf wird auch `updatedAt` auf das Build-Datum gesetzt
-2. `node scripts/generate-mix-og.mjs` → OG-Bilder (1200×630 JPEG) für Mix-Seiten
-3. `astro build` → statische Seite in `dist/` (inkl. Sitemap via @astrojs/sitemap)
+2. `node scripts/generate-site-og.mjs` → gebrandete OG-Bilder (1200×630 JPEG, Logo + lokaler Titel) für statische Seiten inkl. Booking
+3. `node scripts/generate-mix-og.mjs` → OG-Bilder (1200×630 JPEG) für Mix-Seiten, DE/EN
+4. `astro build` → statische Seite in `dist/` (inkl. Sitemap via @astrojs/sitemap)
 
 ### build:full (für neue Mix-Posts)
 1. `node scripts/fetch-mixcloud.mjs` → Mixcloud-Daten abrufen (parallelisiert) → `src/data/`
 2. `pnpm run mix:i18n` → DE/EN-Overlay für alle Mix-Posts
 3. `node scripts/fetch-social-stats.mjs` → Follower-Zahlen aktualisieren
 4. `node scripts/optimize-images.mjs` → Bilder optimieren
-5. `node scripts/generate-mix-og.mjs` → OG-Bilder
-6. `node scripts/lastmod.mjs` → letzte Git-Änderungsdaten sammeln → `.lastmod-cache.json` (Sitemap-`lastmod`)
-7. `astro build` → statische Seite in `dist/` (inkl. Sitemap via @astrojs/sitemap)
-8. `node scripts/generate-rss.mjs` → RSS-Feed → `public/rss.xml` + `dist/rss.xml`
-9. `node scripts/generate-urllist.mjs` → `public/urllist.txt` + `dist/urllist.txt`
+5. `node scripts/generate-site-og.mjs` → OG-Bilder für statische Seiten (DE/EN)
+6. `node scripts/generate-mix-og.mjs` → OG-Bilder für Mixe (DE/EN)
+7. `node scripts/lastmod.mjs` → letzte Git-Änderungsdaten sammeln → `.lastmod-cache.json` (Sitemap-`lastmod`)
+8. `astro build` → statische Seite in `dist/` (inkl. Sitemap via @astrojs/sitemap)
+9. `node scripts/generate-rss.mjs` → RSS-Feed → `public/rss.xml` + `dist/rss.xml`
+10. `node scripts/generate-urllist.mjs` → `public/urllist.txt` + `dist/urllist.txt`
 
 ### build:seo (nach Code-Änderungen)
 1. `node scripts/lastmod.mjs` → `.lastmod-cache.json` aktualisieren
@@ -38,7 +40,8 @@ Commands in [AGENTS.md](../AGENTS.md). Details siehe unten.
 - Mixcloud-Script: 24h Cache (`node_modules/.mixcloud-fetch`), Details-Requests parallelisiert
 - **Wichtig:** Für neue Mixes auf Mixcloud muss `--force` verwendet werden: `node scripts/fetch-mixcloud.mjs --force`
 - Social-Stats haben keinen lokalen Cache: Bei Fehlschlägen bleiben die letzten Werte und das letzte Datum erhalten; der Build bricht deshalb nicht ab
-- `pnpm run build` aktualisiert Social Stats, Mix-OG-Bilder und die Seite; `build:seo` ergänzt RSS/urllist
+- `pnpm run build` aktualisiert Social Stats, Site-/Mix-OG-Bilder und die Seite; `build:seo` ergänzt RSS/urllist
+- OG-Generatoren überspringen vorhandene Dateien; mit `pnpm run og:all` (intern `--force`) werden alle Site-/Mix-Bilder neu geschrieben. `pnpm run epk:og` erzeugt die beiden Booking-Varianten immer neu.
 - Für frische Mix-Daten + SEO: `pnpm run build:full`
 
 ## CI (GitHub Actions)
