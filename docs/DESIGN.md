@@ -107,6 +107,16 @@ ausgeschlossen.
 Das Script in `Layout.astro` setzt synchron vor dem ersten Paint `data-theme` auf `<html>`.
 Ein Fallback-`<style>` Block definiert die CSS-Vars für alle Alternativ-Themes.
 
+### Browser-Dark-Mode
+
+Die Site ist bewusst dark-only. Damit der Browser das genauso behandelt, deklariert
+`html` in `global.css` `color-scheme: dark` und `Layout.astro` zusätzlich
+`<meta name="color-scheme" content="dark">`. Dadurch rendert native UI (Date-Picker,
+Select-Popup, Autofill, Scrollbars) dunkel, und Browser-„Forced Dark“ invertiert die
+Markenfarben nicht. `background-color: var(--color-bg)` auf `html` verhindert weiße
+Overscroll-/Paint-Flächen hinter dem Body; `accent-color` folgt der Theme-Primärfarbe.
+Das `theme-color`-Meta wird beim `?theme=`-Wechsel passend aktualisiert.
+
 ### Farbverarbeitung
 
 Statt hartcodierter `rgba()`-Werte wird durchgängig `color-mix()` verwendet:

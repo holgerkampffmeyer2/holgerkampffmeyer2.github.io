@@ -108,6 +108,8 @@ const resolvedAlternates = alternates ?? (localized
     ))}
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0a0a0f" />
+    <!-- Declare dark-only early so UA chrome/native widgets stay dark before CSS loads -->
+    <meta name="color-scheme" content="dark" />
     <meta name="robots" content={noIndex ? "noindex, nofollow" : "index, follow"} />
     
     <title>{title}</title>
@@ -140,7 +142,14 @@ const resolvedAlternates = alternates ?? (localized
     
     <!-- Theme: set data-theme via ?theme=<name> before paint -->
     <script is:inline>
-      (function(){var m=window.location.search.match(/[?&]theme=(deep-bass|electric-night|golden-hour)(&|$)/);if(m)document.documentElement.setAttribute('data-theme',m[1]);})();
+      (function(){
+        var m=window.location.search.match(/[?&]theme=(deep-bass|electric-night|golden-hour)(&|$)/);
+        if(!m)return;
+        document.documentElement.setAttribute('data-theme',m[1]);
+        var bgs={'deep-bass':'#050510','electric-night':'#0a0a0f','golden-hour':'#0a0a0f'};
+        var meta=document.querySelector('meta[name="theme-color"]');
+        if(meta)meta.setAttribute('content',bgs[m[1]]||'#0a0a0f');
+      })();
     </script>
 
     <!-- Theme CSS variables for all alt themes -->
