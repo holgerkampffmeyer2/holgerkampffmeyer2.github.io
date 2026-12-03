@@ -21,6 +21,15 @@ const PAGES = [
   { path: '/links/',               title: 'DJ Hulk | Alle wichtigen Social-Media-Links & Kontakt',                      pubDate: '2026-01-01' },
 ];
 
+/**
+ * robots.txt declares the RSS feed as a sitemap, so it must only contain URLs
+ * that actually exist. Mixes without a tracklist deliberately have no detail
+ * page (see getMixStaticPaths) and therefore must not be linked from the feed.
+ */
+function getFeedPosts(posts) {
+  return posts.filter((post) => post.hasTracklist === true);
+}
+
 function escapeXml(str) {
   const amp = String.fromCharCode(38);
   const entities = {
@@ -60,7 +69,7 @@ function generateRss() {
   const blogDataPath = path.join(ROOT_DIR, 'src/data/blog-posts.json');
   try {
     const blogData = JSON.parse(fs.readFileSync(blogDataPath, 'utf-8'));
-    const posts = blogData.posts || [];
+    const posts = getFeedPosts(blogData.posts || []);
     for (const post of posts) {
       items.push({
         path: `/dj/mixes/${post.slug}/`,
@@ -117,7 +126,7 @@ function generateRss() {
   console.log(`   → synced to public/rss.xml`);
 }
 
-export { escapeXml, formatRssDate };
+export { escapeXml, formatRssDate, getFeedPosts };
 
 if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
   generateRss();

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { escapeXml, formatRssDate } from '../scripts/generate-rss.mjs';
+import { escapeXml, formatRssDate, getFeedPosts } from '../scripts/generate-rss.mjs';
 
 describe('generate-rss.mjs pure functions', () => {
   describe('escapeXml', () => {
@@ -38,6 +38,31 @@ describe('generate-rss.mjs pure functions', () => {
 
     it('should not double-escape already escaped text', () => {
       expect(escapeXml('&amp;')).toBe('&amp;amp;');
+    });
+  });
+
+  describe('getFeedPosts', () => {
+    it('should keep only mixes that have a generated detail page', () => {
+      const posts = [
+        { slug: 'with-tracklist', hasTracklist: true },
+        { slug: 'metadata-only', hasTracklist: false },
+        { slug: 'legacy-without-flag' },
+      ];
+
+      expect(getFeedPosts(posts).map((post) => post.slug)).toEqual(['with-tracklist']);
+    });
+
+    it('should preserve order of feed-eligible posts', () => {
+      const posts = [
+        { slug: 'newer', hasTracklist: true },
+        { slug: 'older', hasTracklist: true },
+      ];
+
+      expect(getFeedPosts(posts)).toEqual(posts);
+    });
+
+    it('should handle an empty list', () => {
+      expect(getFeedPosts([])).toEqual([]);
     });
   });
 
