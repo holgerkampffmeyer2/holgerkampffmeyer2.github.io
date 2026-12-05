@@ -35,31 +35,38 @@
     "epk:zip": "node scripts/generate-press-kit-zip.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.13",
-    "tailwindcss": "^4.3.3"
+    "@astrojs/sitemap": "^3.7.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.71.0",
-    "@typescript-eslint/parser": "^8.71.0",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "archiver": "^8.0.0",
-    "astro-eslint-parser": "^1.4.0",
-    "eslint": "^10.12.0",
-    "globals": "^17.13.0",
-    "playwright": "^1.63.0",
-    "sharp": "^0.35.5",
+    "astro-eslint-parser": "^3.2.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "minimatch": "^11.0.8",
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.11"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "zod": "^4.6.6",
     "undici": "^8.12.2",
     "@vitest/mocker": "^4.1.12",
     "fast-uri": "^4.2.2",
-    "minimatch": "^10.2.7"
+    "cross-spawn": "^7.1.1",
+    "minimatch": "^11.0.8"
+  },
+  "pnpm": {
+    "overrides": {
+      "archiver>readdir-glob>minimatch": "^11.0.8"
+    }
   }
 }
