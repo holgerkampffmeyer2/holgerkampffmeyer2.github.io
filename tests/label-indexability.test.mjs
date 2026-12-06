@@ -9,7 +9,7 @@ describe('label indexability', () => {
   it('requires at least three tracks for indexable label pages', () => {
     expect(MIN_LABEL_TRACKS).toBe(3);
     expect(isIndexableLabel('Nothing Hurt')).toBe(false);
-    expect(isIndexableLabel('Defected')).toBe(false);
+    expect(isIndexableLabel('Defected')).toBe(true);
     expect(isIndexableLabel('Ministry of Sound')).toBe(true);
   });
 

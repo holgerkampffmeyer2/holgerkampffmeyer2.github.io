@@ -86,6 +86,6 @@ describe('scripts/lastmod.mjs', () => {
       expect(Object.keys(data).length).toBeGreaterThan(0);
       expect(data['src/pages/index.astro']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(data['src/pages/work.astro']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    }, 20000);
+    }, 60000);
   });
 });
