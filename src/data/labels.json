@@ -1102,7 +1102,7 @@
     },
     "notype-records": {
       "name": "NoType Records",
-      "url": ""
+      "url": "https://www.beatport.com/label/notype-records/389822"
     },
     "album-only": {
       "name": "Album Only",
@@ -1290,6 +1290,22 @@
     },
     "second-phase": {
       "name": "Second Phase",
+      "url": ""
+    },
+    "houseu-music": {
+      "name": "HouseU Music",
+      "url": "https://www.beatport.com/label/houseu/62748"
+    },
+    "chapter-eight": {
+      "name": "CHAPTER EIGHT",
+      "url": "https://www.beatport.com/label/chapter-eight/90903"
+    },
+    "animal-control": {
+      "name": "Animal Control",
+      "url": "https://www.beatport.com/label/animal-control/177450"
+    },
+    "hifi-records": {
+      "name": "HIFI Records",
       "url": ""
     }
   },
@@ -2214,6 +2230,23 @@
     "Tiga - Mind Dimension (Stone Van Brooken Edit)": "size-records",
     "Wilfy D Feat. Benji Flow - In My System (CHALÉ DUB)": "second-phase",
     "winslow - SLOW": "like-that-underground",
-    "ZARO - Around (Extended Mix)": "affairs"
+    "ZARO - Around (Extended Mix)": "affairs",
+    "Alex Atenciano, Byred - Bottles (Extended Mix)": "houseu-music",
+    "Artichokes & Emma Clair - Me Llama (Extended Mix)": "whoa",
+    "Boothed, Hollaphonic - Your Body (Extended Mix)": "chapter-eight",
+    "Charlotte Moss - Hot Tuna Baby (Extended Mix)": "electronic-nature",
+    "Cosmo - Caliente (Extended)": "club-whatever",
+    "Craig Barker - No Brakes (Extended Mix)": "animal-control",
+    "Crusy - Everybody Get Up (Extended Mix)": "affairs",
+    "Divine Kaos - Trick (Extended)": "club-whatever",
+    "Eric Falcon - Draco (Original Mix)": "shodan-records",
+    "G-Pol, Molchan, LEO VASK - Like That (Extended Mix)": "notype-records",
+    "HeyDoc! - Energy (Extended Mix)": "uprise-music",
+    "HIFI - Don't Stop (Extended Mix)": "hifi-records",
+    "Houston (UK) - Ahasi": "moom-sound",
+    "Jota (CL) - Cilantro (Original Mix)": "mk837",
+    "Music P - Remy (Original Mix)": "like-that-underground",
+    "RIOD & SIDEKICK - Deep Fear (Push It Up)": "unreleased",
+    "Trallez & MALU - Still Housin' (Extended Mix)": "uprise-music"
   }
 }
