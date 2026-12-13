@@ -3,6 +3,10 @@ allowBuilds:
 
 overrides:
   yaml: "2.8.4"
+  # archiver 8 pinnt readdir-glob 3 (minimatch 10). readdir-glob 4 ist
+  # code-identisch und nutzt minimatch 11.
+  # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4
+  archiver>readdir-glob: "^4.0.0"
   # Untere Grenze MUSS der gepatchten Version entsprechen, nicht der
   # verwundbaren. ">=5.0.9" haette 5.0.9-5.0.11 weiterhin erlaubt.
   brace-expansion: ">=5.0.12" # GHSA-q2hr-2g5m-vwhr
