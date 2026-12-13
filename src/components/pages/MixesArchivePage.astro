@@ -16,6 +16,7 @@ import { requireMixLocaleText } from '../../data/mix-i18n';
 import { mixesPageText } from '../../data/i18n/pages/mixes';
 import type { BlogPostData } from '../../types/blog';
 import type { Locale } from '../../types/i18n';
+import { fill } from '../../utils/template';
 import { buildBreadcrumbSchema, buildCollectionPageSchema } from '../../utils/schema-builders.js';
 
 interface Props {
@@ -24,10 +25,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = mixesPageText[locale];
-
-function fill(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
-}
 
 const allPosts = await loadBlogPosts();
 const localizedPosts: BlogPostData[] = allPosts.map((post) => {

@@ -18,6 +18,7 @@ import { ui } from '../../data/i18n';
 import { djPageText } from '../../data/i18n/pages/dj';
 import { localizedHref } from '../../utils/locale';
 import { siteOgImagePath, siteOgTitle } from '../../utils/og-image.js';
+import { getLatestMix } from '../../utils/mixcloud-data';
 import type { Locale } from '../../types/i18n';
 
 interface Props {
@@ -38,37 +39,7 @@ function eventTimestamp(date: string): number {
 
 const sortedEvents = [...events].sort((a, b) => eventTimestamp(b.date) - eventTimestamp(a.date));
 
-interface MixcloudMix {
-  title: string;
-  key: string;
-  url: string;
-  created_time: string;
-  src: string;
-  description?: string | null;
-  [key: string]: any;
-}
-
-interface MixcloudData {
-  mixes: MixcloudMix[];
-  lastUpdated?: string;
-}
-
-let mixcloudData: MixcloudData = { mixes: [] };
-
-try {
-  const imported = await import('../../data/mixcloud-data.json');
-  if (imported && imported.default && Array.isArray(imported.default.mixes)) {
-    mixcloudData = imported.default;
-  } else {
-    throw new Error('mixcloud-data.json has invalid structure: missing default.mixes array');
-  }
-} catch (e) {
-  const msg = e instanceof Error ? e.message : String(e);
-  console.error(`Failed to load mixcloud-data.json: ${msg}`);
-  // mixcloudData remains { mixes: [] }
-}
-
-const latestMix = mixcloudData.mixes && mixcloudData.mixes.length > 0 ? mixcloudData.mixes[0] : null;
+const latestMix = await getLatestMix();
 
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).href;
 const siteUrl = (path: string) => new URL(path, Astro.site).href;

@@ -21,6 +21,7 @@ import { formatDate } from '../../utils/format';
 import { localizedHref } from '../../utils/locale';
 import { requireMixLocaleText } from '../../data/mix-i18n';
 import { labelsPageText } from '../../data/i18n/pages/labels';
+import { fill } from '../../utils/template';
 import type { Locale } from '../../types/i18n';
 
 interface Props {
@@ -29,10 +30,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = labelsPageText[locale];
-
-function fill(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
-}
 
 const posts = await loadBlogPosts();
 const entries: LabelEntry[] = buildLabelEntries(labelsData as LabelRegistryData, posts, {

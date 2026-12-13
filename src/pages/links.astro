@@ -6,18 +6,9 @@ import { getDjPersonSchema } from '../utils/dj-schema.js';
 import { siteOgImagePath, siteOgTitle } from '../utils/og-image.js';
 import Icon from "../components/Icon.astro";
 import MixcloudWidget from "../components/MixcloudWidget.astro";
+import { getLatestMix } from '../utils/mixcloud-data';
 
-let latestMix: { src: string; title: string; url: string; created_time: string } | null = null;
-
-try {
-  const imported = await import("../data/mixcloud-data.json");
-  if (imported && imported.default && Array.isArray(imported.default.mixes) && imported.default.mixes.length > 0) {
-    latestMix = imported.default.mixes[0];
-  }
-} catch (e) {
-  const msg = e instanceof Error ? e.message : String(e);
-  console.error(`Failed to load mixcloud-data.json for latest mix: ${msg}`);
-}
+const latestMix = await getLatestMix();
 
 // /links intentionally stays at its existing URL and is English-only.
 const links = [

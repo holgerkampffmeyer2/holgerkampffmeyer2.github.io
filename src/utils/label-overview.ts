@@ -45,7 +45,8 @@ export interface LabelEntry {
 }
 
 export interface LabelOverviewOptions {
-  isLabelIndexable?: (name: string) => boolean;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  isLabelIndexable?: (_name: string) => boolean;
 }
 
 export function buildLabelEntries(

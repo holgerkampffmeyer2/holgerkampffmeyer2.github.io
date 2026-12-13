@@ -12,6 +12,7 @@ import { localizedHref } from '../../utils/locale';
 import { labelDetailOgImagePath } from '../../utils/og-image.js';
 import { requireMixLocaleText } from '../../data/mix-i18n';
 import { labelsPageText } from '../../data/i18n/pages/labels';
+import { fill } from '../../utils/template';
 import type { Locale } from '../../types/i18n';
 
 interface Props extends LabelStaticPathProps {
@@ -23,10 +24,6 @@ const t = labelsPageText[locale];
 const mixCount = entry.mixes.length;
 const mixLabel = mixCount === 1 ? t.meta.mixSingular : t.meta.mixPlural;
 const trackLabel = entry.trackCount === 1 ? t.meta.trackSingular : t.meta.trackPlural;
-
-function fill(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ''));
-}
 
 const titleValues = {
   name: entry.name,
