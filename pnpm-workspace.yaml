@@ -1,6 +1,10 @@
 allowBuilds:
   esbuild: true
 
+# 24h-Cooldown fuer neu veroeffentlichte Pakete (Supply-Chain-Schutz).
+# Gilt auch in CI, wo die globale pnpm-Konfiguration nicht vorhanden ist.
+minimumReleaseAge: 1440
+
 overrides:
   yaml: "2.8.4"
   # archiver 8 pinnt readdir-glob 3 (minimatch 10). readdir-glob 4 ist
