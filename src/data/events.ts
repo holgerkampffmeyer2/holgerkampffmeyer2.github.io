@@ -91,4 +91,13 @@ export const events: EventItem[] = [
     image: "/img/events/schmellbackyard-oct26.webp",
     year: 2026,
   },
+  {
+    id: "firmenweihnachtsfeier-ostfildern-2026",
+    title: "Firmenweihnachtsfeier Ostfildern",
+    date: "11.12.2026",
+    location: "Ostfildern-Nellingen",
+    description: "DJ Auftritt auf der Firmenweihnachtsfeier mit Afro House, House und 90s Dance für ca. 50 Gäste.",
+    image: "/img/events/firmenweihnachtsfeier-ostfildern-11.12.2026.webp",
+    year: 2026,
+  },
 ];
