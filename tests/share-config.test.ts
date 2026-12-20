@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { shareConfig, type ShareConfigPreset } from '../share-config';
+import { shareConfig, type ShareConfigPreset } from '../src/utils/share-config';
 
 describe('shareConfig', () => {
   it('has all required preset types', () => {

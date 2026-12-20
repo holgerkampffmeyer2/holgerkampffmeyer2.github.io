@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import type { BlogPostData } from '../../types/blog';
+import type { BlogPostData } from '../src/types/blog';
 import {
   buildStructuredTracks,
   countTopLabels,
   getCandidates,
   splitTrack,
   type TrackLabelResolver,
-} from '../mix-track-data';
+} from '../src/utils/mix-track-data';
 
 const resolver: TrackLabelResolver = {
   get(track) {

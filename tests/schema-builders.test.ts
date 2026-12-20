@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { BlogPostData } from '../../types/blog';
+import type { BlogPostData } from '../src/types/blog';
 import {
   buildBlogPostingSchema,
   buildAudioObjectSchema,
@@ -9,7 +9,7 @@ import {
   buildTracklistItemList,
   buildBlogSchema,
   buildCollectionPageSchema,
-} from '../schema-builders';
+} from '../src/utils/schema-builders';
 
 const mockPost: BlogPostData = {
   slug: 'mix-123',
@@ -75,7 +75,7 @@ describe('buildAudioObjectSchema', () => {
     expect(schema.name).toBe('Test Mix 123');
     expect(schema.contentUrl).toBe('https://www.mixcloud.com/test/mix-123/');
     expect(schema.embedUrl).toBe('https://www.mixcloud.com/widget/iframe/?feed=%2Ftest%2Fmix-123%2F');
-    expect(schema.duration).toBe('PT60M60S');
+    expect(schema.duration).toBe('PT61M0S');
     expect(schema.genre).toEqual(['House', 'Tech House']);
     expect((schema.associatedMedia as SchemaObject)['@type']).toBe('MusicAlbum');
     expect((schema.associatedMedia as SchemaObject).track).toHaveLength(3);
@@ -191,12 +191,18 @@ describe('buildTracklistItemList', () => {
 
     expect(schema['@context']).toBe('https://schema.org');
     expect(schema['@type']).toBe('ItemList');
-    expect(schema.name).toBe('Tracklist for Test Mix 123');
+    expect(schema.name).toBe('Tracklist für Test Mix 123');
     expect(schema.numberOfItems).toBe(3);
     expect((schema.itemListElement as SchemaObject[])).toHaveLength(3);
     expect((schema.itemListElement as SchemaObject[])[0].position).toBe(1);
     expect(((schema.itemListElement as SchemaObject[])[0].item as SchemaObject).name).toBe('Track One');
     expect((((schema.itemListElement as SchemaObject[])[0].item as SchemaObject).byArtist as SchemaObject).name).toBe('Artist One');
+  });
+
+  it('uses the English tracklist name for the English locale', () => {
+    const schema = buildTracklistItemList(mockPost, mockStructuredTracks, { locale: 'en' }) as SchemaObject;
+    expect(schema.name).toBe('Tracklist for Test Mix 123');
+    expect(schema.inLanguage).toBe('en');
   });
 });
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { renderMobileTracklist } from '../tracklist-renderer';
-import type { TrackLabelResolver } from '../mix-track-data';
+import { renderMobileTracklist } from '../src/utils/tracklist-renderer';
+import type { TrackLabelResolver } from '../src/utils/mix-track-data';
 
 const resolver = {
   get(track) {

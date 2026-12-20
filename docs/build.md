@@ -27,8 +27,11 @@ Commands in [AGENTS.md](../AGENTS.md). Details siehe unten.
 2. `node scripts/generate-rss.mjs` → RSS-Feed aktualisieren
 3. `node scripts/generate-urllist.mjs` → urllist.txt generieren
 
+`build:seo` arbeitet lokal (`dist/`, `src/data/blog-posts.json`, Git-Historie) und benötigt keinen Push. Neue Mix-URLs stehen dadurch schon vor dem Deploy in RSS/urllist; `pnpm run indexnow-submit` erst nach Push und Deployment ausführen, sonst werden noch nicht erreichbare URLs gemeldet.
+
 ### Test
 - `pnpm test` / `pnpm test:run` — Unit-Tests (Vitest)
+- `isolate: false` in `vitest.config.ts` wiederverwendet Worker über Dateien hinweg; nur geeignet, solange Tests keine globalen Seiteneffekte hinterlassen
 - `pnpm test:coverage` — Coverage-Report (v8, Schwellen: 70% lines/statements, 60% functions, 50% branches)
 
 ## Paketmanager

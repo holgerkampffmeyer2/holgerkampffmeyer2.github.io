@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     environment: 'node',
+    // Reuse workers across files; tests have no global state to isolate.
+    isolate: false,
     include: ['tests/**/*.test.{js,mjs,ts}'],
     globals: true,
     coverage: {
