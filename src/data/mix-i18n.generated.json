@@ -1,4 +1,28 @@
 {
+  "dj-hulk-mix-208-tech-house-into-techno": {
+    "de": {
+      "title": "Mix#208 – Tech House & Techno | DJ Hulk",
+      "description": "Mix#208 vom 20.12.2026: 21 Tracks zwischen Tech House & Techno. Labels: Unreleased, Just Friends / broke, Feather Records. Alle Tracks mit Künstlern und Labels.",
+      "tags": [
+        "Tech house",
+        "Techno",
+        "Acid techno",
+        "Detroit techno",
+        "Peak-time Techno"
+      ]
+    },
+    "en": {
+      "title": "Mix#208 – Tech House & Techno | DJ Hulk",
+      "description": "Mix#208 from 12/20/2026: 21 tracks with Tech House & Techno. Labels: Unreleased, Just Friends / broke, Feather Records. Ideal for focus at work.",
+      "tags": [
+        "Tech house",
+        "Techno",
+        "Acid techno",
+        "Detroit techno",
+        "Peak-time Techno"
+      ]
+    }
+  },
   "dj-hulk-mix-207-tech-house": {
     "de": {
       "title": "Mix#207 – Tech House & Club House | DJ Hulk",
@@ -26,7 +50,7 @@
   "dj-hulk-mix-206-deep-jackin-tech-house": {
     "de": {
       "title": "Mix#206 – Acid House & Deep House | DJ Hulk",
-      "description": "Mix#206 vom 06.12.2026: 17 Tracks zwischen Acid House & Deep House. Labels: Mixmania Records, MK837, Affairs. Ideal für Fokus-Phasen bei der Arbeit.",
+      "description": "Mix#206 vom 06.12.2026: 17 Tracks zwischen Acid House & Deep House. Labels: Mixmania Records, Affairs, MK837. Ideal für Fokus-Phasen bei der Arbeit.",
       "tags": [
         "Acid house",
         "Deep house",
@@ -37,7 +61,7 @@
     },
     "en": {
       "title": "Mix#206 – Acid House & Deep House | DJ Hulk",
-      "description": "Mix#206 from 12/06/2026: 17 tracks with Acid House & Deep House. Labels: Mixmania Records, MK837, Affairs. Ideal for focus at work. Stream on Mixcloud.",
+      "description": "Mix#206 from 12/06/2026: 17 tracks with Acid House & Deep House. Labels: Mixmania Records, Affairs, MK837. Ideal for focus at work. Stream on Mixcloud.",
       "tags": [
         "Acid house",
         "Deep house",
@@ -2130,7 +2154,7 @@
   "dj-hulk-exclusive-in-the-mix-365-fm-radio-12072025": {
     "de": {
       "title": "Mix#365 – Drum and bass & DJ Edits / Bootlegs | DJ Hulk",
-      "description": "Mix#365 vom 07.07.2025: 10 Tracks zwischen Drum and bass & DJ Edits / Bootlegs. Labels: TSAFREE008. Ideal für Gym-Sessions. Stream auf Mixcloud.",
+      "description": "Mix#365 vom 07.07.2025: 10 Tracks zwischen Drum and bass & DJ Edits / Bootlegs. Labels: TSAFREE008, Mixmania Records. Ideal für Gym-Sessions.",
       "tags": [
         "Drum and bass",
         "DJ Edits / Bootlegs",
@@ -2139,7 +2163,7 @@
     },
     "en": {
       "title": "Mix#365 – Drum and bass & DJ Edits / Bootlegs | DJ Hulk",
-      "description": "Mix#365 from 07/07/2025: 10 tracks with Drum and bass & DJ Edits / Bootlegs. Labels: TSAFREE008. Ideal for gym sessions. All tracks with artists and labels.",
+      "description": "Mix#365 from 07/07/2025: 10 tracks with Drum and bass & DJ Edits / Bootlegs. Labels: TSAFREE008, Mixmania Records. Ideal for gym sessions. Stream on Mixcloud.",
       "tags": [
         "Drum and bass",
         "DJ Edits / Bootlegs",
@@ -6650,7 +6674,7 @@
   "tech-house-mix-9": {
     "de": {
       "title": "Mix#9 – Tech House, Bass & Club music | DJ Hulk",
-      "description": "Mix#9 vom 07.09.2022: 8 Tracks zwischen Tech House, Bass & Club music. Labels: Come Together, GDB Records, Tomorrowland Music. Stream auf Mixcloud.",
+      "description": "Mix#9 vom 07.09.2022: 21 Tracks zwischen Tech House, Bass & Club music. Labels: Unreleased, Just Friends / broke, Feather Records. Stream auf Mixcloud.",
       "tags": [
         "House",
         "Tech house",
@@ -6661,7 +6685,7 @@
     },
     "en": {
       "title": "Mix#9 – Tech House, Bass & Club music | DJ Hulk",
-      "description": "Mix#9 from 09/07/2022: 8 tracks with Tech House, Bass & Club music. Labels: Come Together, GDB Records, Tomorrowland Music. Ideal for focus at work.",
+      "description": "Mix#9 from 09/07/2022: 21 tracks with Tech House, Bass & Club music. Labels: Unreleased, Just Friends / broke, Feather Records. Ideal for focus at work.",
       "tags": [
         "House",
         "Tech house",

@@ -37,6 +37,12 @@ Persönliche Website von Holger Kampffmeyer - DJ, Lichttechniker und Event-Techn
 - `node scripts/generate-rss.mjs` — Generate RSS feed
 - `node scripts/generate-urllist.mjs` — Generate urllist.txt
 
+**Order matters:** when adding a new mix, run `node scripts/fetch-mixcloud.mjs --force`
+(or `pnpm run build:full`) before `pnpm run label:research` — label research reads
+`src/data/blog-posts.json`, so a parallel run misses the new mix's tracks.
+
+Unreleased promo candidates are tracked in `src/data/unreleased-candidates.json` and re-checked on every label research run (see [Unreleased candidates](docs/music-blog-script.md#unreleased-kandidaten-wiederholt-pruefen)).
+
 Label workflow and URL verification rules (official site → Bandcamp → Beatport, no parked domains)
 are documented in the [Music Blog Script](docs/music-blog-script.md#labels-recherchieren).
 

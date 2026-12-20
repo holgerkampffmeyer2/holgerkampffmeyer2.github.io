@@ -105,11 +105,18 @@ Auf Zuruf "neuen Mix-Post" / "neuen Blog-Eintrag":
 2. **Bei b2b/Guestmix:** Abschnitt "Mixes ohne Mix-Nummer" beachten (Dateinamen-Konvention + Datum-basiertes Matching)
 3. Alle Schritte ausführen
 
+**Reihenfolge:** Bei Mix + Label-Recherche zuerst `node scripts/fetch-mixcloud.mjs --force`
+(oder `build:full`) laufen lassen und erst danach `pnpm run label:research`. Die Recherche liest die
+Tracklisten aus `src/data/blog-posts.json` — ohne vorherigen Fetch fehlen die Tracks des neuen Mixes.
+Beide Schritte dürfen nicht parallel laufen.
+
 **Achtung:** `/links` zeigt automatisch den neuesten Mix aus `mixcloud-data.json` als Mini-Player
 (`MixcloudWidget variant="featured"` in `src/pages/links.astro`, liest `mixes[0]`). Nach dem Mixcloud-Fetch
 (`fetch-mixcloud.mjs` / `build:full`) ersetzt der neue Mix dort den vorherigen — kein manuelles Update nötig.
 
 ### Labels recherchieren und pflegen
+0. **Voraussetzung für neue Mixe:** `node scripts/fetch-mixcloud.mjs --force` (oder `build:full`)
+   zuerst abgeschlossen haben — `label:research` liest `src/data/blog-posts.json`, nicht parallel starten.
 1. `pnpm run label:research` — CUE-Tags offline-first, MusicBrainz als Fallback; Ergebnisse sichten.
 2. `pnpm run label:apply --dry-run`, dann `pnpm run label:apply` — Track-Zuordnungen übernehmen.
 3. URLs mit `pnpm run label:urls` recherchieren, optional `label-url-finder.mjs`;
@@ -120,7 +127,8 @@ Auf Zuruf "neuen Mix-Post" / "neuen Blog-Eintrag":
 5. Beatport blockt Skripte per Cloudflare (HTTP 403); Labelseiten über Suchtreffer/Seitentitel
    verifizieren. Bandcamp-Warnungen von `label-url-quality` sind oft False Positives.
 6. Edit-/Bootleg-Tracks ohne Label als `unreleased` führen; bestehende URLs nur mit `--overwrite` ändern.
-7. Details: [Music-Blog-Script](docs/music-blog-script.md#labels-recherchieren).
+7. `src/data/unreleased-candidates.json` bei jeder Recherche mitprüfen: `pending`-Kandidaten offline/online nachrecherchieren, bei einem Fund das Label in `src/data/labels.json` setzen und den Kandidaten als `released` markieren; neue unreleased/Edit-/Private-Remix-Tracks ergänzen.
+8. Details: [Music-Blog-Script](docs/music-blog-script.md#labels-recherchieren) und [Unreleased-Kandidaten](docs/music-blog-script.md#unreleased-kandidaten-wiederholt-pruefen).
 
 ### Booking / EPK-Seite pflegen
 1. Inhalte in `src/data/booking.de.ts` / `src/data/booking.en.ts` anpassen (Typen in `booking.types.ts`, Barrel `booking.ts`).

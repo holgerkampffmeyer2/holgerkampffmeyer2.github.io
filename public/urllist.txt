@@ -15,11 +15,11 @@ https://holger-kampffmeyer.de/dj/labels/box-of-cats/
 https://holger-kampffmeyer.de/dj/labels/cas-music/
 https://holger-kampffmeyer.de/dj/labels/circoloco-records/
 https://holger-kampffmeyer.de/dj/labels/club-whatever/
-https://holger-kampffmeyer.de/dj/labels/come-together/
 https://holger-kampffmeyer.de/dj/labels/cuff/
 https://holger-kampffmeyer.de/dj/labels/d-vision/
 https://holger-kampffmeyer.de/dj/labels/dark-roast-records/
 https://holger-kampffmeyer.de/dj/labels/defected/
+https://holger-kampffmeyer.de/dj/labels/drumcode/
 https://holger-kampffmeyer.de/dj/labels/drunkwraps/
 https://holger-kampffmeyer.de/dj/labels/electronic-nature/
 https://holger-kampffmeyer.de/dj/labels/elegie-remash/
@@ -129,6 +129,7 @@ https://holger-kampffmeyer.de/dj/mixes/dj-hulk-mix-202-jackin-tech-deep-funky-ho
 https://holger-kampffmeyer.de/dj/mixes/dj-hulk-mix-205-deep-tribal-latin-jackin-tech-house/
 https://holger-kampffmeyer.de/dj/mixes/dj-hulk-mix-206-deep-jackin-tech-house/
 https://holger-kampffmeyer.de/dj/mixes/dj-hulk-mix-207-tech-house/
+https://holger-kampffmeyer.de/dj/mixes/dj-hulk-mix-208-tech-house-into-techno/
 https://holger-kampffmeyer.de/dj/mixes/dj-hulk-mix183-hypnotic-deep-tech/
 https://holger-kampffmeyer.de/dj/mixes/dj-hulk-mix184-garage-house/
 https://holger-kampffmeyer.de/dj/mixes/dj-hulk-mix185-techhouse/
@@ -190,11 +191,11 @@ https://holger-kampffmeyer.de/en/dj/labels/box-of-cats/
 https://holger-kampffmeyer.de/en/dj/labels/cas-music/
 https://holger-kampffmeyer.de/en/dj/labels/circoloco-records/
 https://holger-kampffmeyer.de/en/dj/labels/club-whatever/
-https://holger-kampffmeyer.de/en/dj/labels/come-together/
 https://holger-kampffmeyer.de/en/dj/labels/cuff/
 https://holger-kampffmeyer.de/en/dj/labels/d-vision/
 https://holger-kampffmeyer.de/en/dj/labels/dark-roast-records/
 https://holger-kampffmeyer.de/en/dj/labels/defected/
+https://holger-kampffmeyer.de/en/dj/labels/drumcode/
 https://holger-kampffmeyer.de/en/dj/labels/drunkwraps/
 https://holger-kampffmeyer.de/en/dj/labels/electronic-nature/
 https://holger-kampffmeyer.de/en/dj/labels/elegie-remash/
@@ -304,6 +305,7 @@ https://holger-kampffmeyer.de/en/dj/mixes/dj-hulk-mix-202-jackin-tech-deep-funky
 https://holger-kampffmeyer.de/en/dj/mixes/dj-hulk-mix-205-deep-tribal-latin-jackin-tech-house/
 https://holger-kampffmeyer.de/en/dj/mixes/dj-hulk-mix-206-deep-jackin-tech-house/
 https://holger-kampffmeyer.de/en/dj/mixes/dj-hulk-mix-207-tech-house/
+https://holger-kampffmeyer.de/en/dj/mixes/dj-hulk-mix-208-tech-house-into-techno/
 https://holger-kampffmeyer.de/en/dj/mixes/dj-hulk-mix183-hypnotic-deep-tech/
 https://holger-kampffmeyer.de/en/dj/mixes/dj-hulk-mix184-garage-house/
 https://holger-kampffmeyer.de/en/dj/mixes/dj-hulk-mix185-techhouse/

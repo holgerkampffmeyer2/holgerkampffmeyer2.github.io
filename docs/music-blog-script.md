@@ -293,6 +293,21 @@ Caches: `.label-tag-cache.json` (ffprobe-Tags der Quelldateien) und `.label-look
 - `source` in den Vorschlägen: `publisher`/`tag` (Datei-Tag), `title`/`album` (Klammer),
   `comment` (Promo), `musicbrainz` (online).
 
+<a id="unreleased-kandidaten-wiederholt-pruefen"></a>
+### Unreleased-Kandidaten wiederholt prüfen
+
+Promos, Edits und Private Remixes sind zum Zeitpunkt eines Mixes oft noch nicht veröffentlicht und erscheinen später bei einem Label. Damit solche Tracks nicht dauerhaft als `Unreleased` in der Registry hängen, werden sie in `src/data/unreleased-candidates.json` (im Repo getrackt) gesammelt.
+
+Bei **jeder** späteren Label-Recherche (nach dem Mixcloud-Fetch!):
+
+1. Datei laden und alle Einträge mit `status: "pending"` erneut prüfen — offline aus CUE-Tags, via MusicBrainz und bei Bedarf per Web-Suche (Artist + Titel + exakte Version).
+2. Nur zuordnen, wenn Artist, Titel **und Version/Remix** exakt übereinstimmen. Ähnliche Titel anderer Remixes sind keine Belege: `DANGER DANGER (Mat Frank Private Remix)` ist nicht derselbe Track wie ein anderer `DANGER`-Remix, und `Deep Fear (Push It Up)` nicht wie `Deep Fear (Phobia Radio Edit)` von Netswork International.
+3. Bei einem Fund: Label-ID in `src/data/labels.json` setzen, Kandidat auf `status: "released"` setzen und `label`, `releasedAt` sowie `lastChecked` ergänzen.
+4. Ohne Fund: nur `lastChecked` aktualisieren, `status` bleibt `pending`.
+5. Neue Kandidaten ergänzen, sobald ein Track als `unreleased` geführt wird oder Marker wie `EDIT`, `BOOTLEG`, `PRIVATE`, `REFIX` oder `REWORK` im Titel trägt.
+
+Die Datei enthält nur offene und kürzlich aufgelöste Fälle und bleibt versioniert, damit der Abgleich mixübergreifend funktioniert.
+
 ### Label-URLs recherchieren & pflegen
 
 Für Labels ohne Website gibt es einen separaten Schritt:

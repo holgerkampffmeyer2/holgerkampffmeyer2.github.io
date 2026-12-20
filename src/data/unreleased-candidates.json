@@ -1,0 +1,46 @@
+{
+  "lastChecked": "2026-12-20",
+  "note": "Promos, Edits und Private Remixes der letzten Mixe, die noch auf eine Label-Veröffentlichung warten. Bei jeder Label-Recherche pending-Einträge erneut prüfen (nur exakte Artist/Titel/Version zuordnen).",
+  "candidates": [
+    {
+      "track": "MiKel & CuGGa - Jewel Kid - Beat Back MiKel CuGGa ReMix",
+      "mix": 208,
+      "firstSeen": "2026-12-20",
+      "status": "pending",
+      "lastChecked": "2026-12-20",
+      "label": null,
+      "reason": "ReMix/Promo ohne Label; das Original 'Beat Back' von Jewel Kid läuft auf Alleanza (ALN025, 2025).",
+      "notes": "Der MiKel-&-CuGGa-Remix ist nicht Teil der Alleanza-Release — das Original-Label nicht dem Remix zuschreiben."
+    },
+    {
+      "track": "Dom Dolla, Solomun & Skepta - DANGER DANGER (Mat Frank Private Extended Remix)",
+      "mix": 208,
+      "firstSeen": "2026-12-20",
+      "status": "pending",
+      "lastChecked": "2026-12-20",
+      "label": null,
+      "reason": "Private Extended Remix; das Original erschien am 02.10.2026 auf Three Six Zero Recordings/Columbia, der Private Remix nicht regulär.",
+      "notes": "Frühere Fehlzuordnung 'SHODAN RECORDS' (Similarity-Treffer auf 'DANGER') korrigiert."
+    },
+    {
+      "track": "RIOD & SIDEKICK - Deep Fear (Push It Up)",
+      "mix": 207,
+      "firstSeen": "2026-12-13",
+      "status": "pending",
+      "lastChecked": "2026-12-20",
+      "label": null,
+      "reason": "DJ-Pool-Promo/RIOD-Remix, bislang nur in DJ-Pools (Nocti, RemixTools) gelistet, keine reguläre Release gefunden.",
+      "notes": "Netswork International gehört zu Sidekicks 'Deep Fear' (Phobia/Mindtone/Glauko & Neil Amarey), nicht zur Version 'Push It Up' — nicht zuordnen."
+    },
+    {
+      "track": "Ciara - Get Up (FINIA EDIT)",
+      "mix": 206,
+      "firstSeen": "2026-12-06",
+      "status": "pending",
+      "lastChecked": "2026-12-20",
+      "label": null,
+      "reason": "FINIA Edit als Free Download/SoundCloud-Promo, kein Label.",
+      "notes": "Frühere Fehlzuordnung 'MK837' (Treffer auf 'Vegas 86 - Get Up') korrigiert."
+    }
+  ]
+}

@@ -1266,7 +1266,7 @@
     },
     "drumcode": {
       "name": "Drumcode",
-      "url": ""
+      "url": "https://drumcode.com"
     },
     "big-instrumental": {
       "name": "Big Instrumental",
@@ -1307,6 +1307,54 @@
     "hifi-records": {
       "name": "HIFI Records",
       "url": ""
+    },
+    "sub-tec": {
+      "name": "sub tec",
+      "url": "https://www.beatport.com/label/sub-tec/77029"
+    },
+    "feather-records": {
+      "name": "Feather Records",
+      "url": "https://featherrecords.bandcamp.com"
+    },
+    "plombir": {
+      "name": "Plombir",
+      "url": ""
+    },
+    "realsyck": {
+      "name": "realsyck",
+      "url": ""
+    },
+    "hard-recs": {
+      "name": "HARD Recs",
+      "url": "https://insomniacmusicgroup.com/label/hard-recs"
+    },
+    "lvld-music": {
+      "name": "LVLD MUSIC",
+      "url": ""
+    },
+    "just-friends-broke": {
+      "name": "Just Friends / broke",
+      "url": ""
+    },
+    "ex-communicado": {
+      "name": "Ex Communicado",
+      "url": ""
+    },
+    "animarum-recordings": {
+      "name": "Animarum Recordings",
+      "url": ""
+    },
+    "vertex-recordings": {
+      "name": "Vertex recordings",
+      "url": ""
+    },
+    "stellar-techno-nursery": {
+      "name": "Stellar Techno Nursery",
+      "url": "https://naturalrhythm.bandcamp.com/"
+    },
+    "perfecto-fluoro": {
+      "name": "Perfecto Fluoro",
+      "url": "https://perfectorecords.com/"
     }
   },
   "tracks": {
@@ -2174,7 +2222,7 @@
     "Cash Only, Shells - Love Me Or Leave Me (Extended Mix)": "electronic-nature",
     "Cavi - F The Disco (Original Mix)": "tomorrowland-music",
     "Cedric Gervais - Rock The Beat": "club-whatever",
-    "Ciara - Get Up (FINIA EDIT)": "mk837",
+    "Ciara - Get Up (FINIA EDIT)": "unreleased",
     "Clyde P, Syap - So Tired (Original Mix)": "yayo-records",
     "Cosmo - Yo Baby (Extended)": "club-whatever",
     "David Tort, David Gausa - Jack Attack (Original Mix)": "legent-music",
@@ -2247,6 +2295,29 @@
     "Jota (CL) - Cilantro (Original Mix)": "mk837",
     "Music P - Remy (Original Mix)": "like-that-underground",
     "RIOD & SIDEKICK - Deep Fear (Push It Up)": "unreleased",
-    "Trallez & MALU - Still Housin' (Extended Mix)": "uprise-music"
+    "Trallez & MALU - Still Housin' (Extended Mix)": "uprise-music",
+    "A.D.H.S. - Kos:mo - Taste of the Night (Extended)": "drumcode",
+    "Agentsound - Floral Geometry (Orignial Mix)": "mk837",
+    "Blyer - Sea of Acid": "sub-tec",
+    "Carmelo Galati - The Groove": "feather-records",
+    "Chris Stussy - Desire (ACT ON Extended Edit)": "plombir",
+    "CodeRitual - Acid Soul (Extended Mix)": "realsyck",
+    "Cole Knight - Uno Dos Tres (Extended Mix)": "hard-recs",
+    "deKai - Dirty Techno Talk": "feel-hype",
+    "Dom Dolla, Solomun & Skepta - DANGER DANGER (Mat Frank Private Extended Remix)": "unreleased",
+    "ESSE - Ill Behavior (Extended Mix)": "myth-of-nyx",
+    "FLOYD WEST22 - Behind Ur Eyes! (Original Mix)": "lvld-music",
+    "Frank Hurman - Do It (Original Mix)": "natural-rhythm",
+    "GREGGIO - Driven (Extended Mix)": "affairs",
+    "Hayden James, Maria Hazel - Here & Now": "just-friends-broke",
+    "henz x DENIAL - Hostile (Extended Mix)": "ex-communicado",
+    "Horatio - Rise up Reinterpretation (Original Mix)": "shodan-records",
+    "Houston (UK) - Houston (UK) - Senses": "moom-sound",
+    "JXSH RICHARDS - Good Time (Extended Mix)": "animarum-recordings",
+    "Luccio - Bond (Stone Van Brooken Remix)": "vertex-recordings",
+    "MiKel & CuGGa - Jewel Kid - Beat Back MiKel CuGGa ReMix": "unreleased",
+    "Svan Code, Horatio - Kaiten Ume (Extended Mix)": "stellar-techno-nursery",
+    "Timo Maas - Ubik (Uakoz Extended Remix)": "perfecto-fluoro",
+    "Vex - Ya Know": "mixmania-records"
   }
 }
