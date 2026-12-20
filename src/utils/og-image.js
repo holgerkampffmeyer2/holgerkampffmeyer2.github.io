@@ -142,8 +142,8 @@ export const siteOgPages = {
       en: 'DJ Hulk Booking – Stuttgart',
     },
     subtitle: {
-      de: 'ELECTRONIC MUSIC · HOUSE · TECH HOUSE',
-      en: 'ELECTRONIC MUSIC · HOUSE · TECH HOUSE',
+      de: 'ELECTRONIC MUSIC · HOUSE · TECHNO · TECH HOUSE',
+      en: 'ELECTRONIC MUSIC · HOUSE · TECHNO · TECH HOUSE',
     },
   },
   links: {

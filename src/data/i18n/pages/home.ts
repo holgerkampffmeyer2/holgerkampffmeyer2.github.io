@@ -151,7 +151,7 @@ export const homePageText: Record<Locale, HomePageText> = {
     },
     booking: {
       label: 'Booking',
-      title: 'DJ Hulk buchen',
+      title: 'Techno & House DJ in Stuttgart buchen',
       intro: 'Clubnacht, Festival, Firmenfeier oder private Party: Alle Infos zu Sound, Referenzen, technischem Rider und Pressefotos findest du im Booking & EPK.',
       bullets: [
         'House, Tech House, Techno & DnB',
@@ -159,7 +159,7 @@ export const homePageText: Record<Locale, HomePageText> = {
         'EPK als PDF & Pressefotos',
         'Stuttgart & deutschlandweit',
       ],
-      viewButton: 'Booking & EPK ansehen',
+      viewButton: 'DJ in Stuttgart buchen',
       pdfButton: 'EPK als PDF',
       pdfHref: '/files/dj-hulk-epk-de.pdf',
       factsTitle: 'Auf einen Blick',
@@ -175,7 +175,7 @@ export const homePageText: Record<Locale, HomePageText> = {
       title: 'Lass uns feiern!',
       paragraph: 'Du planst eine Party oder Veranstaltung? Ich helfe dir gerne bei der Technik oder trete als DJ auf.',
       email: 'holger.kampffmeyer+dj@gmail.com',
-      bookButton: 'Als DJ buchen',
+      bookButton: 'DJ in Stuttgart buchen',
       rentButton: 'Technik mieten',
       mapTitle: 'Google Maps - Holger Kampffmeyer DJ Dienstleistungen',
     },
@@ -250,7 +250,7 @@ export const homePageText: Record<Locale, HomePageText> = {
     },
     booking: {
       label: 'Booking',
-      title: 'Book DJ Hulk',
+      title: 'Book a techno & house DJ in Stuttgart',
       intro: 'Club night, festival, corporate party or private event: you will find all the details about sound, references, technical rider and press photos in the booking & EPK.',
       bullets: [
         'House, tech house, techno & DnB',
@@ -258,7 +258,7 @@ export const homePageText: Record<Locale, HomePageText> = {
         'EPK as PDF & press photos',
         'Stuttgart and throughout Germany',
       ],
-      viewButton: 'View booking & EPK',
+      viewButton: 'Book a DJ in Stuttgart',
       pdfButton: 'EPK as PDF',
       pdfHref: '/files/dj-hulk-epk-en.pdf',
       factsTitle: 'At a glance',
@@ -274,7 +274,7 @@ export const homePageText: Record<Locale, HomePageText> = {
       title: "Let's celebrate!",
       paragraph: "Planning a party or event? I'm happy to help with the equipment or perform as a DJ.",
       email: 'holger.kampffmeyer+dj@gmail.com',
-      bookButton: 'Book me as a DJ',
+      bookButton: 'Book a DJ in Stuttgart',
       rentButton: 'Rent equipment',
       mapTitle: 'Google Maps - Holger Kampffmeyer DJ services',
     },

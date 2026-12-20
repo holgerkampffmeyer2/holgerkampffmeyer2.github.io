@@ -49,6 +49,14 @@
       ]
     },
     {
+      "id": "booking-de-genres-buchen",
+      "question": "Techno- oder House-DJ in Stuttgart buchen?",
+      "answer": "Du suchst einen Techno-DJ oder House-DJ in Stuttgart? DJ Hulk spielt Techno, Tech House und House für Clubnächte, Festivals, Firmenfeiern und private Partys – auf Wunsch auch mit PA und Licht über Sound & Licht Stuttgart. Schick mir Datum, Ort und Format, dann erhältst du ein Angebot.",
+      "pages": [
+        "booking-de"
+      ]
+    },
+    {
       "id": "booking-de-ablauf",
       "question": "Wie läuft die Buchung ab?",
       "answer": "Du sendest Datum, Ort, Uhrzeit, Format, Gästezahl und Technik. Ich prüfe die Verfügbarkeit, erstelle ein Angebot und stimme Rider sowie Ablauf ab.",
@@ -92,6 +100,14 @@
       "id": "booking-en-music",
       "question": "What music do you play?",
       "answer": "House, Tech House, Deep House, Afro/Latin House, Techno and Drum n Bass. The set is tailored to the occasion, audience and time slot.",
+      "pages": [
+        "booking-en"
+      ]
+    },
+    {
+      "id": "booking-en-genres-buchen",
+      "question": "Book a techno or house DJ in Stuttgart?",
+      "answer": "Looking for a techno DJ or house DJ in Stuttgart? DJ Hulk plays techno, tech house and house for club nights, festivals, corporate events and private parties – optionally with PA and lighting via Sound & Licht Stuttgart. Send date, venue and format to receive a quote.",
       "pages": [
         "booking-en"
       ]

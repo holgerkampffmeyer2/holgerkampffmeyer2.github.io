@@ -81,7 +81,7 @@ export const enUi: UiDictionary = {
   bookingCta: {
     ariaLabel: 'Booking CTA',
     heading: 'Like the sound?',
-    text: 'Book DJ Hulk for your event, club or festival.',
-    button: 'View booking & EPK',
+    text: 'Book DJ Hulk for your event, club or festival in Stuttgart.',
+    button: 'Book a DJ in Stuttgart',
   },
 };

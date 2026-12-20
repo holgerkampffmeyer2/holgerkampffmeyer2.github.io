@@ -13,6 +13,13 @@ describe('bookingContent', () => {
     expect(bookingContent.en.seo.alternatePath).toBe('/booking');
   });
 
+  it('targets techno and house DJ booking searches', () => {
+    expect(bookingContent.de.seo.title).toContain('buchen');
+    expect(bookingContent.de.seo.keywords).toContain('Techno DJ buchen Stuttgart');
+    expect(bookingContent.de.seo.keywords).toContain('House DJ buchen Stuttgart');
+    expect(bookingContent.en.seo.description).toMatch(/techno DJ or house DJ in Stuttgart/i);
+  });
+
   it('contains the required booking facts and rider groups', () => {
     for (const lang of ['de', 'en']) {
       const content = bookingContent[lang];

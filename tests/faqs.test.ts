@@ -29,6 +29,14 @@ describe('FAQ localization', () => {
     expect(en.some((faq) => /[äöüß]|Wie|Was|Spielst|Fährst/.test(faq.question))).toBe(false);
   });
 
+  it('answers the techno/house DJ booking query in both locales', () => {
+    const de = getFaqsForPage('booking-de', 'de');
+    const en = getFaqsForPage('booking-en', 'en');
+
+    expect(de.some((faq) => /Techno- oder House-DJ in Stuttgart/.test(faq.question))).toBe(true);
+    expect(en.some((faq) => /techno or house DJ in Stuttgart/i.test(faq.question))).toBe(true);
+  });
+
   it('uses the same localized set for the FAQ schema', () => {
     const schema = getFaqSchema('index', 'en');
     const questions = schema.mainEntity.map((entity: { name: string }) => entity.name);

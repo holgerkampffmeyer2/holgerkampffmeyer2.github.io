@@ -25,11 +25,11 @@ const deWhatsAppText = 'Hallo Holger, ich möchte dich für ein Event buchen. Hi
 
 export const bookingContent: BookingContent = {
   seo: {
-    title: 'Electronic Music & Tech House DJ Booking Stuttgart | DJ Hulk',
+    title: 'Techno & House DJ in Stuttgart buchen | DJ Hulk',
     description:
-      'DJ Hulk (Holger Kampffmeyer) für Clubs, Festivals und Events in Stuttgart buchen. Sound: House, Tech House, Techno & DnB. Jetzt Rider & EPK anfragen.',
+      'Techno-DJ oder House-DJ in Stuttgart buchen: DJ Hulk für Clubs, Festivals & Events. House, Tech House, Techno, DnB – Rider & EPK anfragen.',
     keywords:
-      'DJ für Club Booking Stuttgart, Tech House DJ für Event buchen, Electronic Music Act buchen, DJ Hulk EPK, Technischer Rider, Referenzen Romy S., Tech House Act für Clubnächte',
+      'Techno DJ buchen Stuttgart, House DJ buchen Stuttgart, DJ buchen Stuttgart, Techno DJ Stuttgart, House DJ Stuttgart, Tech House DJ Stuttgart, DJ Hulk EPK',
     ogImage: '/og/booking-dj-hulk-de.jpg',
     ogLocale: 'de_DE',
     path: '/booking',
@@ -38,10 +38,10 @@ export const bookingContent: BookingContent = {
   },
   hero: {
     eyebrow: 'Booking & EPK',
-    title: 'Electronic Music & Tech House DJ Booking Stuttgart',
+    title: 'Techno & House DJ in Stuttgart buchen',
     subtitle: 'DJ Hulk (Holger Kampffmeyer) · House, Tech House, Techno & Drum n Bass',
     description:
-      'Für Clubnächte, Festivals, Firmenfeiern und private Events in Stuttgart und Umgebung. Mit technischem Rider, Referenzen und vollständigem EPK.',
+      'Du suchst einen Techno- oder House-DJ in Stuttgart? DJ Hulk (Holger Kampffmeyer) legt für Clubnächte, Festivals, Firmenfeiern und private Events auf – mit Rider, Referenzen und EPK.',
     primaryCta: 'Booking anfragen',
     secondaryCta: 'EPK als PDF',
     shareCta: 'Seite teilen',

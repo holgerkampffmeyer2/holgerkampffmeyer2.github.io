@@ -9,10 +9,10 @@ interface EventCopy {
 const de = {
   seo: {
     title: 'DJ Hulk - Electronic Music DJ Stuttgart',
-    description: 'DJ Hulk - Electronic Music DJ aus Stuttgart. House, Tech House, Drum n Bass. Weekly Sunday House Mixes auf Mixcloud. Events, Festivals und private Parties.',
+    description: 'DJ Hulk - Techno, House & Tech House DJ aus Stuttgart. DJ buchen für Clubs, Festivals und Events. Wöchentliche Mixes auf Mixcloud.',
     webPageName: 'DJ Hulk - Electronic Music DJ Stuttgart',
     localBusinessName: 'DJ Hulk - Holger Kampffmeyer',
-    localBusinessDescription: 'Electronic Music DJ aus Stuttgart. DJ Buchung für Events, Festivals und private Parties. House, Tech House, Drum n Bass.',
+    localBusinessDescription: 'Techno- und House-DJ aus Stuttgart. DJ buchen für Clubs, Festivals, Firmenfeiern und private Parties. Auch Tech House und Drum n Bass.',
   },
   hero: {
     eyebrow: 'Electro, House, Tech House, DnB',
@@ -120,6 +120,11 @@ const de = {
         location: 'Schmellbachtal, Leinfelden-Echterdingen',
         description: 'Crosslauf im Schmellbachtal, bei dem ich die Veranstaltungstechnik für Sound und Licht gestellt und das Event musikalisch begleitet habe.',
       },
+      'firmenweihnachtsfeier-ostfildern-2026': {
+        title: 'Firmenweihnachtsfeier Ostfildern',
+        location: 'Ostfildern-Nellingen',
+        description: 'DJ Auftritt auf der Firmenweihnachtsfeier mit Afro House, House und 90s Dance für ca. 50 Gäste.',
+      },
     } as Record<string, EventCopy>,
   },
   radio: {
@@ -160,10 +165,10 @@ const de = {
 const en = {
   seo: {
     title: 'DJ Hulk - Electronic Music DJ Stuttgart',
-    description: 'DJ Hulk - electronic music DJ from Stuttgart. House, Tech House, Drum n Bass. Weekly Sunday House Mixes on Mixcloud. Events, festivals and private parties.',
+    description: 'DJ Hulk - techno, house and tech house DJ from Stuttgart. Book a DJ for clubs, festivals and events. Weekly mixes on Mixcloud.',
     webPageName: 'DJ Hulk - Electronic Music DJ Stuttgart',
     localBusinessName: 'DJ Hulk - Holger Kampffmeyer',
-    localBusinessDescription: 'Electronic music DJ from Stuttgart. DJ booking for events, festivals and private parties. House, Tech House, Drum n Bass.',
+    localBusinessDescription: 'Techno and house DJ from Stuttgart. Book a DJ for clubs, festivals, corporate events and private parties. Also tech house and drum and bass.',
   },
   hero: {
     eyebrow: 'Electro, House, Tech House, DnB',
@@ -270,6 +275,11 @@ const en = {
         title: 'Schmellbackyard Crosslauf',
         location: 'Schmellbachtal, Leinfelden-Echterdingen',
         description: 'Cross run in the Schmellbachtal where I provided the sound and lighting equipment and accompanied the event musically.',
+      },
+      'firmenweihnachtsfeier-ostfildern-2026': {
+        title: 'Company Christmas Party Ostfildern',
+        location: 'Ostfildern-Nellingen',
+        description: 'DJ set at the company Christmas party with Afro House, House and 90s dance for around 50 guests.',
       },
     } as Record<string, EventCopy>,
   },

@@ -25,11 +25,11 @@ const enWhatsAppText = 'Hi Holger, I would like to book you for an event. Here a
 
 export const bookingContent: BookingContent = {
   seo: {
-    title: 'Electronic Music & Tech House DJ Booking Stuttgart | DJ Hulk',
+    title: 'Book a Techno & House DJ in Stuttgart | DJ Hulk',
     description:
-      'Book DJ Hulk (Holger Kampffmeyer) for clubs, festivals and events in Stuttgart. House, Tech House, Techno & DnB. Request rider & EPK.',
+      'Looking for a techno DJ or house DJ in Stuttgart? DJ Hulk plays house, tech house, techno and DnB for clubs, festivals and events. Rider & EPK on request.',
     keywords:
-      'DJ booking Stuttgart, tech house DJ for events, electronic music act booking, DJ Hulk EPK, technical rider, references Romy S., tech house club night',
+      'techno DJ Stuttgart, house DJ Stuttgart, book DJ Stuttgart, DJ booking Stuttgart, tech house DJ Stuttgart, electronic music DJ Stuttgart, DJ Hulk EPK',
     ogImage: '/og/booking-dj-hulk-en.jpg',
     ogLocale: 'en_US',
     path: '/en/booking',
@@ -38,10 +38,10 @@ export const bookingContent: BookingContent = {
   },
   hero: {
     eyebrow: 'Booking & EPK',
-    title: 'Electronic Music & Tech House DJ Booking Stuttgart',
+    title: 'Book a Techno & House DJ in Stuttgart',
     subtitle: 'DJ Hulk (Holger Kampffmeyer) · House, Tech House, Techno & Drum n Bass',
     description:
-      'For club nights, festivals, corporate events and private parties in Stuttgart and beyond. With technical rider, references and a complete EPK.',
+      'Looking for a techno or house DJ in Stuttgart? DJ Hulk plays club nights, festivals, corporate events and private parties – with technical rider, references and a complete EPK.',
     primaryCta: 'Request booking',
     secondaryCta: 'Download EPK',
     shareCta: 'Share page',
