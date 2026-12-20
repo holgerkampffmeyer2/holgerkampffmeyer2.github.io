@@ -113,4 +113,26 @@ describe.skipIf(!hasBuild)('localized build output', () => {
     expect(html).toContain('All important links for DJ Hulk');
     expect(html).toContain('EPK as PDF');
   });
+
+  it('references llms.txt from every rendered page', () => {
+    for (const [file] of LOCALIZED_PAGE_PAIRS) {
+      expect(read(file)).toContain(`rel="describedby" href="${SITE}/llms.txt"`);
+    }
+    expect(read('links/index.html')).toContain(`rel="describedby" href="${SITE}/llms.txt"`);
+  });
+
+  it('ships a current llms.txt with booking and mix entry points', () => {
+    const source = fs.readFileSync(path.join(ROOT_DIR, 'public/llms.txt'), 'utf8');
+    const built = fs.readFileSync(path.join(DIST_DIR, 'llms.txt'), 'utf8');
+
+    expect(built).toBe(source);
+    expect(source).toMatch(/^# DJ Hulk/);
+    expect(source).toMatch(/^> /m);
+    expect(source).toContain('(/booking)');
+    expect(source).toContain('(/en/booking)');
+    expect(source).toContain('(/dj/mixes-weekly)');
+    expect(source).toContain('Über 200 Mixes');
+    expect(source).not.toContain('179+');
+    expect(source).not.toContain('Veranstaltungspaket ab 180€');
+  });
 });

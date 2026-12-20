@@ -42,8 +42,5 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-# LLMs.txt for AI crawlers
-LLMs.txt: /llms.txt
-
 Sitemap: https://holger-kampffmeyer.de/sitemap-index.xml
 Sitemap: https://holger-kampffmeyer.de/rss.xml

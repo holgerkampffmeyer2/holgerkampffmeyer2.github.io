@@ -241,4 +241,5 @@ pnpm test:coverage    # Coverage-Report (v8)
 - **Sitemap:** Automatisch generiert via @astrojs/sitemap mit Prioritäten (Mix-Seiten: 0.8, Startseite: 1.0)
 - **RSS Feed:** Generiert aus blog-posts.json (neueste 10 Mixes)
 - **urllist.txt:** Für IndexNow API (Bing)
-- **robots.txt:** Erweitert für AI-Crawler
+- **llms.txt:** Kuratierte, maschinenlesbare Übersicht unter `/llms.txt`; alle Seiten verlinken sie per `<link rel="describedby">` im Head. Preisangaben zur Vermietung liegen nur auf `soundundlicht-stuttgart.de`, um Drift zu vermeiden.
+- **robots.txt:** Erweitert für AI-Crawler; `LLMs.txt:` ist kein gültiges robots-Feld und wird nicht verwendet

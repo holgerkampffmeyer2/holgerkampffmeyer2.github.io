@@ -1,28 +1,42 @@
-# DJ Hulk - Holger Kampffmeyer
+# DJ Hulk – Holger Kampffmeyer
 
-> DJ Hulk (Holger Kampffmeyer) - Verleih von Musikanlagen und Lichttechnik in Stuttgart. Electronic Music DJ für Events, Hochzeiten und Partys.
+> DJ Hulk ist das Electronic-Music-Projekt von Holger Kampffmeyer aus Leinfelden-Echterdingen bei Stuttgart. Er spielt House, Tech House, Techno und Drum n Bass für Clubs, Festivals, Firmenfeiern und private Partys und vermietet PA-, Licht- und Partytechnik über Sound & Licht Stuttgart.
 
-## Services
-- Verleih von PA-Anlagen, Partylautsprechern (JBL), Partylichtanlagen, Nebelmaschinen
-- DJ-Auftritte: House, Tech House, Techno, Drum n Bass
-- Standort: Leinfelden-Echterdingen, Baden-Württemberg
-- Kontakt: holger.kampffmeyer+dj@gmail.com, Tel: +49 171 1467491
+Base URL: https://holger-kampffmeyer.de/
 
-## Wichtige Seiten
-- [Home](https://holger-kampffmeyer.de/) - Übersicht DJ & Vermietung
-- [DJ Hulk](https://holger-kampffmeyer.de/djhulk-electronic-music) - Electronic Music DJ Profil
-- [Vermietung](https://soundundlicht-stuttgart.de/vermietung) - Equipment & Pakete
-- [DJ Mixes](https://holger-kampffmeyer.de/dj/mixes) - 179+ Mixes auf Mixcloud
-- [Videos](https://holger-kampffmeyer.de/dj/videos) - YouTube Event-Aufnahmen
-- [Work](https://holger-kampffmeyer.de/work) - Professional: Director DevOps @ Vector
+### Kurzprofil
 
-## Musik & Mixes
-- 179+ Mixes auf Mixcloud (Weekly Sunday House Mixes)
-- Genres: House, Tech House, Techno, Drum n Bass, Afro House
-- Alle Tracklists verfügbar unter /dj/mixes
+- DJ-Booking in Stuttgart und deutschlandweit: Techno, House, Tech House, Deep House, Afro/Latin House und Drum n Bass.
+- Formate: Clubnacht, Festival, Afterhour, Firmenfeier, private Party, Warm-up und All Night Long.
+- Referenzen: Romy S., EX-Club Zollamt, Mrs. Jones, EM3F Festival, 365 FM Radio und CouchRadio.
+- Technik: bevorzugt Pioneer CDJ-Setup, alternativ eigener Laptop mit Pioneer DDJ-1000.
+- Standort: Leinfelden-Echterdingen, Baden-Württemberg; Kontakt: holger.kampffmeyer+dj@gmail.com, +49 171 1467491.
+- DJ-Gage auf Anfrage; aktuelle Mietpreise stehen auf der verlinkten Vermietungsseite.
 
-## Vermietung Pakete
-- Partypaket ab 160€ (2x JBL Partybox, Partylichtanlage, Nebelmaschine)
-- DJ-Paket ab 200€ (inkl. DJ Hulk)
-- Veranstaltungspaket ab 180€ (große Anlagen)
-- Einzelverleih: JBL Partybox (ab 80€), LD Maui 28 G3 (ab 100€), Partylichtanlagen (ab 50€), Nebelmaschinen (ab 30€)
+## Booking & Presse
+
+- [Techno- und House-DJ in Stuttgart buchen](/booking): Anfrage, Rider, Referenzen, FAQ und Kontakt.
+- [Book a techno & house DJ in Stuttgart](/en/booking): Englische Booking- und EPK-Seite.
+- [EPK als PDF (DE)](/files/dj-hulk-epk-de.pdf): Pressemappe mit Bio, Genres, Referenzen und Rider.
+- [EPK as PDF (EN)](/files/dj-hulk-epk-en.pdf): English press kit with bio, genres, references and rider.
+- [Press-Kit ZIP](/files/dj-hulk-press-kit.zip): Logos, Pressetext, Promo Card und Pressefotos.
+- [Links & Social Profiles](/links): Mixcloud, Instagram, Facebook, Spotify und YouTube.
+
+## DJ & Musik
+
+- [DJ Hulk – Electronic Music DJ aus Stuttgart](/djhulk-electronic-music): Profil, Sound und Referenzen.
+- [Weekly DJ Mixes](/dj/mixes-weekly): Über 200 Mixes mit Tracklists, darunter Weekly Sunday House Mixes und B2B-Collaborationen.
+- [Mix-Archiv](/dj/mixes-blog-archive): Vollständiges Archiv aller Mix-Beiträge.
+- [Record Labels](/dj/labels): Label-Übersicht mit Track-Zuordnungen aus den Mixes.
+- [Videos](/dj/videos): Event-Aufnahmen und DJ-Clips.
+
+## Veranstaltungstechnik
+
+- [Sound & Licht Stuttgart – Vermietung](https://soundundlicht-stuttgart.de/vermietung): Aktuelle Pakete und Preise für PA, Lautsprecher, DJ-Equipment, Licht und Nebel.
+- [Sound & Licht Stuttgart – LLM-Übersicht](https://soundundlicht-stuttgart.de/llms.txt): Maschinenlesbarer Katalog der Vermietungsseiten.
+
+## Weitere Seiten
+
+- [Home](/): Übersicht über DJing und Veranstaltungstechnik.
+- [Work](/work): Professionelles Profil und Open-Source-Projekte.
+- [Impressum](/impressum): Rechtliche Informationen.

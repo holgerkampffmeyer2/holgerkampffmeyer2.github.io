@@ -103,6 +103,7 @@ const resolvedAlternates = alternates ?? (localized
     <meta name="keywords" content={resolvedKeywords} />
     <link rel="icon" type="image/x-icon" href="/img/favicon.ico" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="describedby" href={new URL('/llms.txt', Astro.site).href} />
     {resolvedAlternates?.map((alt) => (
       <link rel="alternate" hreflang={alt.hreflang} href={new URL(alt.href, Astro.site).href} />
     ))}
