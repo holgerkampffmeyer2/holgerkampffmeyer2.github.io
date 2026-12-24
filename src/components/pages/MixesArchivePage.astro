@@ -246,11 +246,11 @@ const clientText = JSON.stringify({
       </div>
 
       <div class="flex justify-center items-center gap-4 mt-12">
-        <button id="prevBtn" class="btn-primary disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+        <button type="button" id="prevBtn" class="btn-primary disabled:opacity-50 disabled:cursor-not-allowed" disabled>
           {t.archive.previous}
         </button>
         <div id="pageNumbers" class="flex gap-2"></div>
-        <button id="nextBtn" class="btn-primary">
+        <button type="button" id="nextBtn" class="btn-primary">
           {t.archive.next}
         </button>
       </div>

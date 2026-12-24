@@ -48,7 +48,7 @@ const { contact, facts, labels, mailto } = Astro.props;
       </p>
     </div>
 
-    <aside class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6">
+    <aside aria-label={labels.contact} class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6">
       <h3 class="font-play text-xl font-bold mb-2">{labels.contact}</h3>
       <p class="text-sm text-[var(--color-text-muted)]">{contact.location}</p>
       <div class="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">

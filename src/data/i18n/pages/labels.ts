@@ -33,6 +33,7 @@ export interface LabelsPageText {
     searchPlaceholder: string;
     minTracks: string;
     perPageLabel: string;
+    submit: string;
     reset: string;
     status: string;
     table: {
@@ -100,6 +101,7 @@ export const labelsPageText: Record<Locale, LabelsPageText> = {
       searchPlaceholder: 'Label, Artist, Track oder Jahr',
       minTracks: 'Mindestens 3 Tracks',
       perPageLabel: 'Zeilen pro Seite',
+      submit: 'Suche ausführen',
       reset: 'Zurücksetzen',
       status: '{count} Labels · Seite {page} von {total}',
       table: {
@@ -166,6 +168,7 @@ export const labelsPageText: Record<Locale, LabelsPageText> = {
       searchPlaceholder: 'Label, artist, track or year',
       minTracks: 'At least 3 tracks',
       perPageLabel: 'Rows per page',
+      submit: 'Submit search',
       reset: 'Reset',
       status: '{count} labels · page {page} of {total}',
       table: {

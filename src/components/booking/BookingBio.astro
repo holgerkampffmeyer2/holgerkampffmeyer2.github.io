@@ -18,7 +18,7 @@ const { bio, labels } = Astro.props;
         {bio.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
       </div>
     </div>
-    <aside id="press-bio" class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6 h-fit">
+    <aside id="press-bio" aria-label={labels.press} class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-6 h-fit">
       <h3 class="font-play text-xl font-bold mb-3">{labels.press}</h3>
       <p class="text-sm leading-relaxed text-[var(--color-text-muted)]">{bio.pressBio}</p>
       <button

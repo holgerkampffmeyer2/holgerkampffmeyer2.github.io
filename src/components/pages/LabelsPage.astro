@@ -142,7 +142,7 @@ function ariaSort(key: typeof state.sort): 'ascending' | 'descending' | 'none' {
           />
         </div>
 
-        <label class="label-checkbox" for="label-min-tracks">
+        <label class="label-checkbox">
           <input
             id="label-min-tracks"
             name="minTracks"
@@ -161,6 +161,9 @@ function ariaSort(key: typeof state.sort): 'ascending' | 'descending' | 'none' {
           </select>
         </div>
 
+        <button type="submit" class="sr-only focus:not-sr-only focus:rounded focus:bg-[var(--color-primary)] focus:px-3 focus:py-2 focus:text-white">
+          {t.overview.submit}
+        </button>
         <button type="reset" class="btn-secondary label-reset">{t.overview.reset}</button>
       </form>
 

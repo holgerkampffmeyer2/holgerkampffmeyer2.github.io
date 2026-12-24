@@ -35,6 +35,7 @@ Sekundäres Ziel: organischer SEO-Traffic über DJ-Mix-Seiten und Tracklists.
 - `pnpm run check` — TypeScript
 - `pnpm test` / `pnpm test:run` — Unit-Tests (Vitest)
 - `pnpm run test:e2e` — Playwright-Check lokalisierter Routen (dev/preview server muss laufen, `BASE_URL` überschreibbar)
+- `pnpm run validate:html` — HTML-Validierung via validatehtml.com (manuell: erste 5 URLs aus `public/urllist.txt`; mit Pfaden wie `dist/index.html` auch lokal vor dem Push, `--all` / `--limit N` / `--fail-on-warning` möglich)
 - `pnpm test:coverage` — Coverage-Report (v8, Schwellen: 70% lines/statements, 60% functions, 50% branches)
 - `pnpm run label:research` — Label-Recherche (CUE-Tags + MusicBrainz) → label-research.json
 - `pnpm run label:apply` — Label-Vorschläge in src/data/labels.json mergen
@@ -55,6 +56,7 @@ Sekundäres Ziel: organischer SEO-Traffic über DJ-Mix-Seiten und Tracklists.
 
 ## Definition of Done
 - Nach Quellcode-Änderungen: `pnpm run lint && pnpm run check && pnpm run build && pnpm run build:seo && pnpm test:run`
+- Vor Push (manuell bei Bedarf, für geänderte Seiten): `pnpm run validate:html dist/<geänderte-seite>/index.html` (HTML-Check der gebauten Datei über validatehtml.com; Exit-Code 1 bei Spec-Errors, mit `--fail-on-warning` auch bei Warnungen; ohne Argumente werden die ersten 5 Live-URLs aus `public/urllist.txt` geprüft)
 - Nach reinen .md Änderungen: direkt push (kein lint/check/build)
 - Keine offenen TODOs im finalen Code hinterlassen
 - Vor Commit: `git status` prüfen, nur beabsichtigte Dateien stagen

@@ -95,12 +95,12 @@ const slidesWithMeta = slides.map(s => ({
     </div>
   ))}
 
-  <button class="slider-nav prev" id="slider-prev" aria-label={t.sliderPrev}>
+  <button type="button" class="slider-nav prev" id="slider-prev" aria-label={t.sliderPrev}>
     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
     </svg>
   </button>
-  <button class="slider-nav next" id="slider-next" aria-label={t.sliderNext}>
+  <button type="button" class="slider-nav next" id="slider-next" aria-label={t.sliderNext}>
     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
     </svg>
@@ -108,7 +108,7 @@ const slidesWithMeta = slides.map(s => ({
 
   <div class="slider-dots">
     {slides.map((_, index) => (
-      <button class={`slider-dot ${index === 0 ? "active" : ""}`} data-dot={index} aria-label={`${t.sliderSlide} ${index + 1}`}></button>
+      <button type="button" class={`slider-dot ${index === 0 ? "active" : ""}`} data-dot={index} aria-label={`${t.sliderSlide} ${index + 1}`}></button>
     ))}
   </div>
   <script src="/assets/hero-slider.js" defer is:inline></script>

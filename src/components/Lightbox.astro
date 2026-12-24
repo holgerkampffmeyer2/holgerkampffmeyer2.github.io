@@ -20,6 +20,7 @@ const t = ui[localeFromPath(Astro.url.pathname)].common;
   <div class="lightbox-backdrop absolute inset-0 bg-black/95 backdrop-blur-sm" aria-hidden="true"></div>
 
   <button
+    type="button"
     class="lightbox-close fixed top-6 right-6 z-10 p-2 text-white/80 hover:text-white transition-colors rounded-full bg-white/10 backdrop-blur-sm"
     aria-label={t.lightboxClose}
     data-lightbox-close
@@ -30,6 +31,7 @@ const t = ui[localeFromPath(Astro.url.pathname)].common;
   </button>
 
   <button
+    type="button"
     class="lightbox-nav lightbox-prev fixed left-6 top-1/2 -translate-y-1/2 z-10 p-3 text-white/80 hover:text-white transition-colors rounded-full bg-white/10 backdrop-blur-sm hidden sm:flex"
     aria-label={t.lightboxPrevious}
     data-lightbox-prev
@@ -40,6 +42,7 @@ const t = ui[localeFromPath(Astro.url.pathname)].common;
   </button>
 
   <button
+    type="button"
     class="lightbox-nav lightbox-next fixed right-6 top-1/2 -translate-y-1/2 z-10 p-3 text-white/80 hover:text-white transition-colors rounded-full bg-white/10 backdrop-blur-sm hidden sm:flex"
     aria-label={t.lightboxNext}
     data-lightbox-next
@@ -68,6 +71,7 @@ const t = ui[localeFromPath(Astro.url.pathname)].common;
   <div class="lightbox-thumbs fixed bottom-6 left-1/2 -translate-x-1/2 flex gap-2 p-2 max-w-[90vw] overflow-x-auto hidden lg:flex" role="group" aria-label={t.lightboxThumbnails}>
     {images.map((img, i) => (
       <button
+        type="button"
         class="lightbox-thumb flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all duration-200 {i === initialIndex ? 'border-[var(--color-secondary)] scale-110' : 'border-transparent opacity-60 hover:opacity-100'}"
         aria-pressed={i === initialIndex}
         aria-label={`${t.lightboxShowImage} ${i + 1}`}

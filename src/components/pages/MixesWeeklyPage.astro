@@ -284,6 +284,7 @@ const clientText = JSON.stringify({
 
             <div class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 -ml-4 z-10">
               <button
+                type="button"
                 onclick="document.querySelector('.carousel-scroll').scrollBy({left: -300, behavior: 'smooth'})"
                 aria-label={t.weekly.carouselPrevious}
                 class="w-10 h-10 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center hover:border-[var(--color-primary)] transition-colors"
@@ -295,6 +296,7 @@ const clientText = JSON.stringify({
             </div>
             <div class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 -mr-4 z-10">
               <button
+                type="button"
                 onclick="document.querySelector('.carousel-scroll').scrollBy({left: 300, behavior: 'smooth'})"
                 aria-label={t.weekly.carouselNext}
                 class="w-10 h-10 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] flex items-center justify-center hover:border-[var(--color-primary)] transition-colors"
