@@ -430,7 +430,7 @@
     },
     "audio-stage-records": {
       "name": "Audio Stage Records",
-      "url": ""
+      "url": "https://www.beatport.com/label/audio-stage-records/51672"
     },
     "virgin-records": {
       "name": "Virgin Records",
@@ -1318,7 +1318,7 @@
     },
     "plombir": {
       "name": "Plombir",
-      "url": ""
+      "url": "https://plombir.events/music"
     },
     "realsyck": {
       "name": "realsyck",
@@ -1355,6 +1355,22 @@
     "perfecto-fluoro": {
       "name": "Perfecto Fluoro",
       "url": "https://perfectorecords.com/"
+    },
+    "la-vie-d-artiste-music": {
+      "name": "La Vie D'Artiste Music",
+      "url": "https://laviedartistemusique.bandcamp.com"
+    },
+    "mixcult-digital": {
+      "name": "MixCult Digital",
+      "url": "https://mixcult.net/record-label"
+    },
+    "fine-grind-audio": {
+      "name": "Fine Grind Audio",
+      "url": "https://finegrindaudio.bandcamp.com"
+    },
+    "boom-records-breakaway": {
+      "name": "Boom Records / Breakaway",
+      "url": "https://boomrecords.co"
     }
   },
   "tracks": {
@@ -2318,6 +2334,23 @@
     "MiKel & CuGGa - Jewel Kid - Beat Back MiKel CuGGa ReMix": "unreleased",
     "Svan Code, Horatio - Kaiten Ume (Extended Mix)": "stellar-techno-nursery",
     "Timo Maas - Ubik (Uakoz Extended Remix)": "perfecto-fluoro",
-    "Vex - Ya Know": "mixmania-records"
+    "Vex - Ya Know": "mixmania-records",
+    "Dj Ease - Superbon (Original Mix)": "mixmania-records",
+    "Eight Bar - Quiero": "unreleased",
+    "Oscar Barila, Stardate & Paul Varney - Thinking Of You (Sebb Junior Extended Dub Mix)": "la-vie-d-artiste-music",
+    "Horatio, Innocente, Larisse Van Doorn - Coco Loco (Original Mix)": "natural-rhythm",
+    "Horatio, Peejay Vincent - Amor": "natural-rhythm",
+    "Space Food - 1000 Desires (Extended Mix)": "plombir",
+    "Houston (UK) - Houston (UK) - System": "moom-sound",
+    "Dj Ease - Gog (Original Mix)": "mixmania-records",
+    "Fran Evolution - Know (Original Mix)": "mixmania-records",
+    "Alex Inc - My Religion (Original Mix)": "legent-music",
+    "Dj KATYA ZEMSKAYA - La La La (Remix)": "audio-stage-records",
+    "Nicolas Barnes - In It Together": "mixcult-digital",
+    "DJ Jace - Hypnotized by Those Thighs": "fine-grind-audio",
+    "Night Tales - Paradiso (Extended Mix)": "boom-records-breakaway",
+    "Aaron Smith & IndiBlu - Faith (Dan Catcher Extended)": "gods-of-madness-recordings",
+    "Swedish House Mafia, Laidback Luke - Leave The World Behind (Stefan Rose Edit)": "unreleased",
+    "Bob Sinclair - I Feel For You (Momentwo's Midnight Mix)": "unreleased"
   }
 }

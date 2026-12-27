@@ -203,8 +203,8 @@ describe('registry integration', () => {
 
   it('renders every registry label with stable indexability counts', () => {
     expect(realEntries).toHaveLength(Object.keys(labelsData.labels).length);
-    expect(realEntries.filter((entry) => entry.mixCount > 0)).toHaveLength(336);
-    expect(realEntries.filter((entry) => entry.isIndexable)).toHaveLength(86);
+    expect(realEntries.filter((entry) => entry.mixCount > 0)).toHaveLength(340);
+    expect(realEntries.filter((entry) => entry.isIndexable)).toHaveLength(87);
   });
 
   it('keeps rendered registry data in Unicode Normalization Form C', () => {
@@ -248,8 +248,8 @@ describe('buildLabelCollectionSchema', () => {
     }) as { numberOfItems: number; itemListElement: Record<string, unknown>[] }[];
     const list = schema[2];
 
-    expect(list.numberOfItems).toBe(86);
-    expect(list.itemListElement).toHaveLength(86);
+    expect(list.numberOfItems).toBe(87);
+    expect(list.itemListElement).toHaveLength(87);
     expect(
       list.itemListElement.every(
         (item) => Object.keys(item).sort().join(',') === '@type,position,url'

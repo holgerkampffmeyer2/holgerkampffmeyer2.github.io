@@ -1,13 +1,43 @@
 {
-  "lastChecked": "2026-12-20",
+  "lastChecked": "2026-12-27",
   "note": "Promos, Edits und Private Remixes der letzten Mixe, die noch auf eine Label-Veröffentlichung warten. Bei jeder Label-Recherche pending-Einträge erneut prüfen (nur exakte Artist/Titel/Version zuordnen).",
   "candidates": [
+    {
+      "track": "Eight Bar - Quiero",
+      "mix": 209,
+      "firstSeen": "2026-12-27",
+      "status": "pending",
+      "lastChecked": "2026-12-27",
+      "label": null,
+      "reason": "Track vom kommenden Album 'House Cat' (Promo/Pre-Release), bislang ohne Label-Angabe.",
+      "notes": "Eight Bar veröffentlicht regulär auf Faded Wax; für 'Quiero' / 'House Cat' ist noch kein Label belegt — nicht auf Faded Wax oder Union Records schätzen."
+    },
+    {
+      "track": "Swedish House Mafia, Laidback Luke - Leave The World Behind (Stefan Rose Edit)",
+      "mix": 209,
+      "firstSeen": "2026-12-27",
+      "status": "pending",
+      "lastChecked": "2026-12-27",
+      "label": null,
+      "reason": "White-Label-Edit / Free Download von Stefan Rose, keine reguläre Label-Veröffentlichung gefunden.",
+      "notes": "Inflyte-Promo als 'White Label' geführt; das Original läuft auf Virgin/EMI, nicht auf dem Stefan-Rose-Edit."
+    },
+    {
+      "track": "Bob Sinclair - I Feel For You (Momentwo's Midnight Mix)",
+      "mix": 209,
+      "firstSeen": "2026-12-27",
+      "status": "pending",
+      "lastChecked": "2026-12-27",
+      "label": null,
+      "reason": "Momentwo-Midnight-Mix als Promo/Free Download und in Edit-Pools, keine eigenständige Label-Release gefunden.",
+      "notes": "Quelldatei hat Publisher-Tag 'White Label'; 1001tracklists verweist auf Yellow (Label des Originals 'I Feel For You'), nicht belegt für diesen Mix."
+    },
     {
       "track": "MiKel & CuGGa - Jewel Kid - Beat Back MiKel CuGGa ReMix",
       "mix": 208,
       "firstSeen": "2026-12-20",
       "status": "pending",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-27",
       "label": null,
       "reason": "ReMix/Promo ohne Label; das Original 'Beat Back' von Jewel Kid läuft auf Alleanza (ALN025, 2025).",
       "notes": "Der MiKel-&-CuGGa-Remix ist nicht Teil der Alleanza-Release — das Original-Label nicht dem Remix zuschreiben."
@@ -17,9 +47,9 @@
       "mix": 208,
       "firstSeen": "2026-12-20",
       "status": "pending",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-27",
       "label": null,
-      "reason": "Private Extended Remix; das Original erschien am 02.10.2026 auf Three Six Zero Recordings/Columbia, der Private Remix nicht regulär.",
+      "reason": "Private Extended Remix; weiterhin nur in DJ-Pools (Nocti, RemixTools, Unreleased Promos Pack), keine reguläre Release.",
       "notes": "Frühere Fehlzuordnung 'SHODAN RECORDS' (Similarity-Treffer auf 'DANGER') korrigiert."
     },
     {
@@ -27,7 +57,7 @@
       "mix": 207,
       "firstSeen": "2026-12-13",
       "status": "pending",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-27",
       "label": null,
       "reason": "DJ-Pool-Promo/RIOD-Remix, bislang nur in DJ-Pools (Nocti, RemixTools) gelistet, keine reguläre Release gefunden.",
       "notes": "Netswork International gehört zu Sidekicks 'Deep Fear' (Phobia/Mindtone/Glauko & Neil Amarey), nicht zur Version 'Push It Up' — nicht zuordnen."
@@ -37,7 +67,7 @@
       "mix": 206,
       "firstSeen": "2026-12-06",
       "status": "pending",
-      "lastChecked": "2026-12-20",
+      "lastChecked": "2026-12-27",
       "label": null,
       "reason": "FINIA Edit als Free Download/SoundCloud-Promo, kein Label.",
       "notes": "Frühere Fehlzuordnung 'MK837' (Treffer auf 'Vegas 86 - Get Up') korrigiert."
