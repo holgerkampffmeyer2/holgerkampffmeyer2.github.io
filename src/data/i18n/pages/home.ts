@@ -45,9 +45,7 @@ export interface HomePageText {
     title: string;
     paragraph: string;
     items: string[];
-    collaboration: string;
     primaryButton: string;
-    secondaryButton: string;
     imageAlt: string;
   };
   openSource: {
@@ -83,21 +81,21 @@ export interface HomePageText {
 export const homePageText: Record<Locale, HomePageText> = {
   de: {
     seo: {
-      title: 'DJ Hulk - Electronic Music DJ aus Stuttgart',
-      description: 'DJ Hulk - Holger Kampffmeyer. House, Afro House, Tech House, Deep House, Funky House, Jackin House und Techno DJ aus Stuttgart für Clubs, Firmenfeiern, Straßenfeste und Sektempfänge – auf Wunsch mit kompletter Technik.',
+      title: 'DJ Hulk – House, Afro House & Tech House DJ aus Stuttgart',
+      description: 'DJ Hulk ist das Electronic-Music-Projekt von Holger Kampffmeyer aus Stuttgart: House, Afro House und Tech House für Clubs, Firmenfeiern und Straßenfeste.',
     },
     hero: {
       dj: {
         title: 'DJ Hulk',
         category: 'House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno, Drum n Bass',
-        description: 'Stuttgarter DJ für elektronische Musik - House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno, Drum n Bass',
+        description: 'DJ für Clubs, Firmenfeiern, Straßenfeste und Sektempfänge – auf Wunsch mit kompletter PA-, Licht- und Mikrofontechnik.',
         primaryButton: 'Mehr über DJ Hulk',
         secondaryButton: 'Booking & EPK',
       },
       mixes: {
         title: 'Mixes mit Tracklists',
         category: 'Weekly DJ Mixes',
-        description: 'Jeden Sonntag neuer Mix - House, Tech House, Deep House. Mit vollständiger Tracklist und optimiert für Gym, Drive, Work oder Party.',
+        description: 'Jeden Sonntag ein neuer Mix auf Mixcloud – mit vollständiger Tracklist.',
         button: 'Zu den Mixes',
       },
       work: {
@@ -115,25 +113,23 @@ export const homePageText: Record<Locale, HomePageText> = {
     },
     djing: {
       label: 'DJing',
-      title: 'DJ Hulk - DJ für Elektronische Musik',
-      paragraph1: 'Unter meinem Alter Ego <strong>DJ Hulk</strong> bin ich seit Jahren als DJ für elektronische Musik aktiv. Ich lege bei privaten Partys, Firmenevents und kleineren Veranstaltungen auf - immer mit dem Fokus auf House, Techno und Drum n Bass.',
-      paragraph2: 'Auf <strong>Mixcloud</strong> veröffentliche ich wöchentliche DJ-Mixe und bin <strong>Resident DJ</strong> bei verschiedenen Online-Radiostationen.',
-      button: 'Mehr über mich als DJ',
+      title: 'DJ Hulk – Electronic Music aus Stuttgart',
+      paragraph1: '<strong>DJ Hulk</strong> ist das Electronic-Music-Projekt von Holger Kampffmeyer aus Stuttgart. Seit Jahren legt er House, Afro House, Tech House, Techno und Drum n Bass auf – von Clubnächten über Firmenfeiern und Straßenfeste bis zu Sektempfängen.',
+      paragraph2: 'Als Mitgründer von <strong>ToMaTe Stuttgart n.e.V.</strong> und des <strong>EM3F Festivals</strong> sowie <strong>Resident DJ</strong> bei 365 FM Radio und CouchRadio ist er in der Stuttgarter Electronic-Szene verwurzelt.',
+      button: 'Mehr über DJ Hulk',
       imageAlt: 'DJ Hulk',
     },
     mixes: {
       label: 'Mixcloud',
       title: 'Weekly DJ Mixes',
-      paragraph: 'Jeden Sonntag veröffentliche ich einen neuen DJ Mix auf Mixcloud. Die Mixes beinhalten vollständige Tracklists und sind sorgfältig für verschiedene Anlässe zusammengestellt - perfekt für das Training im Fitnessstudio, entspannte Fahrten im Auto, konzentriertes Arbeiten oder die Aufwärmphase vor einer Party.',
+      paragraph: 'Jeden Sonntag veröffentliche ich einen neuen Mix der Reihe <strong>Weekly Sunday House Mix</strong> auf Mixcloud – meist House, Tech House, Deep House und Afro House. Jeder Mix kommt mit vollständiger Tracklist; viele entstehen als <strong>B2B-Collaboration</strong> mit DJs aus aller Welt.',
       items: [
         'Gym Session - High Energy Workouts',
         'Drive / Relax - Cruising Vibes',
         'Focus / Work - Konzentration',
         'Pre-Party - Party Warm-Up',
       ],
-      collaboration: 'Viele Mixes sind <strong>B2B Collaborations</strong> mit DJs aus aller Welt.',
       primaryButton: 'Zu den Mixes',
-      secondaryButton: 'Mehr über DJ Hulk',
       imageAlt: 'DJ Hulk Mix on Mixcloud',
     },
     openSource: {
@@ -154,7 +150,7 @@ export const homePageText: Record<Locale, HomePageText> = {
       title: 'House, Afro House & Techno DJ in Stuttgart buchen',
       intro: 'Clubnacht, Festival, Firmenfeier oder private Party: Alle Infos zu Sound, Referenzen, technischem Rider und Pressefotos findest du im Booking & EPK.',
       bullets: [
-        'House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno & Drum n Bass',
+        'Auf Anlass und Publikum abgestimmtes Set – vom Sektempfang bis zur Primetime',
         'CDJ-Setup oder eigener DDJ-1000',
         'EPK als PDF & Pressefotos',
         'Stuttgart & deutschlandweit',
@@ -182,21 +178,21 @@ export const homePageText: Record<Locale, HomePageText> = {
   },
   en: {
     seo: {
-      title: 'DJ Hulk - Electronic Music DJ from Stuttgart',
-      description: 'DJ Hulk - Holger Kampffmeyer. House, Afro house, tech house, deep house, funky house, jackin house and techno DJ from Stuttgart for clubs, corporate events, street festivals and receptions – optionally with complete equipment.',
+      title: 'DJ Hulk – House, Afro House & Tech House DJ from Stuttgart',
+      description: "DJ Hulk is Holger Kampffmeyer's electronic music project from Stuttgart: house, Afro house and tech house for clubs, corporate events and street festivals.",
     },
     hero: {
       dj: {
         title: 'DJ Hulk',
         category: 'House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno, Drum n Bass',
-        description: 'DJ from Stuttgart playing electronic music - house, Afro house, tech house, deep house, funky house, jackin house, techno, drum and bass',
+        description: 'DJ for clubs, corporate events, street festivals and receptions – optionally with complete PA, lighting and microphone equipment.',
         primaryButton: 'More about DJ Hulk',
         secondaryButton: 'Booking & EPK',
       },
       mixes: {
         title: 'Mixes with tracklists',
         category: 'Weekly DJ Mixes',
-        description: 'New mix every Sunday - house, tech house, deep house. With full tracklists and optimized for the gym, driving, work or a party.',
+        description: 'A new mix every Sunday on Mixcloud – with full tracklists.',
         button: 'View mixes',
       },
       work: {
@@ -214,25 +210,23 @@ export const homePageText: Record<Locale, HomePageText> = {
     },
     djing: {
       label: 'DJing',
-      title: 'DJ Hulk - DJ for electronic music',
-      paragraph1: 'Under my alter ego <strong>DJ Hulk</strong>, I have been active as an electronic music DJ for years. I play at private parties, corporate events and smaller gatherings - always with a focus on house, techno and drum and bass.',
-      paragraph2: 'On <strong>Mixcloud</strong> I publish weekly DJ mixes and am a <strong>resident DJ</strong> at various online radio stations.',
-      button: 'More about me as a DJ',
+      title: 'DJ Hulk – Electronic Music from Stuttgart',
+      paragraph1: '<strong>DJ Hulk</strong> is the electronic music project of Holger Kampffmeyer from Stuttgart. For years he has been playing house, Afro house, tech house, techno and drum n bass – from club nights and corporate events to street festivals and drinks receptions.',
+      paragraph2: 'As a co-founder of <strong>ToMaTe Stuttgart n.e.V.</strong> and the <strong>EM3F Festival</strong>, and a <strong>resident DJ</strong> at 365 FM Radio and CouchRadio, he is rooted in Stuttgart\'s electronic music scene.',
+      button: 'More about DJ Hulk',
       imageAlt: 'DJ Hulk',
     },
     mixes: {
       label: 'Mixcloud',
       title: 'Weekly DJ Mixes',
-      paragraph: 'Every Sunday I publish a new DJ mix on Mixcloud. The mixes include full tracklists and are carefully put together for different occasions - perfect for a workout at the gym, a relaxed drive, focused work or warming up before a party.',
+      paragraph: 'Every Sunday I publish a new mix in the <strong>Weekly Sunday House Mix</strong> series on Mixcloud – mostly house, tech house, deep house and Afro house. Every mix comes with a full tracklist; many are <strong>B2B collaborations</strong> with DJs from all over the world.',
       items: [
         'Gym session - high-energy workouts',
         'Drive / relax - cruising vibes',
         'Focus / work - concentration',
         'Pre-party - party warm-up',
       ],
-      collaboration: 'Many mixes are <strong>B2B collaborations</strong> with DJs from all over the world.',
       primaryButton: 'View mixes',
-      secondaryButton: 'More about DJ Hulk',
       imageAlt: 'DJ Hulk mix on Mixcloud',
     },
     openSource: {
@@ -253,7 +247,7 @@ export const homePageText: Record<Locale, HomePageText> = {
       title: 'Book a house, Afro house & techno DJ in Stuttgart',
       intro: 'Club night, festival, corporate party or private event: you will find all the details about sound, references, technical rider and press photos in the booking & EPK.',
       bullets: [
-        'House, Afro house, tech house, deep house, funky house, jackin house, techno & drum and bass',
+        'Sets tailored to the occasion and audience – from drinks reception to primetime',
         'CDJ setup or my own DDJ-1000',
         'EPK as PDF & press photos',
         'Stuttgart and throughout Germany',
