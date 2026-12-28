@@ -108,7 +108,7 @@ export const bookingContent: BookingContent = {
       { title: 'Private party / birthday', description: 'Parties with a musical focus – from House to Drum n Bass.' },
       { title: 'Warm-up / support', description: 'Support sets for national and international guests.' },
       { title: 'All night long', description: 'One night, one DJ – a musical journey through House, Afro house, Tech House and Techno.' },
-      { title: 'DJ + complete equipment', description: 'DJ booking including PA system, lighting and wireless microphone for speeches – setup and teardown included, via Sound & Licht Stuttgart.', link: 'https://soundundlicht-stuttgart.de/', linkLabel: 'View rental' },
+      { title: 'DJ + complete equipment', description: 'DJ booking including PA system, lighting and wireless microphone for speeches – setup and teardown included, via Sound & Licht Stuttgart.', link: 'https://soundundlicht-stuttgart.de/vermietung', linkLabel: 'View rental' },
     ],
   },
   stats: {

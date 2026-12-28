@@ -162,9 +162,7 @@ const slides = [
           <h2 class="font-play text-4xl md:text-5xl font-bold mt-4 mb-6">
             {t.mixes.title}
           </h2>
-          <p class="text-[var(--color-text-muted)] mb-4">
-            {t.mixes.paragraph}
-          </p>
+          <p class="text-[var(--color-text-muted)] mb-4" set:html={t.mixes.paragraph} />
           <ul class="text-[var(--color-text-muted)] mb-6 space-y-2">
             {t.mixes.items.map((item) => (
               <li class="flex items-center gap-2">

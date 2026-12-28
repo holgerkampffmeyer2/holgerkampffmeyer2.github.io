@@ -41,7 +41,7 @@ describe('bookingContent', () => {
       expect(formats).toMatch(/Straßenfest|street festival/i);
       expect(formats).toMatch(/Firmenfeier|corporate event/i);
       expect(formats).toMatch(/Mikrofon|microphone/i);
-      expect(bookingContent[lang].formats.items.some((item) => item.link === 'https://soundundlicht-stuttgart.de/')).toBe(true);
+      expect(bookingContent[lang].formats.items.some((item) => item.link === 'https://soundundlicht-stuttgart.de/vermietung')).toBe(true);
     }
   });
 
