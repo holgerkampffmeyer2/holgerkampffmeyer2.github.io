@@ -43,15 +43,31 @@
     {
       "id": "booking-de-musik",
       "question": "Welche Musikrichtung spielst du?",
-      "answer": "House, Tech House, Deep House, Afro/Latin House, Techno und Drum n Bass. Das Set wird auf Anlass, Publikum und Zeitfenster abgestimmt.",
+      "answer": "House, Afro House, Tech House, Deep House, Funky House, Jackin House, Latin House, Techno und Drum n Bass. Das Set wird auf Anlass, Publikum und Zeitfenster abgestimmt.",
       "pages": [
         "booking-de"
       ]
     },
     {
       "id": "booking-de-genres-buchen",
-      "question": "Techno- oder House-DJ in Stuttgart buchen?",
-      "answer": "Du suchst einen Techno-DJ oder House-DJ in Stuttgart? DJ Hulk spielt Techno, Tech House und House für Clubnächte, Festivals, Firmenfeiern und private Partys – auf Wunsch auch mit PA und Licht über Sound & Licht Stuttgart. Schick mir Datum, Ort und Format, dann erhältst du ein Angebot.",
+      "question": "House-, Afro-House- oder Techno-DJ in Stuttgart buchen?",
+      "answer": "Du suchst einen House-DJ, Afro-House-DJ oder Techno-DJ in Stuttgart? DJ Hulk spielt House, Afro House, Tech House und Techno für Clubnächte, Festivals, Firmenfeiern und private Partys – auf Wunsch auch mit PA und Licht über Sound & Licht Stuttgart. Schick mir Datum, Ort und Format, dann erhältst du ein Angebot.",
+      "pages": [
+        "booking-de"
+      ]
+    },
+    {
+      "id": "booking-de-events",
+      "question": "DJ für Firmenfeier, Straßenfest oder Sektempfang in Stuttgart buchen?",
+      "answer": "Ja: DJ Hulk spielt House, Afro House und Tech House für Firmenfeiern, Sommerfeste, Straßenfeste, Stadtteilfeste und Sektempfänge in Stuttgart und Umgebung – vom entspannten Empfang bis zur vollen Tanzfläche.",
+      "pages": [
+        "booking-de"
+      ]
+    },
+    {
+      "id": "booking-de-technik-inklusive",
+      "question": "Bringst du Anlage, Licht und Mikrofon mit?",
+      "answer": "Ja. Über Sound & Licht Stuttgart stelle ich auf Wunsch die komplette Technik bereit: PA-Anlage, Licht und Funkmikrofon für Reden – inklusive Auf- und Abbau. Alternativ nutze ich die Technik der Location oder mein CDJ-/DDJ-1000-Setup.",
       "pages": [
         "booking-de"
       ]
@@ -99,15 +115,31 @@
     {
       "id": "booking-en-music",
       "question": "What music do you play?",
-      "answer": "House, Tech House, Deep House, Afro/Latin House, Techno and Drum n Bass. The set is tailored to the occasion, audience and time slot.",
+      "answer": "House, Afro house, tech house, deep house, funky house, jackin house, Latin house, techno and drum n bass. The set is tailored to the occasion, audience and time slot.",
       "pages": [
         "booking-en"
       ]
     },
     {
       "id": "booking-en-genres-buchen",
-      "question": "Book a techno or house DJ in Stuttgart?",
-      "answer": "Looking for a techno DJ or house DJ in Stuttgart? DJ Hulk plays techno, tech house and house for club nights, festivals, corporate events and private parties – optionally with PA and lighting via Sound & Licht Stuttgart. Send date, venue and format to receive a quote.",
+      "question": "Book a house, Afro house or techno DJ in Stuttgart?",
+      "answer": "Looking for a house DJ, Afro house DJ or techno DJ in Stuttgart? DJ Hulk plays house, Afro house, tech house and techno for club nights, festivals, corporate events and private parties – optionally with PA and lighting via Sound & Licht Stuttgart. Send date, venue and format to receive a quote.",
+      "pages": [
+        "booking-en"
+      ]
+    },
+    {
+      "id": "booking-en-events",
+      "question": "Book a DJ for a corporate event, street festival or reception in Stuttgart?",
+      "answer": "Yes: DJ Hulk plays house, Afro house and tech house for corporate events, summer parties, street festivals, neighbourhood festivals and receptions in Stuttgart and the surrounding area – from relaxed drinks receptions to a packed dancefloor.",
+      "pages": [
+        "booking-en"
+      ]
+    },
+    {
+      "id": "booking-en-technik-inklusive",
+      "question": "Do you provide sound system, lighting and microphone?",
+      "answer": "Yes. Via Sound & Licht Stuttgart I provide complete equipment on request: PA system, lighting and a wireless microphone for speeches – including setup and teardown. Alternatively I use the venue's equipment or my own CDJ/DDJ-1000 setup.",
       "pages": [
         "booking-en"
       ]

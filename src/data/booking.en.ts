@@ -25,11 +25,11 @@ const enWhatsAppText = 'Hi Holger, I would like to book you for an event. Here a
 
 export const bookingContent: BookingContent = {
   seo: {
-    title: 'Book a Techno & House DJ in Stuttgart | DJ Hulk',
+    title: 'Book a House, Afro House & Techno DJ in Stuttgart | DJ Hulk',
     description:
-      'Looking for a techno DJ or house DJ in Stuttgart? DJ Hulk plays house, tech house, techno and DnB for clubs, festivals and events. Rider & EPK on request.',
+      'Book a house, Afro house, tech house, deep house, funky house, jackin house or drum n bass DJ in Stuttgart: DJ Hulk for clubs, corporate events, street festivals and receptions. Complete PA, lighting and microphone via Sound & Licht Stuttgart.',
     keywords:
-      'techno DJ Stuttgart, house DJ Stuttgart, book DJ Stuttgart, DJ booking Stuttgart, tech house DJ Stuttgart, electronic music DJ Stuttgart, DJ Hulk EPK',
+      'house DJ Stuttgart, afro house DJ Stuttgart, tech house DJ Stuttgart, deep house DJ Stuttgart, funky house DJ Stuttgart, jackin house DJ Stuttgart, techno DJ Stuttgart, drum and bass DJ Stuttgart, event DJ Stuttgart, corporate event DJ Stuttgart, street festival DJ Stuttgart, reception DJ Stuttgart, DJ with sound and lighting Stuttgart, DJ Hulk EPK',
     ogImage: '/og/booking-dj-hulk-en.jpg',
     ogLocale: 'en_US',
     path: '/en/booking',
@@ -38,10 +38,10 @@ export const bookingContent: BookingContent = {
   },
   hero: {
     eyebrow: 'Booking & EPK',
-    title: 'Book a Techno & House DJ in Stuttgart',
-    subtitle: 'DJ Hulk (Holger Kampffmeyer) · House, Tech House, Techno & Drum n Bass',
+    title: 'Book a House, Afro House & Techno DJ in Stuttgart',
+    subtitle: 'DJ Hulk (Holger Kampffmeyer) · House, Afro House, Tech House, Techno & Drum n Bass',
     description:
-      'Looking for a techno or house DJ in Stuttgart? DJ Hulk plays club nights, festivals, corporate events and private parties – with technical rider, references and a complete EPK.',
+      'Looking for a house, Afro house or tech house DJ in Stuttgart? DJ Hulk plays club nights, corporate events, street festivals and receptions – optionally with complete PA, lighting and microphone equipment.',
     primaryCta: 'Request booking',
     secondaryCta: 'Download EPK',
     shareCta: 'Share page',
@@ -51,32 +51,32 @@ export const bookingContent: BookingContent = {
   },
   trust: ['Romy S.', 'EX-Club Zollamt', 'Mrs. Jones', 'EM3F Festival', '365 FM Radio', 'ToMaTe Stuttgart n.e.V.'],
   facts: [
-    { label: 'Genres', value: 'House, Tech House, Deep House, Afro/Latin House, Techno, DnB' },
-    { label: 'Formats', value: 'Club, festival, corporate, private party, warm-up, all night long' },
+    { label: 'Genres', value: 'House, Afro House, Tech House, Deep House, Funky House, Jackin House, Latin House, Techno, Drum n Bass' },
+    { label: 'Formats', value: 'Club, festival, street festival, corporate event, reception, private party, all night long' },
     { label: 'Based in', value: 'Stuttgart / Leinfelden-Echterdingen, Germany' },
     { label: 'Travel', value: 'Stuttgart & surrounding area, Germany-wide on request' },
-    { label: 'Equipment', value: 'CDJ setup or own DDJ-1000 controller' },
+    { label: 'Equipment', value: 'CDJ setup or own DDJ-1000; optionally complete PA, lighting & microphone via Sound & Licht Stuttgart' },
     { label: 'Languages', value: 'German & English' },
     { label: 'Availability', value: 'Weekends & selected weekdays' },
     { label: 'Rates', value: 'On request' },
   ],
   bio: {
     title: 'DJ Hulk – electronic music from Stuttgart',
-    lead: 'DJ Hulk is the electronic music project of Holger Kampffmeyer from Stuttgart. For years he has been playing House, Tech House, Techno and Drum n Bass – from club nights and festivals to corporate events.',
+    lead: 'DJ Hulk is the electronic music project of Holger Kampffmeyer from Stuttgart. For years he has been playing House, Afro House, Tech House, Techno and Drum n Bass – from club nights and corporate events to street festivals and receptions.',
     paragraphs: [
-      'Under the name DJ Hulk, Holger Kampffmeyer has been active in Stuttgart’s electronic music scene for years. His sound ranges from House and Tech House to Deep, Afro and Latin House, Techno and Drum n Bass.',
+      'Under the name DJ Hulk, Holger Kampffmeyer has been active in Stuttgart’s electronic music scene for years. His sound ranges from House, Afro House and Tech House to Deep, Funky, Jackin and Latin House, Techno and Drum n Bass.',
       'He has played venues such as Romy S., EX-Club Zollamt and Mrs. Jones, performed at corporate events and afterhours for Vector, and is co-founder of the ToMaTe Stuttgart n.e.V. collective and the EM3F – Electronic Music Family and Friends Festival.',
       'As a resident DJ he can be heard regularly on 365 FM Radio and CouchRadio. His weekly mixes are published on Mixcloud – with full tracklists and often as B2B collaborations with DJs from around the world.',
     ],
     pressBio:
-      'DJ Hulk is the electronic music project of Holger Kampffmeyer from Stuttgart. He plays House, Tech House, Techno and Drum n Bass in clubs, at festivals and corporate events. He is co-founder of ToMaTe Stuttgart n.e.V. and the EM3F festival, and resident DJ at 365 FM Radio and CouchRadio.',
+      'DJ Hulk is the electronic music project of Holger Kampffmeyer from Stuttgart. He plays House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno and Drum n Bass in clubs, at festivals, corporate events and street festivals. On request he provides complete PA, lighting and microphone equipment via Sound & Licht Stuttgart. He is co-founder of ToMaTe Stuttgart n.e.V. and the EM3F festival, and resident DJ at 365 FM Radio and CouchRadio.',
   },
   genres: {
     title: 'Sound & genres',
     description:
-      'The sound is tailored to the event: from deep and groovy early sets to driving Tech House and Techno in primetime.',
+      'The sound is tailored to the event: from deep, funky and jackin house plus Afro house for receptions and dinner to driving tech house, techno and drum n bass in primetime.',
     groups: [
-      { title: 'House & Tech House', items: ['House', 'Tech House', 'Deep House', 'Jackin House', 'Afro House', 'Latin House'] },
+      { title: 'House & Tech House', items: ['House', 'Tech House', 'Deep House', 'Funky House', 'Jackin House', 'Afro House', 'Latin House'] },
       { title: 'Techno & Bass', items: ['Techno', 'Minimal', 'Drum n Bass', 'Bass House'] },
       { title: 'Retro & crowd pleasers', items: ['90s/2000s Eurodance', 'R&B', 'Hip-Hop', 'Reggae'] },
     ],
@@ -101,13 +101,14 @@ export const bookingContent: BookingContent = {
     description:
       'Whether club night, festival or corporate event – the set is tailored to the occasion, audience and time slot.',
     items: [
-      { title: 'Club night / label night', description: 'Tech House and House for club nights, label nights and afterhours.' },
-      { title: 'Festival / open air', description: 'Electronic music for festivals, city festivals and open-air stages.' },
-      { title: 'Corporate event / afterhour', description: 'Representative events, summer parties and afterhours with electronic sound.' },
+      { title: 'Club night / label night', description: 'House, Afro house and tech house for club nights, label nights and afterhours.' },
+      { title: 'Corporate event / summer party', description: 'Representative corporate events, summer parties and afterhours – wireless microphone for speeches on request.' },
+      { title: 'Street festival / city festival', description: 'Electronic music for street festivals, neighbourhood festivals and open-air stages.' },
+      { title: 'Reception / dinner', description: 'Relaxed house and Afro house sound for receptions, drinks receptions and dinner.' },
       { title: 'Private party / birthday', description: 'Parties with a musical focus – from House to Drum n Bass.' },
       { title: 'Warm-up / support', description: 'Support sets for national and international guests.' },
-      { title: 'All night long', description: 'One night, one DJ – a musical journey through House, Tech House and Techno.' },
-      { title: 'DJ + equipment', description: 'DJ booking including PA, light and equipment via Sound & Licht Stuttgart.' },
+      { title: 'All night long', description: 'One night, one DJ – a musical journey through House, Afro house, Tech House and Techno.' },
+      { title: 'DJ + complete equipment', description: 'DJ booking including PA system, lighting and wireless microphone for speeches – setup and teardown included, via Sound & Licht Stuttgart.', link: 'https://soundundlicht-stuttgart.de/', linkLabel: 'View rental' },
     ],
   },
   stats: {
@@ -217,8 +218,8 @@ export const bookingContent: BookingContent = {
   share: {
     title: 'Share this booking page',
     description: 'Share this page with bookers, promoters or friends – including a social media preview.',
-    text: 'DJ Hulk (Holger Kampffmeyer) – Electronic Music & Tech House DJ from Stuttgart. Booking & EPK:',
-    hashtags: 'DJHulk,TechHouse,Stuttgart,DJBooking',
+    text: 'DJ Hulk (Holger Kampffmeyer) – Electronic Music, House, Afro House & Tech House DJ from Stuttgart. Booking & EPK:',
+    hashtags: 'DJHulk,House,AfroHouse,TechHouse,Stuttgart,DJBooking',
     nativeLabel: 'Share',
     whatsappLabel: 'WhatsApp',
     facebookLabel: 'Facebook',

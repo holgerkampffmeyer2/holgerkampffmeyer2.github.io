@@ -29,12 +29,29 @@ describe('FAQ localization', () => {
     expect(en.some((faq) => /[äöüß]|Wie|Was|Spielst|Fährst/.test(faq.question))).toBe(false);
   });
 
-  it('answers the techno/house DJ booking query in both locales', () => {
+  it('answers the house/Afro house/techno DJ booking query in both locales', () => {
     const de = getFaqsForPage('booking-de', 'de');
     const en = getFaqsForPage('booking-en', 'en');
 
-    expect(de.some((faq) => /Techno- oder House-DJ in Stuttgart/.test(faq.question))).toBe(true);
-    expect(en.some((faq) => /techno or house DJ in Stuttgart/i.test(faq.question))).toBe(true);
+    expect(de.some((faq) => /House-, Afro-House- oder Techno-DJ in Stuttgart/.test(faq.question))).toBe(true);
+    expect(en.some((faq) => /house, Afro house or techno DJ in Stuttgart/i.test(faq.question))).toBe(true);
+
+    const deGenres = de.find((faq) => /Musikrichtung/.test(faq.question))?.answer ?? '';
+    const enGenres = en.find((faq) => /What music do you play/i.test(faq.question))?.answer ?? '';
+    for (const genre of ['Deep House', 'Funky House', 'Jackin House', 'Drum n Bass']) {
+      expect(deGenres).toContain(genre);
+      expect(enGenres).toMatch(new RegExp(genre, 'i'));
+    }
+  });
+
+  it('covers corporate events, street festivals, receptions and complete equipment', () => {
+    const de = getFaqsForPage('booking-de', 'de');
+    const en = getFaqsForPage('booking-en', 'en');
+
+    expect(de.some((faq) => /Firmenfeier, Straßenfest oder Sektempfang/.test(faq.question))).toBe(true);
+    expect(de.some((faq) => /Anlage, Licht und Mikrofon/.test(faq.question))).toBe(true);
+    expect(en.some((faq) => /corporate event, street festival or reception/i.test(faq.question))).toBe(true);
+    expect(en.some((faq) => /sound system, lighting and microphone/i.test(faq.question))).toBe(true);
   });
 
   it('uses the same localized set for the FAQ schema', () => {

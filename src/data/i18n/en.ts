@@ -3,8 +3,8 @@ import type { UiDictionary } from '../../types/i18n';
 export const enUi: UiDictionary = {
   layout: {
     skipLink: 'Skip to content',
-    description: 'DJ Hulk from Stuttgart. Electronic music DJ for events, parties and weddings. Weekly DJ mixes on Mixcloud.',
-    keywords: 'Holger Kampffmeyer, DJ Hulk, Stuttgart, Mixcloud, DJ, house, tech house, drum and bass',
+    description: 'DJ Hulk from Stuttgart. House, Afro house, tech house and drum and bass DJ for clubs, corporate events, street festivals and receptions. Weekly DJ mixes on Mixcloud.',
+    keywords: 'Holger Kampffmeyer, DJ Hulk, Stuttgart, Mixcloud, DJ, house, afro house, tech house, deep house, funky house, jackin house, drum and bass',
     breadcrumbHome: 'Home',
   },
   nav: {

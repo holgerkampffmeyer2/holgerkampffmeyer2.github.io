@@ -24,8 +24,8 @@ export const serviceArea = [
 ];
 
 const businessDescriptions: Record<Locale, string> = {
-  de: "Verleih von Musikanlagen, Partyboxen, Lichttechnik und Tontechnik im Großraum Stuttgart. Electronic Music DJ für Events, Feiern und Hochzeiten.",
-  en: "Rental of sound systems, party speakers, lighting and audio equipment in the Stuttgart area. Electronic music DJ for events, parties and weddings.",
+  de: "Verleih von Musikanlagen, Partyboxen, Lichttechnik und Tontechnik im Großraum Stuttgart. House-, Afro-House-, Tech-House- und Drum-n-Bass-DJ für Clubs, Firmenfeiern, Straßenfeste und Sektempfänge – auf Wunsch mit kompletter Technik über Sound & Licht Stuttgart.",
+  en: "Rental of sound systems, party speakers, lighting and audio equipment in the Stuttgart area. House, Afro house, tech house and drum n bass DJ for clubs, corporate events, street festivals and receptions – optionally with complete equipment via Sound & Licht Stuttgart.",
 };
 
 export function localBusinessJsonLd(locale: Locale = 'de') {

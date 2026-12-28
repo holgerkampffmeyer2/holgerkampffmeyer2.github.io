@@ -84,13 +84,13 @@ export const homePageText: Record<Locale, HomePageText> = {
   de: {
     seo: {
       title: 'DJ Hulk - Electronic Music DJ aus Stuttgart',
-      description: 'DJ Hulk - Holger Kampffmeyer. Electronic Music DJ aus Stuttgart für Events, Feiern und Hochzeiten. House, Tech House, Techno, Drum n Bass.',
+      description: 'DJ Hulk - Holger Kampffmeyer. House, Afro House, Tech House, Deep House, Funky House, Jackin House und Techno DJ aus Stuttgart für Clubs, Firmenfeiern, Straßenfeste und Sektempfänge – auf Wunsch mit kompletter Technik.',
     },
     hero: {
       dj: {
         title: 'DJ Hulk',
-        category: 'Electro, House, Tech House, Techno, DnB',
-        description: 'Stuttgarter DJ für elektronische Musik - House, Tech House, Techno, Drum n Bass',
+        category: 'House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno, Drum n Bass',
+        description: 'Stuttgarter DJ für elektronische Musik - House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno, Drum n Bass',
         primaryButton: 'Mehr über DJ Hulk',
         secondaryButton: 'Booking & EPK',
       },
@@ -151,10 +151,10 @@ export const homePageText: Record<Locale, HomePageText> = {
     },
     booking: {
       label: 'Booking',
-      title: 'Techno & House DJ in Stuttgart buchen',
+      title: 'House, Afro House & Techno DJ in Stuttgart buchen',
       intro: 'Clubnacht, Festival, Firmenfeier oder private Party: Alle Infos zu Sound, Referenzen, technischem Rider und Pressefotos findest du im Booking & EPK.',
       bullets: [
-        'House, Tech House, Techno & DnB',
+        'House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno & Drum n Bass',
         'CDJ-Setup oder eigener DDJ-1000',
         'EPK als PDF & Pressefotos',
         'Stuttgart & deutschlandweit',
@@ -164,8 +164,8 @@ export const homePageText: Record<Locale, HomePageText> = {
       pdfHref: '/files/dj-hulk-epk-de.pdf',
       factsTitle: 'Auf einen Blick',
       facts: [
-        { label: 'Genres', value: 'House, Tech House, Techno, DnB' },
-        { label: 'Formate', value: 'Club, Festival, Firmenfeier, Private' },
+        { label: 'Genres', value: 'House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno, Drum n Bass' },
+        { label: 'Formate', value: 'Club, Festival, Straßenfest, Firmenfeier, Sektempfang, Private' },
         { label: 'Standort', value: 'Stuttgart / Leinfelden-Echterdingen' },
         { label: 'Preise', value: 'Auf Anfrage' },
       ],
@@ -183,13 +183,13 @@ export const homePageText: Record<Locale, HomePageText> = {
   en: {
     seo: {
       title: 'DJ Hulk - Electronic Music DJ from Stuttgart',
-      description: 'DJ Hulk - Holger Kampffmeyer. Electronic music DJ from Stuttgart for events, parties and weddings. House, tech house, techno, drum and bass.',
+      description: 'DJ Hulk - Holger Kampffmeyer. House, Afro house, tech house, deep house, funky house, jackin house and techno DJ from Stuttgart for clubs, corporate events, street festivals and receptions – optionally with complete equipment.',
     },
     hero: {
       dj: {
         title: 'DJ Hulk',
-        category: 'Electro, House, Tech House, Techno, DnB',
-        description: 'DJ from Stuttgart playing electronic music - house, tech house, techno, drum and bass',
+        category: 'House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno, Drum n Bass',
+        description: 'DJ from Stuttgart playing electronic music - house, Afro house, tech house, deep house, funky house, jackin house, techno, drum and bass',
         primaryButton: 'More about DJ Hulk',
         secondaryButton: 'Booking & EPK',
       },
@@ -250,10 +250,10 @@ export const homePageText: Record<Locale, HomePageText> = {
     },
     booking: {
       label: 'Booking',
-      title: 'Book a techno & house DJ in Stuttgart',
+      title: 'Book a house, Afro house & techno DJ in Stuttgart',
       intro: 'Club night, festival, corporate party or private event: you will find all the details about sound, references, technical rider and press photos in the booking & EPK.',
       bullets: [
-        'House, tech house, techno & DnB',
+        'House, Afro house, tech house, deep house, funky house, jackin house, techno & drum and bass',
         'CDJ setup or my own DDJ-1000',
         'EPK as PDF & press photos',
         'Stuttgart and throughout Germany',
@@ -263,8 +263,8 @@ export const homePageText: Record<Locale, HomePageText> = {
       pdfHref: '/files/dj-hulk-epk-en.pdf',
       factsTitle: 'At a glance',
       facts: [
-        { label: 'Genres', value: 'House, tech house, techno, DnB' },
-        { label: 'Formats', value: 'Club, festival, corporate event, private' },
+        { label: 'Genres', value: 'House, Afro house, tech house, deep house, funky house, jackin house, techno, drum and bass' },
+        { label: 'Formats', value: 'Club, festival, street festival, corporate event, reception, private' },
         { label: 'Location', value: 'Stuttgart / Leinfelden-Echterdingen' },
         { label: 'Rates', value: 'On request' },
       ],

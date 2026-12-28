@@ -51,11 +51,11 @@ async function main() {
 
   const pressBioDe = `DJ Hulk – Electronic Music aus Stuttgart
 
-DJ Hulk ist das Electronic-Music-Projekt von Holger Kampffmeyer aus Stuttgart. Er spielt House, Tech House, Techno und Drum n Bass in Clubs, auf Festivals und bei Firmenevents. Er ist Mitgründer von ToMaTe Stuttgart n.e.V. und des EM3F Festivals sowie Resident DJ bei 365 FM Radio und CouchRadio.`;
+DJ Hulk ist das Electronic-Music-Projekt von Holger Kampffmeyer aus Stuttgart. Er spielt House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno und Drum n Bass in Clubs, auf Festivals, Firmenfeiern und Straßenfesten. Auf Wunsch bringt er komplette PA-, Licht- und Mikrofontechnik über Sound & Licht Stuttgart mit. Er ist Mitgründer von ToMaTe Stuttgart n.e.V. und des EM3F Festivals sowie Resident DJ bei 365 FM Radio und CouchRadio.`;
 
   const pressBioEn = `DJ Hulk – Electronic Music from Stuttgart
 
-DJ Hulk is the electronic music project of Holger Kampffmeyer from Stuttgart. He plays House, Tech House, Techno and Drum n Bass in clubs, at festivals and corporate events. He is co-founder of ToMaTe Stuttgart n.e.V. and the EM3F festival, and resident DJ at 365 FM Radio and CouchRadio.`;
+DJ Hulk is the electronic music project of Holger Kampffmeyer from Stuttgart. He plays House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno and Drum n Bass in clubs, at festivals, corporate events and street festivals. On request he provides complete PA, lighting and microphone equipment via Sound & Licht Stuttgart. He is co-founder of ToMaTe Stuttgart n.e.V. and the EM3F festival, and resident DJ at 365 FM Radio and CouchRadio.`;
 
   archive.append(pressBioDe, { name: 'press-bio-de.txt' });
   archive.append(pressBioEn, { name: 'press-bio-en.txt' });

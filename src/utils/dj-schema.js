@@ -11,8 +11,8 @@ export function getDjPersonSchema(locale = 'de') {
     "jobTitle": "Electronic Music DJ",
     "inLanguage": locale,
     "description": locale === 'en'
-      ? 'DJ Hulk is an electronic music DJ from Stuttgart specializing in house, tech house, techno and drum and bass.'
-      : "DJ Hulk ist ein elektronischer DJ aus Stuttgart, spezialisiert auf House, Tech House, Techno und Drum n Bass.",
+      ? 'DJ Hulk is an electronic music DJ from Stuttgart specializing in house, Afro house, tech house, deep house, funky house, jackin house, techno and drum and bass.'
+      : "DJ Hulk ist ein elektronischer DJ aus Stuttgart, spezialisiert auf House, Afro House, Tech House, Deep House, Funky House, Jackin House, Techno und Drum n Bass.",
     "url": "https://holger-kampffmeyer.de/djhulk-electronic-music/",
     "image": "https://holger-kampffmeyer.de/img/_81A4010.webp",
     "sameAs": [

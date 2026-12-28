@@ -13,11 +13,52 @@ describe('bookingContent', () => {
     expect(bookingContent.en.seo.alternatePath).toBe('/booking');
   });
 
-  it('targets techno and house DJ booking searches', () => {
+  it('targets house, Afro house, tech house and event DJ booking searches', () => {
     expect(bookingContent.de.seo.title).toContain('buchen');
-    expect(bookingContent.de.seo.keywords).toContain('Techno DJ buchen Stuttgart');
-    expect(bookingContent.de.seo.keywords).toContain('House DJ buchen Stuttgart');
-    expect(bookingContent.en.seo.description).toMatch(/techno DJ or house DJ in Stuttgart/i);
+    for (const keyword of [
+      'House DJ buchen Stuttgart',
+      'Afro House DJ buchen Stuttgart',
+      'Tech House DJ buchen Stuttgart',
+      'DJ Firmenfeier Stuttgart',
+      'DJ Straßenfest Stuttgart',
+      'DJ Sektempfang Stuttgart',
+      'DJ mit Technik Stuttgart',
+    ]) {
+      expect(bookingContent.de.seo.keywords).toContain(keyword);
+    }
+    expect(bookingContent.en.seo.description).toMatch(/house, Afro house, tech house, deep house, funky house, jackin house or drum n bass DJ in Stuttgart/i);
+    expect(bookingContent.en.seo.description).toMatch(/drum and bass|drum n bass/i);
+    expect(bookingContent.en.seo.keywords).toMatch(/afro house DJ Stuttgart/i);
+    expect(bookingContent.en.seo.keywords).toMatch(/corporate event DJ Stuttgart/i);
+    expect(bookingContent.en.seo.keywords).toMatch(/street festival DJ Stuttgart/i);
+    expect(bookingContent.en.seo.keywords).toMatch(/reception DJ Stuttgart/i);
+  });
+
+  it('offers corporate events, street festivals, receptions and complete equipment', () => {
+    for (const lang of ['de', 'en']) {
+      const formats = bookingContent[lang].formats.items.map((item) => `${item.title} ${item.description}`).join(' ');
+      expect(formats).toMatch(/Sektempfang|reception/i);
+      expect(formats).toMatch(/Straßenfest|street festival/i);
+      expect(formats).toMatch(/Firmenfeier|corporate event/i);
+      expect(formats).toMatch(/Mikrofon|microphone/i);
+      expect(bookingContent[lang].formats.items.some((item) => item.link === 'https://soundundlicht-stuttgart.de/')).toBe(true);
+    }
+  });
+
+  it('lists House subgenres and spells out Drum n Bass without Electro as a genre', () => {
+    for (const lang of ['de', 'en']) {
+      const content = bookingContent[lang];
+      const genres = [
+        content.facts.find((fact) => fact.label === 'Genres')?.value ?? '',
+        ...content.genres.groups.flatMap((group) => group.items),
+      ].join(' ');
+
+      for (const subgenre of ['Deep House', 'Funky House', 'Jackin House', 'Afro House', 'Drum n Bass']) {
+        expect(genres).toContain(subgenre);
+      }
+      expect(genres).not.toMatch(/\bDnB\b/);
+      expect(content.genres.groups.map((group) => group.title).join(' ')).not.toMatch(/\bElectro\b/);
+    }
   });
 
   it('contains the required booking facts and rider groups', () => {
