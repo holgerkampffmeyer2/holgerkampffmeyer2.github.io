@@ -1371,6 +1371,14 @@
     "boom-records-breakaway": {
       "name": "Boom Records / Breakaway",
       "url": "https://boomrecords.co"
+    },
+    "hifi-recordings": {
+      "name": "HIFI Recordings",
+      "url": ""
+    },
+    "patent-skillz-records": {
+      "name": "Patent Skillz Records",
+      "url": ""
     }
   },
   "tracks": {
@@ -2351,6 +2359,16 @@
     "Night Tales - Paradiso (Extended Mix)": "boom-records-breakaway",
     "Aaron Smith & IndiBlu - Faith (Dan Catcher Extended)": "gods-of-madness-recordings",
     "Swedish House Mafia, Laidback Luke - Leave The World Behind (Stefan Rose Edit)": "unreleased",
-    "Bob Sinclair - I Feel For You (Momentwo's Midnight Mix)": "unreleased"
+    "Bob Sinclair - I Feel For You (Momentwo's Midnight Mix)": "unreleased",
+    "Bauti Tesei - Freaky (Extended Mix)": "spinnin-deep",
+    "Ben Miller - How I Like It (Ben Miller Extended Mix)": "the-myth-of-nyx",
+    "HIFI ft. Shiloh Meets World - Jeddah (Extended Mix)": "hifi-recordings",
+    "Job De Jong - Move Your Body": "club-whatever",
+    "Liventae - They Want Us Quite [Patent Skillz Records]": "patent-skillz-records",
+    "Missy Elliott - Get Ur Freak On (Hayat Remix)": "myth-of-nyx",
+    "Rafasan - Wanna Move (Extended)": "flying-lap",
+    "Saar Kuus - On Lock (Extended Mix)": "whoa",
+    "TOMA - Rhythm Haters (Extended Mix)": "affairs",
+    "Wax Thief - Hip House (Extended Mix)": "all-ways-dance"
   }
 }

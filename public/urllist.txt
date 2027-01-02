@@ -78,6 +78,7 @@ https://holger-kampffmeyer.de/dj/labels/spinnin-records/
 https://holger-kampffmeyer.de/dj/labels/stealth-records/
 https://holger-kampffmeyer.de/dj/labels/switch-records/
 https://holger-kampffmeyer.de/dj/labels/tankfloor/
+https://holger-kampffmeyer.de/dj/labels/the-myth-of-nyx/
 https://holger-kampffmeyer.de/dj/labels/tmrw-music/
 https://holger-kampffmeyer.de/dj/labels/together-we-re-louder/
 https://holger-kampffmeyer.de/dj/labels/tomorrowland-music/
@@ -161,6 +162,7 @@ https://holger-kampffmeyer.de/dj/mixes/latin-tribal-jackin-tech-house-mix-8/
 https://holger-kampffmeyer.de/dj/mixes/mikel-cugga-b2b-hulk-oct-2026-tech-house/
 https://holger-kampffmeyer.de/dj/mixes/pain-girl-b2b-dj-hulk-all-about-tech-house/
 https://holger-kampffmeyer.de/dj/mixes/pure-fire-jackin-tech-house-mix180-by-dj-hulk/
+https://holger-kampffmeyer.de/dj/mixes/safe-audio-b2b-dj-hulk-n8fly-pure-energy-tech-house/
 https://holger-kampffmeyer.de/dj/mixes/safe-audio-b2b-dj-hulk-next-level-dnb/
 https://holger-kampffmeyer.de/dj/mixes/safe-audio-b2b-dj-hulk-xmas-dnb/
 https://holger-kampffmeyer.de/dj/mixes/soothe-ur-soul-volume-16/
@@ -256,6 +258,7 @@ https://holger-kampffmeyer.de/en/dj/labels/spinnin-records/
 https://holger-kampffmeyer.de/en/dj/labels/stealth-records/
 https://holger-kampffmeyer.de/en/dj/labels/switch-records/
 https://holger-kampffmeyer.de/en/dj/labels/tankfloor/
+https://holger-kampffmeyer.de/en/dj/labels/the-myth-of-nyx/
 https://holger-kampffmeyer.de/en/dj/labels/tmrw-music/
 https://holger-kampffmeyer.de/en/dj/labels/together-we-re-louder/
 https://holger-kampffmeyer.de/en/dj/labels/tomorrowland-music/
@@ -339,6 +342,7 @@ https://holger-kampffmeyer.de/en/dj/mixes/latin-tribal-jackin-tech-house-mix-8/
 https://holger-kampffmeyer.de/en/dj/mixes/mikel-cugga-b2b-hulk-oct-2026-tech-house/
 https://holger-kampffmeyer.de/en/dj/mixes/pain-girl-b2b-dj-hulk-all-about-tech-house/
 https://holger-kampffmeyer.de/en/dj/mixes/pure-fire-jackin-tech-house-mix180-by-dj-hulk/
+https://holger-kampffmeyer.de/en/dj/mixes/safe-audio-b2b-dj-hulk-n8fly-pure-energy-tech-house/
 https://holger-kampffmeyer.de/en/dj/mixes/safe-audio-b2b-dj-hulk-next-level-dnb/
 https://holger-kampffmeyer.de/en/dj/mixes/safe-audio-b2b-dj-hulk-xmas-dnb/
 https://holger-kampffmeyer.de/en/dj/mixes/soothe-ur-soul-volume-16/
