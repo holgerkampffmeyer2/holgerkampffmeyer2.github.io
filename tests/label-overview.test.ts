@@ -203,7 +203,7 @@ describe('registry integration', () => {
 
   it('renders every registry label with stable indexability counts', () => {
     expect(realEntries).toHaveLength(Object.keys(labelsData.labels).length);
-    expect(realEntries.filter((entry) => entry.mixCount > 0)).toHaveLength(342);
+    expect(realEntries.filter((entry) => entry.mixCount > 0)).toHaveLength(344);
     expect(realEntries.filter((entry) => entry.isIndexable)).toHaveLength(88);
   });
 
