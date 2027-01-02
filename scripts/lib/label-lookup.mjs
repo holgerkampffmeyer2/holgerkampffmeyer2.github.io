@@ -11,6 +11,8 @@
 
 import { cleanTitleForSearch, trackMatchKey, trackMatchScore } from './track-match.mjs';
 import { cleanLabel } from './label-clean.mjs';
+import { lookupLabelBandcamp } from './label-lookup-bandcamp.mjs';
+import { lookupLabelBeatport } from './label-lookup-beatport.mjs';
 
 export const MUSICBRAINZ_API = 'https://musicbrainz.org/ws/2';
 const USER_AGENT = 'holger-kampffmeyer.de label-research/0.1 ( https://holger-kampffmeyer.de )';
@@ -209,4 +211,35 @@ export async function lookupLabelOnline(track, options = {}) {
     : null;
   if (cache) cache.set(cacheKey, result);
   return sanitizeResult(result);
+}
+
+/**
+ * Sucht das Label eines Tracks online, erst über MusicBrainz, dann als Fallback
+ * über Bandcamp und zuletzt über Beatport. Die erste Quelle mit einem gültigen
+ * Treffer gewinnt. Bei allen Quellen wird der gesehene `cache` wiederverwendet.
+ *
+ * @param {{ artist?: string, title?: string }} track
+ * @param {{
+ *   fetchImpl?: typeof fetch,
+ *   cache?: { get: (key: string) => any, set: (key: string, value: any) => void },
+ *   rateLimit?: () => Promise<void>,
+ * }} [options]
+ * @returns {Promise<{ label: string, confidence: number, matchedName: string, source: 'musicbrainz'|'bandcamp'|'beatport' } | null>}
+ */
+export async function lookupLabelOnlineWithFallbacks(track, options = {}) {
+  const { fetchImpl = globalThis.fetch, cache, rateLimit } = options;
+
+  // 1. MusicBrainz (beste Datenqualität, höchste Priorität)
+  const mb = await lookupLabelOnline(track, { fetchImpl, cache, rateLimit });
+  if (mb) return mb;
+
+  // 2. Bandcamp (keine öffentliche API, HTML-Scraping als best effort)
+  const bc = await lookupLabelBandcamp(track, { fetchImpl, rateLimit });
+  if (bc) return bc;
+
+  // 3. Beatport (Cloudflare-geschützt, best effort)
+  const bp = await lookupLabelBeatport(track, { fetchImpl, rateLimit });
+  if (bp) return bp;
+
+  return null;
 }

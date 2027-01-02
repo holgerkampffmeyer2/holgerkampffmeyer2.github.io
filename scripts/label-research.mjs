@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 import { isNonTrack, readCueDir, readTags, extractLabelFromTags } from './lib/cue.mjs';
 import { cueEntryLabel, trackMatchScore } from './lib/track-match.mjs';
-import { createRateLimiter, lookupLabelOnline } from './lib/label-lookup.mjs';
+import { createRateLimiter, lookupLabelOnline, lookupLabelOnlineWithFallbacks } from './lib/label-lookup.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.join(__dirname, '..');
@@ -31,6 +31,7 @@ const DEFAULTS = {
   matchThreshold: 0.82,
   lookupThreshold: 0.8,
   minIntervalMs: 1100,
+  bandcampBeatport: false,
 };
 
 function parseArgs(argv) {
@@ -43,6 +44,7 @@ function parseArgs(argv) {
     '--match-threshold': v => { options.matchThreshold = Number(v); },
     '--lookup-threshold': v => { options.lookupThreshold = Number(v); },
     '--limit': v => { options.limit = Number(v); },
+    '--bandcamp-beatport': () => { options.bandcampBeatport = true; },
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -174,7 +176,11 @@ async function main() {
       const { artist, title } = splitArtistTitle(track);
       const key = `${artist.toLowerCase()}|${title.toLowerCase()}`;
       if (!memo.has(key)) {
-        memo.set(key, await lookupLabelOnline({ artist, title }, { cache, rateLimit }));
+        if (options.bandcampBeatport) {
+          memo.set(key, await lookupLabelOnlineWithFallbacks({ artist, title }, { cache, rateLimit }));
+        } else {
+          memo.set(key, await lookupLabelOnline({ artist, title }, { cache, rateLimit }));
+        }
       }
       return memo.get(key);
     };
@@ -217,6 +223,7 @@ async function main() {
       offline: suggestions.length - onlineCount,
       online: onlineCount,
       unresolved: unresolved.length,
+      sources: [...new Set(suggestions.map(s => s.source).filter(Boolean))],
     },
     suggestions,
     unresolved,
@@ -231,7 +238,9 @@ async function main() {
     '',
     `- Tracklisten-Einträge: ${tracks.length}`,
     `- Offline (CUE-Tags): ${output.stats.offline}`,
-    `- Online (MusicBrainz): ${output.stats.online}`,
+    `- Online (MusicBrainz${options.bandcampBeatport ? ', Bandcamp, Beatport' : ''}): ${output.stats.online}`,
+    `- Quellen: ${output.stats.sources.join(', ') || '—'}`,
+    `- Bandcamp/Beatport: ${options.bandcampBeatport ? 'aktiv' : 'deaktiviert (--bandcamp-beatport)'}`,
     `- Offen: ${output.stats.unresolved}`,
     '',
   ];
